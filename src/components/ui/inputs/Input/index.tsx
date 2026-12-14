@@ -1,3 +1,5 @@
+'use client';
+
 import { TEXTAREA_ROWS } from './constants.ts';
 import './Input.css';
 

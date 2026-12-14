@@ -1,3 +1,5 @@
+'use client';
+
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { formatTripDates } from '../../../../utils/formatTripDates.ts';
