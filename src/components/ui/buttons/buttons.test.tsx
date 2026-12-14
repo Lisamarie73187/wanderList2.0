@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { PrimaryButton, SecondaryButton } from './index.ts';
+import { PrimaryButton, SecondaryButton } from '../index.ts';
 
 const BUTTONS = [
   { name: 'PrimaryButton', Button: PrimaryButton, className: 'primary-button' },

@@ -1,0 +1,62 @@
+'use client';
+
+import { TEXTAREA_ROWS } from './constants.ts';
+import './Input.css';
+
+export interface InputProps {
+  id: string;
+  label: string;
+  type: 'text' | 'textarea';
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+}
+
+export const Input = ({
+  id,
+  label,
+  type,
+  value,
+  onChange,
+  error,
+}: InputProps) => {
+  const errorId = `${id}-error`;
+  const describedBy = error ? errorId : undefined;
+
+  const control =
+    type === 'textarea' ? (
+      <textarea
+        id={id}
+        className="input__control input__control--multiline"
+        rows={TEXTAREA_ROWS}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
+      />
+    ) : (
+      <input
+        id={id}
+        className="input__control"
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy}
+      />
+    );
+
+  return (
+    <div className="input">
+      <label className="input__label" htmlFor={id}>
+        {label}
+      </label>
+      {control}
+      {error && (
+        <p className="input__error" id={errorId}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+};

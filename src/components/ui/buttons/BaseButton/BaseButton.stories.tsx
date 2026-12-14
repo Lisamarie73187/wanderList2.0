@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { BaseButton } from './index.tsx';
 
 const meta = {
-  title: 'UI/BaseButton',
+  title: 'UI/Buttons/BaseButton',
   component: BaseButton,
   tags: ['autodocs'],
   args: {
