@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { fn } from 'storybook/test';
-import { SecondaryButton } from './index.tsx';
+import { PrimaryButton } from './index.tsx';
 
 const meta = {
-  title: 'UI/SecondaryButton',
-  component: SecondaryButton,
+  title: 'UI/Buttons/PrimaryButton',
+  component: PrimaryButton,
   tags: ['autodocs'],
   args: {
     text: 'Save trip',
@@ -12,7 +12,7 @@ const meta = {
     isLoading: false,
     disabled: false,
   },
-} satisfies Meta<typeof SecondaryButton>;
+} satisfies Meta<typeof PrimaryButton>;
 
 export default meta;
 
@@ -31,9 +31,9 @@ export const Disabled: Story = {
 export const AllStates: Story = {
   render: ({ onClick }) => (
     <>
-      <SecondaryButton text="Default" onClick={onClick} />{' '}
-      <SecondaryButton text="Loading" onClick={onClick} isLoading />{' '}
-      <SecondaryButton text="Disabled" onClick={onClick} disabled />
+      <PrimaryButton text="Default" onClick={onClick} />{' '}
+      <PrimaryButton text="Loading" onClick={onClick} isLoading />{' '}
+      <PrimaryButton text="Disabled" onClick={onClick} disabled />
     </>
   ),
 };
