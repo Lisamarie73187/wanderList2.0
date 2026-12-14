@@ -7,7 +7,6 @@ interface DateRangeDemoProps {
   initialEndDate: string;
 }
 
-// DateRange is controlled, so the story has to hold the chosen dates.
 const DateRangeDemo = ({
   initialStartDate,
   initialEndDate,

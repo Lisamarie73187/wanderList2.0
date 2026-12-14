@@ -1,4 +1,3 @@
-// UTC keeps a YYYY-MM-DD date from shifting a day in western time zones.
 const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',

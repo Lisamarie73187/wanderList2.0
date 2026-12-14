@@ -9,7 +9,6 @@ interface InputDemoProps {
   error?: string;
 }
 
-// Input is controlled, so the story has to hold what is typed.
 const InputDemo = ({ label, type, initialValue, error }: InputDemoProps) => {
   const [value, setValue] = useState(initialValue);
 

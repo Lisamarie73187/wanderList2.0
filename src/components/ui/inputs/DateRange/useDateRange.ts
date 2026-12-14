@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Dates are YYYY-MM-DD strings, read and written in the local time zone.
 const toDate = (value: string): Date | undefined =>
   value ? new Date(`${value}T00:00:00`) : undefined;
 
@@ -47,8 +46,6 @@ export const useDateRange = (
 
   const toggle = () => setIsOpen((current) => !current);
 
-  // The first pick sets the start and the second sets the end. A pick before
-  // the start, or after a finished range, starts again.
   const selectDay = (day: Date) => {
     const value = toValue(day);
     const isPickingEnd = startDate && !endDate && value >= startDate;

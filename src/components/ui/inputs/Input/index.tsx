@@ -1,3 +1,4 @@
+import { TEXTAREA_ROWS } from './constants.ts';
 import './Input.css';
 
 export interface InputProps {
@@ -25,7 +26,7 @@ export const Input = ({
       <textarea
         id={id}
         className="input__control input__control--multiline"
-        rows={4}
+        rows={TEXTAREA_ROWS}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
