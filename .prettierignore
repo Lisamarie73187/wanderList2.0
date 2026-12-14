@@ -2,3 +2,5 @@ dist
 package-lock.json
 *.md
 storybook-static
+.next
+next-env.d.ts

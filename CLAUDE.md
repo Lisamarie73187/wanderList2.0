@@ -2,13 +2,14 @@
 
 ## Project
 
-- Stack: React 19, TypeScript 7, Vite 8. Linting with oxlint, formatting with Prettier. npm.
+- Stack: Next.js 16 (App Router), React 19, TypeScript 7. Linting with oxlint, formatting with Prettier. npm.
 - Styling: plain CSS, one file per component (see Styling). Design tokens are in `src/styles/tokens.css`. No CSS library.
 - Data: none yet. No API or Supabase client is installed.
 - Commands:
-  - `npm run dev`: start the dev server
+  - `npm run dev`: start the dev server at http://localhost:3000
   - `npm run build`: typecheck and production build
-  - `npx tsc -b`: typecheck only
+  - `npm run start`: serve the production build
+  - `npm run typecheck`: typecheck only
   - `npm run lint`: lint
   - `npm run format`: format with Prettier
   - `npm run format:check`: check formatting without changing files
@@ -34,6 +35,7 @@
 ## Components
 
 - Arrow functions only. Named exports only, no default exports.
+- Exception: files where a tool requires a default export (Next.js `page`, `layout` and `error` files, Storybook stories, config files).
 - Destructure props in the signature. Name the props interface `<Component>Props` and declare it above the component.
 - No spread props (`{...props}`). Pass each prop by name.
 
@@ -164,6 +166,7 @@ const label = statusLabel[status];
 
 ```
 src/
+  app/                   Next.js routes: page.tsx, layout.tsx, error.tsx
   components/
     ui/                  reusable primitives
     ProjectCard.tsx      under ~100 lines, no styles: one file
@@ -194,5 +197,6 @@ src/
 
 ## Gotchas
 
+- Components are server components by default. Add `'use client'` to a file that uses state, effects or event handlers, including any that passes `onClick` to a button.
 - `verbatimModuleSyntax` is on: import types with `import type`.
 - `erasableSyntaxOnly` is on: no `enum`, `namespace`, or constructor parameter properties. Use union types.
