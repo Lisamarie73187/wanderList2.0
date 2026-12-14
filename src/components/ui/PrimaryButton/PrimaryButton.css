@@ -1,0 +1,12 @@
+.primary-button {
+  background-color: var(--color-button-primary);
+  color: var(--color-on-primary);
+}
+
+.primary-button:hover:not(:disabled) {
+  background-color: var(--color-button-primary-hover);
+}
+
+.primary-button:active:not(:disabled) {
+  background-color: var(--color-button-primary-active);
+}

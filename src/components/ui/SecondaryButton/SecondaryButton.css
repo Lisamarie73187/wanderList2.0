@@ -1,0 +1,12 @@
+.secondary-button {
+  background-color: var(--color-button-secondary);
+  color: var(--color-on-secondary);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-hover);
+}
+
+.secondary-button:active:not(:disabled) {
+  background-color: var(--color-button-secondary-active);
+}
