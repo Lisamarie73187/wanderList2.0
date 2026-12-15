@@ -145,7 +145,7 @@ const label = statusLabel[status];
 
 ## TypeScript
 
-- `strict` on. No `any`; if it's unavoidable, add a comment saying why. Prefer `unknown` and narrow it.
+- `strict` on. No `any`. Prefer `unknown` and narrow it.
 - Don't silence type errors with `@ts-ignore`, `as any`, or the non-null `!`. Fix the type.
 - `interface` for object shapes and props. `type` for unions and utility types.
 - Type API responses at the service boundary so everything above it is typed.
@@ -166,9 +166,12 @@ const label = statusLabel[status];
 
 ```
 src/
-  app/                   Next.js routes: page.tsx, layout.tsx, error.tsx
+  app/                   Next.js routes and page layouts: page.tsx, layout.tsx, error.tsx
   components/
-    ui/                  reusable primitives
+    ui/                  reusable primitives, exported from ui/index.ts
+      buttons/           button components
+      inputs/            form fields
+      text/              headings and other text
     ProjectCard.tsx      under ~100 lines, no styles: one file
     ProjectList/         100+ lines or has its own CSS: a folder
       index.tsx
@@ -191,8 +194,8 @@ src/
 
 ## Don't
 
-- Don't leave `console.log`, commented-out code, or TODOs without context.
-- Don't write comments that restate the code. Comment why, not what.
+- Don't leave `console.log`, commented-out code, or TODOs.
+- No comments in code. Use clear names instead. The only exception is a tool directive that changes behavior, such as `oxlint-disable-next-line`.
 - Don't hard-code secrets or API keys. Use environment variables.
 
 ## Gotchas
