@@ -39,7 +39,7 @@
   --color-error: #dc2626;
 
   /* Typography */
-  --font-family: 'DM Sans', sans-serif;
+  --font-family: var(--font-dm-sans, 'DM Sans'), sans-serif;
 
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -64,7 +64,6 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* Border radius */
   /* Border radius */
   --radius-sm: 4px;
   --radius-md: 8px;
