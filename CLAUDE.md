@@ -29,7 +29,7 @@
 ## Git
 
 - Never commit or push unless I ask.
-- Never work on `main`. Use a branch.
+- Working on `main` is fine.
 - Keep commits small and focused on one change.
 
 ## Components
@@ -49,7 +49,8 @@ export const ProjectCard = ({ title, onSelect }: ProjectCardProps) => { ... };
 ```
 
 - Components handle rendering only. No fetching, data shaping, or business rules. If there's more than a few lines of logic before the `return`, move it into a hook.
-- Define event handlers above the `return`. Keep JSX to simple expressions, with no logic inside it.
+- Short inline event handlers that only pass a value along are fine. Put anything with logic above the `return`.
+- Keep JSX to simple expressions, with no logic inside it.
 - One job per component. Split at ~100 lines or when it renders more than one distinct section.
 - Max 200 lines per file.
 - Render every state the hook exposes: loading, error, empty, success. Use early returns.
@@ -139,9 +140,12 @@ const label = statusLabel[status];
 ## Reusable UI
 
 - Shared primitives (Button, Input, Card, Modal) live in `components/ui/`. Check there before building a new one.
+- Use the `components/ui/` primitives instead of writing your own headings, inputs, buttons, error messages or loading placeholders.
+- Put new primitives under `buttons/`, `inputs/` or `text/` when they fit one.
+- Every UI component has a Storybook story.
 - Primitives are presentational: props in, markup out. No data fetching or app-specific logic.
 - Extend with props or variants instead of copying a component to change one thing.
-- Prefer `children` and composition over long lists of config props.
+- Primitives take named props such as `text`. Use `children` only to wrap other content.
 
 ## TypeScript
 
@@ -161,6 +165,8 @@ const label = statusLabel[status];
 - Components: `PascalCase`. Hooks: `useThing`. Handlers: `handleClick`. Callback props: `onSelect`. Booleans: `isOpen`, `hasError`, `canEdit`.
 - A file is named after the component or hook it exports.
 - No magic strings or numbers. Put them in named constants in `UPPER_SNAKE_CASE`, like `MAX_UPLOAD_MB`.
+- A component's fixed values go in `constants.ts` in its folder. Typed maps stay in the component file. Services and hooks keep their constants at the top of the file.
+- Relative imports include the `.ts` or `.tsx` extension.
 
 ## Folder structure
 
@@ -172,23 +178,27 @@ src/
       buttons/           button components
       inputs/            form fields
       text/              headings and other text
-    ProjectCard.tsx      under ~100 lines, no styles: one file
-    ProjectList/         100+ lines or has its own CSS: a folder
+    ProjectList/         every component gets its own folder
       index.tsx
       ProjectList.css
-      useProjectList.ts
+      useProjectList.ts  hook used only by this component
+      constants.ts
       types.ts
+      ProjectSkeleton/   subcomponent used only by this component
+        index.tsx
   hooks/                 shared hooks
   services/              API and Supabase calls
   utils/                 pure functions
   types/                 shared types
 ```
 
+A hook or subcomponent used by one component lives in that component's folder. Only shared hooks go in `hooks/`.
+
 ## Testing
 
 - React Testing Library. Test what the user sees and does, not implementation details.
 - Query by role or label (`getByRole`, `getByLabelText`) before `getByTestId`.
-- Unit test pure functions in `utils/` and the logic in hooks.
+- Write tests when I ask. Unit test pure functions in `utils/` and the logic in hooks.
 - Mock at the service boundary, not inside components.
 - Mock data must match the real API's shape and units. Check it against the real response or the generated types before writing tests on it.
 
