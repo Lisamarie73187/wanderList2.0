@@ -195,7 +195,7 @@ src/
 ## Don't
 
 - Don't leave `console.log`, commented-out code, or TODOs.
-- No comments in code. Use clear names instead. The only exception is a tool directive that changes behavior, such as `oxlint-disable-next-line`.
+- No comments in code. Use clear names instead. The only exception is a tool directive that changes behavior, such as `oxlint-disable-next-line`. Section labels in `tokens.css` are also allowed.
 - Don't hard-code secrets or API keys. Use environment variables.
 
 ## Gotchas
