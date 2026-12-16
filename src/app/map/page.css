@@ -11,6 +11,7 @@
   gap: var(--space-6);
   --panel-padding: var(--space-6);
   padding: var(--panel-padding);
+  overflow-y: auto;
   background-color: var(--color-surface);
 }
 

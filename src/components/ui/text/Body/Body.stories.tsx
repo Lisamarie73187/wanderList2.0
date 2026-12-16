@@ -17,3 +17,10 @@ export const Default: Story = {};
 export const Muted: Story = {
   args: { isMuted: true },
 };
+
+export const Clamped: Story = {
+  args: {
+    text: 'Sprawling 189,000-acre preserve featuring valleys, mountains, wooded paths, reservoirs and campsites. Long text is cut off after two lines so cards stay a similar height.',
+    isClamped: true,
+  },
+};

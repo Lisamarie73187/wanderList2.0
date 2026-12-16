@@ -38,6 +38,7 @@
 - Exception: files where a tool requires a default export (Next.js `page`, `layout` and `error` files, Storybook stories, config files).
 - Destructure props in the signature. Name the props interface `<Component>Props` and declare it above the component.
 - No spread props (`{...props}`). Pass each prop by name.
+- Exception: a feature component (not a `components/ui/` primitive) may take one data object, like `place`, instead of one prop per field. Pass the object itself, never spread it. Extra values that are not part of the object stay separate named props.
 
 ```tsx
 interface ProjectCardProps {
