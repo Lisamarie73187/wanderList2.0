@@ -23,7 +23,7 @@ const MapPage = async ({ searchParams }: MapPageProps) => {
           <Link text="Back to trips" href="/" />
         </SpaceBetweenContainer>
         {tripId ? (
-          <TripDrawer tripId={tripId} />
+          <TripDrawer key={tripId} tripId={tripId} />
         ) : (
           <Body text="No trip selected." />
         )}
