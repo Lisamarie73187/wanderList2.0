@@ -1,6 +1,6 @@
 import type { NumberedPlace, Place } from '../types/place.ts';
 
-const DAY_COLOR_COUNT = 4;
+const DAY_COLOR_COUNT = 10;
 
 export interface DayGroup {
   day: number;

@@ -89,12 +89,12 @@ describe('groupPlacesByDay', () => {
   });
 
   it('gives each day its own color and repeats them after the last', () => {
-    const places = Array.from({ length: 8 }, (_, index) =>
+    const places = Array.from({ length: 12 }, (_, index) =>
       createPlace(`place-${index}`, index + 1, 0),
     );
 
     expect(getColorIndexes(groupPlacesByDay(places))).toEqual([
-      0, 1, 2, 3, 0, 1, 2, 3,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1,
     ]);
   });
 });

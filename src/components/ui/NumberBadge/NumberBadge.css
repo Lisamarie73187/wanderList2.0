@@ -25,3 +25,27 @@
 .number-badge[data-color='3'] {
   background-color: var(--day-color-3);
 }
+
+.number-badge[data-color='4'] {
+  background-color: var(--day-color-4);
+}
+
+.number-badge[data-color='5'] {
+  background-color: var(--day-color-5);
+}
+
+.number-badge[data-color='6'] {
+  background-color: var(--day-color-6);
+}
+
+.number-badge[data-color='7'] {
+  background-color: var(--day-color-7);
+}
+
+.number-badge[data-color='8'] {
+  background-color: var(--day-color-8);
+}
+
+.number-badge[data-color='9'] {
+  background-color: var(--day-color-9);
+}
