@@ -98,3 +98,43 @@
   /* Animation */
   --duration-spin: 800ms;
 }
+
+[data-day-color='0'] {
+  --day-color: var(--day-color-0);
+}
+
+[data-day-color='1'] {
+  --day-color: var(--day-color-1);
+}
+
+[data-day-color='2'] {
+  --day-color: var(--day-color-2);
+}
+
+[data-day-color='3'] {
+  --day-color: var(--day-color-3);
+}
+
+[data-day-color='4'] {
+  --day-color: var(--day-color-4);
+}
+
+[data-day-color='5'] {
+  --day-color: var(--day-color-5);
+}
+
+[data-day-color='6'] {
+  --day-color: var(--day-color-6);
+}
+
+[data-day-color='7'] {
+  --day-color: var(--day-color-7);
+}
+
+[data-day-color='8'] {
+  --day-color: var(--day-color-8);
+}
+
+[data-day-color='9'] {
+  --day-color: var(--day-color-9);
+}
