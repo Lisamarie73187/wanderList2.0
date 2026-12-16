@@ -1,6 +1,10 @@
 import { Map } from '../../components/Map/index.tsx';
 import { TripDrawer } from '../../components/TripDrawer/index.tsx';
-import { Body, Link } from '../../components/ui/index.ts';
+import {
+  Body,
+  Link,
+  SpaceBetweenContainer,
+} from '../../components/ui/index.ts';
 import './page.css';
 
 interface MapPageProps {
@@ -14,14 +18,14 @@ const MapPage = async ({ searchParams }: MapPageProps) => {
   return (
     <div className="dashboard">
       <aside className="dashboard__panel">
-        <h1 className="dashboard__title">wanderlist.</h1>
+        <SpaceBetweenContainer>
+          <h1 className="dashboard__title">wanderlist.</h1>
+          <Link text="Back to trips" href="/" />
+        </SpaceBetweenContainer>
         {tripId ? (
           <TripDrawer tripId={tripId} />
         ) : (
-          <>
-            <Body text="No trip selected." />
-            <Link text="Back to your trips" href="/" />
-          </>
+          <Body text="No trip selected." />
         )}
       </aside>
       <main className="dashboard__map">
