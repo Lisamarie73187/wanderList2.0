@@ -23,14 +23,6 @@ export const TripForm = ({ onSaved }: TripFormProps) => {
         onChange={(value) => setValue('name', value)}
         error={errors.name}
       />
-      <Input
-        id="trip-destination"
-        label="Destination"
-        type="text"
-        value={values.destination}
-        onChange={(value) => setValue('destination', value)}
-        error={errors.destination}
-      />
       <DateRange
         id="trip-dates"
         label="Trip dates"
@@ -40,13 +32,6 @@ export const TripForm = ({ onSaved }: TripFormProps) => {
           setValue('startDate', startDate);
           setValue('endDate', endDate);
         }}
-      />
-      <Input
-        id="trip-notes"
-        label="Notes"
-        type="textarea"
-        value={values.notes}
-        onChange={(value) => setValue('notes', value)}
       />
       <PrimaryButton
         text="Create trip"

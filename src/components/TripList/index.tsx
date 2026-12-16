@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Trip } from '../../types/trip.ts';
 import { formatTripDates } from '../../utils/formatTripDates.ts';
 import { splitTripsByDate } from '../../utils/splitTripsByDate.ts';
-import { SectionHeading } from '../ui/index.ts';
+import { CalendarIcon, SectionHeading } from '../ui/index.ts';
 import './TripList.css';
 
 export interface TripListProps {
@@ -15,8 +15,8 @@ const TripItems = ({ trips }: TripListProps) => (
     {trips.map((trip) => (
       <li className="trip-list__item" key={trip.id}>
         <h3 className="trip-list__name">{trip.name}</h3>
-        <p className="trip-list__detail">{trip.destination}</p>
-        <p className="trip-list__detail">
+        <p className="trip-list__detail trip-list__dates">
+          <CalendarIcon />
           {formatTripDates(trip.startDate, trip.endDate)}
         </p>
       </li>

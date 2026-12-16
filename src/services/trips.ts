@@ -1,41 +1,59 @@
 import type { Trip, TripDetails } from '../types/trip.ts';
+import { createSlug } from '../utils/createSlug.ts';
+import { getSupabase } from './supabase.ts';
 
-const STORAGE_KEY = 'wanderlist.trips';
-const TRIP_FIELDS = [
-  'id',
-  'name',
-  'destination',
-  'startDate',
-  'endDate',
-  'notes',
-];
+const TABLE = 'trips';
+const COLUMNS = 'id, name, start_date, end_date';
+const SLUG_SUFFIX_LENGTH = 4;
 
-const isTrip = (value: unknown): value is Trip =>
-  typeof value === 'object' &&
-  value !== null &&
-  TRIP_FIELDS.every((field) => typeof Reflect.get(value, field) === 'string');
+interface TripRow {
+  id: string;
+  name: string;
+  start_date: string | null;
+  end_date: string | null;
+}
+
+const toTrip = (row: TripRow): Trip => ({
+  id: row.id,
+  name: row.name,
+  startDate: row.start_date ?? '',
+  endDate: row.end_date ?? '',
+});
+
+const createUniqueSlug = (name: string): string => {
+  const suffix = crypto.randomUUID().slice(0, SLUG_SUFFIX_LENGTH);
+
+  return `${createSlug(name)}-${suffix}`;
+};
 
 export const getTrips = async (): Promise<Trip[]> => {
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const { data, error } = await getSupabase()
+    .from(TABLE)
+    .select(COLUMNS)
+    .overrideTypes<TripRow[], { merge: false }>();
 
-  if (!stored) {
-    return [];
+  if (error) {
+    throw error;
   }
 
-  const trips: unknown = JSON.parse(stored);
-
-  if (!Array.isArray(trips) || !trips.every(isTrip)) {
-    throw new Error('Stored trips are not in the expected format.');
-  }
-
-  return trips;
+  return data.map(toTrip);
 };
 
 export const createTrip = async (details: TripDetails): Promise<Trip> => {
-  const trips = await getTrips();
-  const trip: Trip = { ...details, id: crypto.randomUUID() };
+  const { data, error } = await getSupabase()
+    .from(TABLE)
+    .insert({
+      name: details.name,
+      slug: createUniqueSlug(details.name),
+      start_date: details.startDate || null,
+      end_date: details.endDate || null,
+    })
+    .select(COLUMNS)
+    .single<TripRow>();
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...trips, trip]));
+  if (error) {
+    throw error;
+  }
 
-  return trip;
+  return toTrip(data);
 };

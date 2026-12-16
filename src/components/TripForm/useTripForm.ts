@@ -5,20 +5,15 @@ import type { TripFormErrors } from './types.ts';
 
 const EMPTY_VALUES: TripDetails = {
   name: '',
-  destination: '',
   startDate: '',
   endDate: '',
-  notes: '',
 };
 
-const getErrors = ({ name, destination }: TripDetails): TripFormErrors => {
+const getErrors = ({ name }: TripDetails): TripFormErrors => {
   const errors: TripFormErrors = {};
 
   if (!name.trim()) {
     errors.name = 'Enter a trip name.';
-  }
-  if (!destination.trim()) {
-    errors.destination = 'Enter a destination.';
   }
 
   return errors;

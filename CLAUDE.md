@@ -4,7 +4,7 @@
 
 - Stack: Next.js 16 (App Router), React 19, TypeScript 7. Linting with oxlint, formatting with Prettier. npm.
 - Styling: plain CSS, one file per component (see Styling). Design tokens are in `src/styles/tokens.css`. No CSS library.
-- Data: no API or Supabase client yet. Maps use Mapbox GL JS; set `NEXT_PUBLIC_MAPBOX_TOKEN` in `.env.local` (see `.env.example`).
+- Data: Supabase (`@supabase/supabase-js`), accessed only from `services/`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`. Maps use Mapbox GL JS; set `NEXT_PUBLIC_MAPBOX_TOKEN` in `.env.local` (see `.env.example`).
 - Commands:
   - `npm run dev`: start the dev server at http://localhost:3000
   - `npm run build`: typecheck and production build
