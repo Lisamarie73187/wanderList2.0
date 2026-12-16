@@ -17,14 +17,26 @@ import './PlaceCard.css';
 interface PlaceCardProps {
   place: NumberedPlace;
   colorIndex: number;
+  isSelected: boolean;
+  onSelect: () => void;
 }
 
-export const PlaceCard = ({ place, colorIndex }: PlaceCardProps) => {
-  const { myRating, setMyRating, imageSrc, meta, handleImageError } =
-    usePlaceCard(place);
+export const PlaceCard = ({
+  place,
+  colorIndex,
+  isSelected,
+  onSelect,
+}: PlaceCardProps) => {
+  const { cardRef, myRating, setMyRating, imageSrc, meta, handleImageError } =
+    usePlaceCard(place, isSelected);
+  const selectedClassName = isSelected ? 'place-card--selected' : '';
 
   return (
-    <li>
+    <li
+      ref={cardRef}
+      className={`place-card ${selectedClassName}`}
+      data-day-color={colorIndex}
+    >
       <Card>
         <VerticalContainer>
           <div className="place-card__media">
@@ -45,20 +57,31 @@ export const PlaceCard = ({ place, colorIndex }: PlaceCardProps) => {
               <NumberBadge number={place.number} colorIndex={colorIndex} />
             </div>
           </div>
-          <h3 className="place-card__name">{place.name}</h3>
+          <h3 className="place-card__name">
+            <button
+              type="button"
+              className="place-card__select"
+              aria-pressed={isSelected}
+              onClick={onSelect}
+            >
+              {place.name}
+            </button>
+          </h3>
           {place.rating !== null && (
             <Rating value={place.rating} reviewCount={place.review_count} />
           )}
           <Body text={meta} isMuted />
           {place.description && <Body text={place.description} isClamped />}
-          <Select
-            id={`rate-${place.id}`}
-            label="Rate this place"
-            value={myRating}
-            options={RATING_OPTIONS}
-            placeholder="Choose a rating"
-            onChange={setMyRating}
-          />
+          <div className="place-card__control">
+            <Select
+              id={`rate-${place.id}`}
+              label="Rate this place"
+              value={myRating}
+              options={RATING_OPTIONS}
+              placeholder="Choose a rating"
+              onChange={setMyRating}
+            />
+          </div>
         </VerticalContainer>
       </Card>
     </li>

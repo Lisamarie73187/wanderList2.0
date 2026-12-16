@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { NumberedPlace } from '../../../../types/place.ts';
 import { META_SEPARATOR, PHOTO_PATH } from './constants.ts';
 
-export const usePlaceCard = (place: NumberedPlace) => {
+export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
+  const cardRef = useRef<HTMLLIElement>(null);
   const [myRating, setMyRating] = useState('');
   const [hasImageFailed, setHasImageFailed] = useState(false);
 
@@ -16,7 +17,13 @@ export const usePlaceCard = (place: NumberedPlace) => {
     .filter(Boolean)
     .join(META_SEPARATOR);
 
+  useEffect(() => {
+    if (isSelected) {
+      cardRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [isSelected]);
+
   const handleImageError = () => setHasImageFailed(true);
 
-  return { myRating, setMyRating, imageSrc, meta, handleImageError };
+  return { cardRef, myRating, setMyRating, imageSrc, meta, handleImageError };
 };

@@ -1,3 +1,40 @@
+.place-card {
+  position: relative;
+  border-radius: var(--radius-md);
+}
+
+.place-card--selected {
+  outline: var(--border-width-md) solid var(--day-color);
+  outline-offset: var(--border-width-md);
+}
+
+.place-card__select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.place-card__select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.place-card__select:focus-visible::after {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.place-card__control {
+  position: relative;
+  z-index: 1;
+}
+
 .place-card__media {
   position: relative;
 }
