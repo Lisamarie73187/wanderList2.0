@@ -11,6 +11,7 @@ export const TripItems = ({ trips }: TripItemsProps) => (
     {trips.map((trip) => (
       <TripCard
         key={trip.id}
+        id={trip.id}
         name={trip.name}
         startDate={trip.startDate}
         endDate={trip.endDate}
