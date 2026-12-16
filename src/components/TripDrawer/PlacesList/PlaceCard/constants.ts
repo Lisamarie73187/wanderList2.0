@@ -1,10 +1,5 @@
 import type { SelectOption } from '../../../ui/index.ts';
 
-export const IMAGE_WIDTH = 640;
-export const IMAGE_HEIGHT = 360;
-export const PHOTO_PATH = (googlePlaceId: string): string =>
-  `/api/places/${googlePlaceId}/photo`;
-
 export const META_SEPARATOR = ' · ';
 
 export const RATING_OPTIONS: SelectOption[] = [

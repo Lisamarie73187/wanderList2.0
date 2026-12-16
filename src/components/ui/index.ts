@@ -39,3 +39,8 @@ export {
 export { Rating, type RatingProps } from './Rating/index.tsx';
 export { StarIcon, type StarIconProps } from './icons/StarIcon/index.tsx';
 export { NumberBadge, type NumberBadgeProps } from './NumberBadge/index.tsx';
+export { Photo, type PhotoProps } from './Photo/index.tsx';
+export {
+  CardHeading,
+  type CardHeadingProps,
+} from './text/CardHeading/index.tsx';
