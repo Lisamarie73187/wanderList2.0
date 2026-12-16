@@ -2,6 +2,7 @@
 
 import { useTrip } from '../../hooks/useTrip.ts';
 import { ErrorMessage, Skeleton } from '../ui/index.ts';
+import { PlacesList } from './PlacesList/index.tsx';
 import { TripHeader } from './TripHeader/index.tsx';
 
 interface TripDrawerProps {
@@ -21,10 +22,13 @@ export const TripDrawer = ({ tripId }: TripDrawerProps) => {
   }
 
   return (
-    <TripHeader
-      name={trip.name}
-      startDate={trip.startDate}
-      endDate={trip.endDate}
-    />
+    <>
+      <TripHeader
+        name={trip.name}
+        startDate={trip.startDate}
+        endDate={trip.endDate}
+      />
+      <PlacesList tripId={tripId} />
+    </>
   );
 };
