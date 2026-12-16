@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { TripForm } from '../../../components/TripForm/index.tsx';
+import { Link } from '../../../components/ui/index.ts';
 import './page.css';
 
 const NewTripPage = () => {
@@ -15,9 +15,7 @@ const NewTripPage = () => {
   return (
     <main className="new-trip">
       <div className="new-trip__content">
-        <Link className="new-trip__cancel" href="/">
-          Cancel
-        </Link>
+        <Link text="Cancel" href="/" />
         <h1 className="new-trip__title">New trip</h1>
         <TripForm onSaved={handleSaved} />
       </div>

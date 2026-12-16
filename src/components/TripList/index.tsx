@@ -1,28 +1,18 @@
-import Link from 'next/link';
 import { useState } from 'react';
 import type { Trip } from '../../types/trip.ts';
-import { formatTripDates } from '../../utils/formatTripDates.ts';
 import { splitTripsByDate } from '../../utils/splitTripsByDate.ts';
-import { CalendarIcon, SectionHeading } from '../ui/index.ts';
-import './TripList.css';
+import {
+  Body,
+  Link,
+  Section,
+  SectionHeading,
+  SpaceBetweenContainer,
+} from '../ui/index.ts';
+import { TripItems } from './TripItems/index.tsx';
 
 export interface TripListProps {
   trips: Trip[];
 }
-
-const TripItems = ({ trips }: TripListProps) => (
-  <ul className="trip-list__items">
-    {trips.map((trip) => (
-      <li className="trip-list__item" key={trip.id}>
-        <h3 className="trip-list__name">{trip.name}</h3>
-        <p className="trip-list__detail trip-list__dates">
-          <CalendarIcon />
-          {formatTripDates(trip.startDate, trip.endDate)}
-        </p>
-      </li>
-    ))}
-  </ul>
-);
 
 const getToday = () => new Date().toLocaleDateString('en-CA');
 
@@ -32,24 +22,22 @@ export const TripList = ({ trips }: TripListProps) => {
 
   return (
     <>
-      <section className="trip-list" aria-labelledby="upcoming-trips-title">
-        <div className="trip-list__header">
+      <Section labelledBy="upcoming-trips-title">
+        <SpaceBetweenContainer>
           <SectionHeading text="Upcoming trips" id="upcoming-trips-title" />
-          <Link className="trip-list__new" href="/trips/new">
-            New trip
-          </Link>
-        </div>
+          <Link text="New trip" href="/trips/new" isButton />
+        </SpaceBetweenContainer>
         {upcomingTrips.length ? (
           <TripItems trips={upcomingTrips} />
         ) : (
-          <p>No upcoming trips.</p>
+          <Body text="No upcoming trips." />
         )}
-      </section>
+      </Section>
       {pastTrips.length > 0 && (
-        <section className="trip-list" aria-labelledby="past-trips-title">
+        <Section labelledBy="past-trips-title">
           <SectionHeading text="Past trips" id="past-trips-title" />
           <TripItems trips={pastTrips} />
-        </section>
+        </Section>
       )}
     </>
   );

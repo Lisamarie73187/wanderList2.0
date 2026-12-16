@@ -11,10 +11,6 @@
   margin: 0 auto;
 }
 
-.new-trip__cancel {
-  color: var(--color-text);
-}
-
 .new-trip__title {
   font-size: var(--font-size-2xl);
 }
