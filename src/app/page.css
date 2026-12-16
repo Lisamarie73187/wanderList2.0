@@ -1,7 +1,7 @@
 .home {
   min-height: 100dvh;
   padding: var(--space-8) var(--space-4);
-  background-color: var(--color-background);
+  background-color: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-family);
 }
@@ -12,5 +12,6 @@
 }
 
 .home__title {
+  color: var(--color-primary);
   font-size: var(--font-size-2xl);
 }

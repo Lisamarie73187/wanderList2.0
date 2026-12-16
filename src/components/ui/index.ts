@@ -14,3 +14,4 @@ export {
   type SectionHeadingProps,
 } from './text/SectionHeading/index.tsx';
 export { DateRange, type DateRangeProps } from './inputs/DateRange/index.tsx';
+export { CalendarIcon } from './icons/CalendarIcon/index.tsx';
