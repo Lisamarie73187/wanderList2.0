@@ -1,0 +1,17 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+}
+
+.rating__stars {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.rating__text {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,27 @@
+.number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-8);
+  height: var(--space-8);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--day-color-0);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-on-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.number-badge[data-color='1'] {
+  background-color: var(--day-color-1);
+}
+
+.number-badge[data-color='2'] {
+  background-color: var(--day-color-2);
+}
+
+.number-badge[data-color='3'] {
+  background-color: var(--day-color-3);
+}

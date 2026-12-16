@@ -3,6 +3,7 @@
   --pink: #ef476f;
   --teal: #20b2aa;
   --yellow: #ffdb58;
+  --yellow-deep: #f9cb28;
   --orange: #ff9f1c;
   --cream: #fff8ed;
   --charcoal: #263238;
@@ -20,6 +21,12 @@
   --color-text-muted: #64748b;
   --color-border: #e2e8f0;
   --color-on-primary: var(--white);
+
+  /* Day colors */
+  --day-color-0: var(--color-primary);
+  --day-color-1: var(--color-secondary);
+  --day-color-2: var(--color-accent-warm);
+  --day-color-3: var(--yellow-deep);
 
   /* Buttons */
   --color-button-primary: #d12f59;

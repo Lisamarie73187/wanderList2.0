@@ -31,3 +31,11 @@ export { Section, type SectionProps } from './layout/Section/index.tsx';
 export { Card, type CardProps } from './layout/Card/index.tsx';
 export { Body, type BodyProps } from './text/Body/index.tsx';
 export { Link, type LinkProps } from './links/Link/index.tsx';
+export {
+  Select,
+  type SelectProps,
+  type SelectOption,
+} from './inputs/Select/index.tsx';
+export { Rating, type RatingProps } from './Rating/index.tsx';
+export { StarIcon, type StarIconProps } from './icons/StarIcon/index.tsx';
+export { NumberBadge, type NumberBadgeProps } from './NumberBadge/index.tsx';
