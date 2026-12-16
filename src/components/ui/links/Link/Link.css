@@ -1,0 +1,22 @@
+.link {
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+.link:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.link--button {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-button-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.link--button:hover {
+  background-color: var(--color-button-primary-hover);
+}
