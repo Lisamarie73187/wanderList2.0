@@ -2,18 +2,18 @@ import type { Trip, TripDetails } from '../types/trip.ts';
 import { createSlug } from '../utils/createSlug.ts';
 import { getSupabase } from './supabase.ts';
 
-const TABLE = 'trips';
-const COLUMNS = 'id, name, start_date, end_date';
+export const TABLE = 'trips';
+export const COLUMNS = 'id, name, start_date, end_date';
 const SLUG_SUFFIX_LENGTH = 4;
 
-interface TripRow {
+export interface TripRow {
   id: string;
   name: string;
   start_date: string | null;
   end_date: string | null;
 }
 
-const toTrip = (row: TripRow): Trip => ({
+export const toTrip = (row: TripRow): Trip => ({
   id: row.id,
   name: row.name,
   startDate: row.start_date ?? '',
