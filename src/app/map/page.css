@@ -6,5 +6,6 @@
 }
 
 .dashboard > main {
+  position: relative;
   min-width: 0;
 }
