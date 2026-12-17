@@ -15,16 +15,21 @@ export interface PlacesDaysProps {
 
 export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
   const { legsByDay, hasError } = useDriveLegs(days);
-  const dayViews = days.map((day) => ({
+  const dayViews = days.map((day, index) => ({
     day,
+    hasDivider: index < days.length - 1,
     legs: legsByDay[day.day] ?? NO_LEGS,
   }));
 
   return (
     <>
       <DriveLegsNotice hasError={hasError} />
-      {dayViews.map(({ day, legs }) => (
-        <Section key={day.day} labelledBy={`day-${day.day}-title`}>
+      {dayViews.map(({ day, legs, hasDivider }) => (
+        <Section
+          key={day.day}
+          labelledBy={`day-${day.day}-title`}
+          hasDivider={hasDivider}
+        >
           <DayHeader
             day={day.day}
             colorIndex={day.colorIndex}

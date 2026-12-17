@@ -20,6 +20,7 @@
   --color-text: var(--charcoal);
   --color-text-muted: #64748b;
   --color-border: #e2e8f0;
+  --color-divider: #cbd5e1;
   --color-on-primary: var(--white);
 
   /* Day colors */
