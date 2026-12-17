@@ -1,5 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { usePlaces } from '../../hooks/usePlaces.ts';
+import { createPlace } from '../../services/places.ts';
+import type { PlaceDetails } from '../../types/placeDetails.ts';
+import { getNextOrderIndex } from '../../utils/getNextOrderIndex.ts';
 import { getMapPins } from '../../utils/getMapPins.ts';
 import { groupPlacesByDay } from '../../utils/groupPlacesByDay.ts';
 import type { PlacesStatus, TripPlacesValue } from '../../types/tripPlaces.ts';
@@ -7,7 +10,7 @@ import type { PlacesStatus, TripPlacesValue } from '../../types/tripPlaces.ts';
 const STATUS_PRIORITY: PlacesStatus[] = ['loading', 'error', 'empty', 'ready'];
 
 export const useTripPlacesState = (tripId: string): TripPlacesValue => {
-  const { places, isLoading, error } = usePlaces(tripId);
+  const { places, isLoading, error, addLoadedPlace } = usePlaces(tripId);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
 
   const days = useMemo(() => groupPlacesByDay(places), [places]);
@@ -25,6 +28,18 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     [pins],
   );
 
+  const addPlace = async (details: PlaceDetails, day: number) => {
+    const savedPlace = await createPlace({
+      tripId,
+      details,
+      day,
+      orderIndex: getNextOrderIndex(places, day),
+    });
+
+    addLoadedPlace(savedPlace);
+    setSelectedPlaceId(savedPlace.id);
+  };
+
   const isStatus: Record<PlacesStatus, boolean> = {
     loading: isLoading,
     error: Boolean(error),
@@ -39,5 +54,6 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     status: status ?? 'ready',
     selectedPlaceId,
     selectPlace,
+    addPlace,
   };
 };
