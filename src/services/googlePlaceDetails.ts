@@ -1,6 +1,7 @@
 import type { PlaceDetails } from '../types/placeDetails.ts';
 import {
   GOOGLE_PLACES_BASE_URL,
+  GoogleApiError,
   fetchJson,
   getApiKey,
   withRequestSlot,
@@ -39,11 +40,14 @@ const toPlaceDetails = (
   const { displayName, formattedAddress, location } = response;
 
   if (!displayName || !formattedAddress || !location) {
-    throw new Error('Google returned an incomplete place.');
+    throw new GoogleApiError(
+      'Google returned an incomplete place.',
+      'upstream',
+    );
   }
 
   return {
-    google_place_id: googlePlaceId,
+    google_place_id: response.id ?? googlePlaceId,
     name: displayName.text,
     address: formattedAddress,
     lat: location.latitude,

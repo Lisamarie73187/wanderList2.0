@@ -2,6 +2,18 @@ export const GOOGLE_PLACES_BASE_URL = 'https://places.googleapis.com/v1';
 export const STATUS_NOT_FOUND = 404;
 
 const MAX_CONCURRENT_REQUESTS = 6;
+const REQUEST_TIMEOUT_MS = 10000;
+
+type GoogleApiErrorKind = 'config' | 'upstream';
+
+export class GoogleApiError extends Error {
+  kind: GoogleApiErrorKind;
+
+  constructor(message: string, kind: GoogleApiErrorKind) {
+    super(message);
+    this.kind = kind;
+  }
+}
 
 let activeRequests = 0;
 const waitingRequests: (() => void)[] = [];
@@ -42,7 +54,7 @@ export const getApiKey = (): string => {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
 
   if (!apiKey) {
-    throw new Error('GOOGLE_PLACES_API_KEY is not set.');
+    throw new GoogleApiError('GOOGLE_PLACES_API_KEY is not set.', 'config');
   }
 
   return apiKey;
@@ -53,16 +65,23 @@ export const fetchJson = async <T>(
   apiKey: string,
   init: RequestInit = {},
 ): Promise<T | null> => {
+  const headers = new Headers(init.headers);
+  headers.set('X-Goog-Api-Key', apiKey);
+
   const response = await fetch(url, {
     ...init,
-    headers: { ...init.headers, 'X-Goog-Api-Key': apiKey },
+    headers,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (response.status === STATUS_NOT_FOUND) {
     return null;
   }
   if (!response.ok) {
-    throw new Error(`Google Places request failed with ${response.status}.`);
+    throw new GoogleApiError(
+      `Google Places request failed with ${response.status}.`,
+      'upstream',
+    );
   }
 
   return response.json() as Promise<T>;

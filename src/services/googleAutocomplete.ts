@@ -8,7 +8,7 @@ interface AutocompleteResponse {
   suggestions?: {
     placePrediction?: {
       placeId: string;
-      structuredFormat: {
+      structuredFormat?: {
         mainText: { text: string };
         secondaryText?: { text: string };
       };
@@ -56,12 +56,19 @@ export const searchPlaces = async ({
 
   return (response?.suggestions ?? [])
     .flatMap(({ placePrediction }) =>
-      placePrediction ? [placePrediction] : [],
+      placePrediction?.structuredFormat
+        ? [
+            {
+              placeId: placePrediction.placeId,
+              ...placePrediction.structuredFormat,
+            },
+          ]
+        : [],
     )
     .slice(0, MAX_SUGGESTIONS)
-    .map(({ placeId, structuredFormat }) => ({
+    .map(({ placeId, mainText, secondaryText }) => ({
       googlePlaceId: placeId,
-      name: structuredFormat.mainText.text,
-      address: structuredFormat.secondaryText?.text ?? '',
+      name: mainText.text,
+      address: secondaryText?.text ?? '',
     }));
 };
