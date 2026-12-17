@@ -11,8 +11,11 @@ export const AddPlace = () => {
     dayOptions,
     defaultDay,
     isAlreadyAdded,
+    isSaving,
+    hasError,
     handlePick,
     handleClose,
+    handleConfirm,
   } = useAddPlace();
 
   return (
@@ -24,7 +27,9 @@ export const AddPlace = () => {
         dayOptions={dayOptions}
         defaultDay={defaultDay}
         isAlreadyAdded={isAlreadyAdded}
-        onConfirm={handleClose}
+        isSaving={isSaving}
+        hasError={hasError}
+        onConfirm={handleConfirm}
         onClose={handleClose}
       />
     </>
