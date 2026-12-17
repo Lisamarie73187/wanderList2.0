@@ -28,7 +28,7 @@ export const TripDrawer = ({ tripId }: TripDrawerProps) => {
         startDate={trip.startDate}
         endDate={trip.endDate}
       />
-      <PlacesList />
+      <PlacesList startDate={trip.startDate} />
     </>
   );
 };

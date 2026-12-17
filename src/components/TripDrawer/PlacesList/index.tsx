@@ -10,6 +10,11 @@ import type { PlacesStatus } from '../../../types/tripPlaces.ts';
 
 interface PlacesViewProps {
   days: DayGroup[];
+  startDate: string;
+}
+
+interface PlacesListProps {
+  startDate: string;
 }
 
 const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
@@ -21,9 +26,9 @@ const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
   ready: PlacesDays,
 };
 
-export const PlacesList = () => {
+export const PlacesList = ({ startDate }: PlacesListProps) => {
   const { days, status } = useTripPlaces();
   const PlacesView = PLACES_VIEWS[status];
 
-  return <PlacesView days={days} />;
+  return <PlacesView days={days} startDate={startDate} />;
 };
