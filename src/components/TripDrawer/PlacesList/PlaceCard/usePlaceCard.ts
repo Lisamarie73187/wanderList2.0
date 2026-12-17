@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NumberedPlace } from '../../../../types/place.ts';
 import { getPlacePhotoSrc } from '../../../../utils/getPlacePhotoSrc.ts';
-import { META_SEPARATOR } from './constants.ts';
+import { META_SEPARATOR, REDUCED_MOTION_QUERY } from './constants.ts';
 
 export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
   const cardRef = useRef<HTMLLIElement>(null);
@@ -14,7 +14,13 @@ export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
 
   useEffect(() => {
     if (isSelected) {
-      cardRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const prefersReducedMotion =
+        window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+      cardRef.current?.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     }
   }, [isSelected]);
 

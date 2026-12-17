@@ -1,8 +1,6 @@
 import { useContext } from 'react';
-import {
-  TripPlacesContext,
-  type TripPlacesValue,
-} from '../components/TripPlaces/TripPlacesContext.ts';
+import type { TripPlacesValue } from '../types/tripPlaces.ts';
+import { TripPlacesContext } from './TripPlacesContext.ts';
 
 export const useTripPlaces = (): TripPlacesValue => {
   const value = useContext(TripPlacesContext);

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { TripPlacesContext } from './TripPlacesContext.ts';
+import { TripPlacesContext } from '../../hooks/TripPlacesContext.ts';
 import { useTripPlacesState } from './useTripPlacesState.ts';
 
 interface TripPlacesProviderProps {

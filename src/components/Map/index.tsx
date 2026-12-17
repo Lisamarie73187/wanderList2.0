@@ -3,6 +3,7 @@
 import 'mapbox-gl/dist/mapbox-gl.css';
 import type { MapPin } from '../../types/mapPin.ts';
 import { ErrorMessage } from '../ui/index.ts';
+import { IGNORE_SELECTION, NO_PINS } from './constants.ts';
 import './Map.css';
 import { useMap } from './useMap.ts';
 import { useMapPins } from './useMapPins.ts';
@@ -13,9 +14,6 @@ export interface MapProps {
   selectedPlaceId?: string | null;
   onSelectPin?: (id: string) => void;
 }
-
-const NO_PINS: MapPin[] = [];
-const IGNORE_SELECTION = () => undefined;
 
 export const Map = ({
   pins = NO_PINS,

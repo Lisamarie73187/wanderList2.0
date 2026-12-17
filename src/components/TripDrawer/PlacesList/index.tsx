@@ -6,7 +6,7 @@ import { Body, ErrorMessage } from '../../ui/index.ts';
 import { PlacesDays } from './PlacesDays/index.tsx';
 import { PlacesListSkeleton } from './PlacesListSkeleton/index.tsx';
 import { useTripPlaces } from '../../../hooks/useTripPlaces.ts';
-import type { PlacesStatus } from '../../TripPlaces/TripPlacesContext.ts';
+import type { PlacesStatus } from '../../../types/tripPlaces.ts';
 
 interface PlacesViewProps {
   days: DayGroup[];

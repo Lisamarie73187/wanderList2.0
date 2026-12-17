@@ -1,10 +1,13 @@
 import mapboxgl from 'mapbox-gl';
 import { useEffect, useRef, type RefObject } from 'react';
 import type { MapPin } from '../../types/mapPin.ts';
-import { createPinElement, SELECTED_PIN_CLASS } from './createPinElement.ts';
-
-const FIT_PADDING = { top: 90, right: 90, bottom: 60, left: 60 };
-const FIT_MAX_ZOOM = 14;
+import {
+  FIT_MAX_ZOOM,
+  FIT_PADDING,
+  PIN_BUTTON_CLASS,
+  SELECTED_PIN_CLASS,
+} from './constants.ts';
+import { createPinElement } from './createPinElement.ts';
 
 interface UseMapPinsOptions {
   mapRef: RefObject<mapboxgl.Map | null>;
@@ -55,9 +58,14 @@ export const useMapPins = ({
     const map = mapRef.current;
     const selectedPin = pins.find((pin) => pin.id === selectedPlaceId);
 
-    elementsRef.current.forEach((element, id) =>
-      element.classList.toggle(SELECTED_PIN_CLASS, id === selectedPlaceId),
-    );
+    elementsRef.current.forEach((element, id) => {
+      const isSelected = id === selectedPlaceId;
+
+      element.classList.toggle(SELECTED_PIN_CLASS, isSelected);
+      element
+        .querySelector(`.${PIN_BUTTON_CLASS}`)
+        ?.setAttribute('aria-pressed', String(isSelected));
+    });
 
     if (!map || !selectedPin) {
       return;

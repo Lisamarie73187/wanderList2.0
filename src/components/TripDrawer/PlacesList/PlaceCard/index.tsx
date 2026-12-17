@@ -11,7 +11,11 @@ import {
   Select,
   VerticalContainer,
 } from '../../../ui/index.ts';
-import { RATING_OPTIONS } from './constants.ts';
+import {
+  CARD_CLASS,
+  RATING_OPTIONS,
+  SELECTED_CARD_CLASS,
+} from './constants.ts';
 import { usePlaceCard } from './usePlaceCard.ts';
 import './PlaceCard.css';
 
@@ -32,14 +36,10 @@ export const PlaceCard = ({
     place,
     isSelected,
   );
-  const selectedClassName = isSelected ? 'place-card--selected' : '';
+  const className = isSelected ? SELECTED_CARD_CLASS : CARD_CLASS;
 
   return (
-    <li
-      ref={cardRef}
-      className={`place-card ${selectedClassName}`}
-      data-day-color={colorIndex}
-    >
+    <li ref={cardRef} className={className} data-day-color={colorIndex}>
       <Card>
         <VerticalContainer>
           <div className="place-card__media">
