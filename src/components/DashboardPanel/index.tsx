@@ -8,10 +8,12 @@ interface DashboardPanelProps {
 
 export const DashboardPanel = ({ children }: DashboardPanelProps) => (
   <aside className="dashboard__panel">
-    <SpaceBetweenContainer>
-      <h1 className="dashboard__title">wanderlist.</h1>
-      <Link text="Back to trips" href="/" />
-    </SpaceBetweenContainer>
+    <header className="dashboard__header">
+      <SpaceBetweenContainer>
+        <h1 className="dashboard__title">wanderlist.</h1>
+        <Link text="Back to trips" href="/" />
+      </SpaceBetweenContainer>
+    </header>
     {children}
   </aside>
 );
