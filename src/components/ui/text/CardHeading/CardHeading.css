@@ -5,3 +5,37 @@
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
 }
+
+.card-heading__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.card-heading__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.card-heading__button:focus-visible::after {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.card-heading--truncated .card-heading__button {
+  display: block;
+  width: 100%;
+}
+
+.card-heading--truncated .card-heading__text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

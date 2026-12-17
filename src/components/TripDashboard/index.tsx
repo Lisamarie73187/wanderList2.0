@@ -11,7 +11,7 @@ export const TripDashboard = ({ tripId }: TripDashboardProps) => (
   <TripPlacesProvider key={tripId} tripId={tripId}>
     <div className="dashboard">
       <DashboardPanel>
-        <TripDrawer key={tripId} tripId={tripId} />
+        <TripDrawer tripId={tripId} />
       </DashboardPanel>
       <main>
         <TripMap />

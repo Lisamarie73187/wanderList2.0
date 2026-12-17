@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { NumberedPlace } from '../../../../types/place.ts';
 import { getPlacePhotoSrc } from '../../../../utils/getPlacePhotoSrc.ts';
 import { META_SEPARATOR, REDUCED_MOTION_QUERY } from './constants.ts';
 
 export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
   const cardRef = useRef<HTMLLIElement>(null);
-  const [myRating, setMyRating] = useState('');
 
   const imageSrc = getPlacePhotoSrc(place);
   const meta = [place.category, place.address]
@@ -24,5 +23,5 @@ export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
     }
   }, [isSelected]);
 
-  return { cardRef, myRating, setMyRating, imageSrc, meta };
+  return { cardRef, imageSrc, meta };
 };

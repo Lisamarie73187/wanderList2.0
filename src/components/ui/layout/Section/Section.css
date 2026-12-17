@@ -1,0 +1,3 @@
+.section[data-divider='true'] {
+  border-bottom: var(--border-width-md) dashed var(--color-divider);
+}

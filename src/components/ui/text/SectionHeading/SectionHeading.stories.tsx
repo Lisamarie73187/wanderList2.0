@@ -19,3 +19,7 @@ export const LongText: Story = {
     text: 'A much longer heading that shows how the text wraps onto a second line',
   },
 };
+
+export const DayPill: Story = {
+  args: { text: 'Day 1', colorIndex: 1 },
+};

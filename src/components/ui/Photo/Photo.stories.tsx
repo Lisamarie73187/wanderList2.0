@@ -25,3 +25,7 @@ export const Empty: Story = {
 export const FailedToLoad: Story = {
   args: { src: BROKEN_PHOTO },
 };
+
+export const Fill: Story = {
+  args: { fit: 'fill' },
+};

@@ -1,18 +1,43 @@
-import type { ReactNode } from 'react';
 import './CardHeading.css';
 
-interface CardHeadingTextProps {
+interface CardHeadingProps {
   text: string;
-  children?: never;
+  isSelected?: boolean;
+  isTruncated?: boolean;
+  onSelect?: () => void;
 }
 
-interface CardHeadingWrapProps {
-  text?: never;
-  children: ReactNode;
-}
+const headingClass: Record<'true' | 'false', string> = {
+  true: 'card-heading card-heading--truncated',
+  false: 'card-heading',
+};
 
-export type CardHeadingProps = CardHeadingTextProps | CardHeadingWrapProps;
+export const CardHeading = ({
+  text,
+  isSelected = false,
+  isTruncated = false,
+  onSelect,
+}: CardHeadingProps) => {
+  const className = headingClass[String(isTruncated) as 'true' | 'false'];
 
-export const CardHeading = ({ text, children }: CardHeadingProps) => (
-  <h3 className="card-heading">{children ?? text}</h3>
-);
+  if (!onSelect) {
+    return (
+      <h3 className={className}>
+        <span className="card-heading__text">{text}</span>
+      </h3>
+    );
+  }
+
+  return (
+    <h3 className={className}>
+      <button
+        type="button"
+        className="card-heading__button"
+        aria-pressed={isSelected}
+        onClick={onSelect}
+      >
+        <span className="card-heading__text">{text}</span>
+      </button>
+    </h3>
+  );
+};

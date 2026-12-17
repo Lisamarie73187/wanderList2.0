@@ -20,3 +20,7 @@ export const WithoutReviewCount: Story = {
 export const LowRating: Story = {
   args: { value: 2.3, reviewCount: 12 },
 };
+
+export const Compact: Story = {
+  args: { variant: 'compact' },
+};

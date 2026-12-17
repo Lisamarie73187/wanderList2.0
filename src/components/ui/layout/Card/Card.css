@@ -5,6 +5,10 @@
   box-shadow: var(--shadow-md);
 }
 
+.card--none {
+  overflow: hidden;
+}
+
 .card--md {
   padding: var(--space-4);
 }

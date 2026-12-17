@@ -24,3 +24,10 @@ export const Clamped: Story = {
     isClamped: true,
   },
 };
+
+export const Truncated: Story = {
+  args: {
+    text: 'National park · Parc national du Mont-Tremblant, Lac-Supérieur, Québec, Canada',
+    isTruncated: true,
+  },
+};

@@ -20,14 +20,15 @@
   --color-text: var(--charcoal);
   --color-text-muted: #64748b;
   --color-border: #e2e8f0;
+  --color-divider: #cbd5e1;
   --color-on-primary: var(--white);
 
   /* Day colors */
   --day-color-0: var(--color-primary);
   --day-color-1: var(--color-secondary);
-  --day-color-2: var(--color-accent-warm);
-  --day-color-3: var(--yellow-deep);
-  --day-color-4: #7b5cd6;
+  --day-color-2: #7b5cd6;
+  --day-color-3: var(--color-accent-warm);
+  --day-color-4: var(--yellow-deep);
   --day-color-5: #3a9d5d;
   --day-color-6: #2f6fe0;
   --day-color-7: #c2379b;

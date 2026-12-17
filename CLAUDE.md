@@ -21,6 +21,7 @@
 
 - Read the surrounding code first and match its patterns before adding new ones.
 - For changes that touch 3 or more files, outline the plan first and wait for my OK before editing.
+- A request that names the exact changes, like "fix these nits", counts as the OK. Otherwise outline first.
 - Keep changes scoped to the task. Don't refactor unrelated code; mention it instead.
 - Ask before adding a dependency.
 - Before calling a task done, run typecheck, lint, and tests, and fix what fails.
@@ -30,6 +31,9 @@
 
 - Never commit or push unless I ask.
 - Working on `main` is fine.
+- Never commit `docs/PRD.md`. Keep it untracked.
+- For stacked PRs, say which branch each PR is based on. Retarget to `main` once the base merges.
+- The dev server runs on port 3002. Never stop it.
 - Keep commits small and focused on one change.
 
 ## Components
@@ -52,6 +56,8 @@ export const ProjectCard = ({ title, onSelect }: ProjectCardProps) => { ... };
 - Components handle rendering only. No fetching, data shaping, or business rules. If there's more than a few lines of logic before the `return`, move it into a hook.
 - Short inline event handlers that only pass a value along are fine. Put anything with logic above the `return`.
 - Keep JSX to simple expressions, with no logic inside it.
+- Never pass React nodes as props, like `drawer={<Body />}`. `children` is only for wrapping content. For different layouts, make different components.
+- A page file only picks which component to render. Split by state into separate components, with no branching in the page JSX.
 - One job per component. Split at ~100 lines or when it renders more than one distinct section.
 - Max 200 lines per file.
 - Render every state the hook exposes: loading, error, empty, success. Use early returns.
@@ -60,6 +66,8 @@ export const ProjectCard = ({ title, onSelect }: ProjectCardProps) => { ... };
 ## Markup
 
 - No wrapper `div`s that do nothing. Return a fragment or the child directly.
+- Don't create a component that only renders a plain element around `children`. Use the element directly.
+- Toggle buttons set `aria-pressed`.
 - Use semantic elements: `button` for actions, `a` for navigation, `ul`/`li` for lists, `section`, `nav`, `header`, `main`, `form`, `label`.
 - Never put `onClick` on a `div` or `span`.
 - Every input has a label. Meaningful images get alt text; decorative ones get `alt=""`.
@@ -129,6 +137,7 @@ const label = statusLabel[status];
 - Type maps as `Record<Union, Value>` so TypeScript errors when a case is missing.
 - The same goes for rendering: map a value to a component instead of branching in JSX.
 - Early returns for loading, error, and empty states are fine. They're guard clauses, not branching logic.
+- Don't build class names by joining strings, which leaves stray spaces. Give each variant a named constant and pick between them.
 
 ## Error handling
 
@@ -141,6 +150,7 @@ const label = statusLabel[status];
 ## Reusable UI
 
 - Shared primitives (Button, Input, Card, Modal) live in `components/ui/`. Check there before building a new one.
+- Any element used in two or more places, or with its own fallback state (photo, badge, card title), becomes a `components/ui/` primitive.
 - Use the `components/ui/` primitives instead of writing your own headings, inputs, buttons, error messages or loading placeholders.
 - Put new primitives under `buttons/`, `inputs/` or `text/` when they fit one.
 - Every UI component has a Storybook story.
@@ -159,6 +169,7 @@ const label = statusLabel[status];
 
 - Use the project's styling system only. No inline styles.
 - A component's CSS lives in that component's folder, next to `index.tsx`, and is named after the component. Global CSS is only for tokens and resets.
+- A class used by two components lives in the CSS of the route that renders them. Never copy it into both.
 - No hard-coded colors, spacing, or font sizes. Use theme tokens or CSS variables.
 
 ## Naming

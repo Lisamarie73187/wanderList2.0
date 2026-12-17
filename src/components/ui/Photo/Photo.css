@@ -1,13 +1,21 @@
 .photo {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   object-fit: cover;
 }
 
-.photo--empty {
+.photo[data-fit='wide'] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.photo[data-fit='fill'] {
+  height: 100%;
+  border-radius: 0;
+}
+
+.photo[data-empty] {
   background: linear-gradient(
     135deg,
     var(--color-primary),
