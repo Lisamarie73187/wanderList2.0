@@ -1,6 +1,5 @@
 import type { Coordinate } from '../types/coordinate.ts';
 import type { DriveLeg } from '../types/driveLeg.ts';
-import { getRouteSegments } from '../utils/getRouteSegments.ts';
 import { readCachedDriveLegs, writeCachedDriveLegs } from './driveLegCache.ts';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
@@ -10,9 +9,13 @@ interface DirectionsResponse {
   routes?: { legs: { distance: number; duration: number }[] }[];
 }
 
-const getSegmentLegs = async (
+export const getRouteSegmentLegs = async (
   coordinates: Coordinate[],
 ): Promise<DriveLeg[]> => {
+  if (!MAPBOX_TOKEN) {
+    throw new Error('Missing Mapbox token.');
+  }
+
   const path = coordinates.map(({ lng, lat }) => `${lng},${lat}`).join(';');
   const cached = readCachedDriveLegs(path);
 
@@ -41,32 +44,6 @@ const getSegmentLegs = async (
   }));
 
   writeCachedDriveLegs(path, legs);
-
-  return legs;
-};
-
-export const getDriveLegs = async (
-  coordinates: Coordinate[],
-): Promise<(DriveLeg | null)[]> => {
-  const legs: (DriveLeg | null)[] = Array.from(
-    { length: Math.max(coordinates.length - 1, 0) },
-    () => null,
-  );
-  const segments = getRouteSegments(coordinates);
-
-  if (segments.length > 0 && !MAPBOX_TOKEN) {
-    throw new Error('Missing Mapbox token.');
-  }
-
-  await Promise.all(
-    segments.map(async ({ startIndex, coordinates: points }) => {
-      const segmentLegs = await getSegmentLegs(points);
-
-      segmentLegs.forEach((leg, offset) => {
-        legs[startIndex + offset] = leg;
-      });
-    }),
-  );
 
   return legs;
 };

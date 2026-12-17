@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getDriveLegs } from '../services/directions.ts';
+import { getRouteSegmentLegs } from '../services/directions.ts';
 import type { DriveLeg } from '../types/driveLeg.ts';
+import { getRouteSegments } from '../utils/getRouteSegments.ts';
 import type { DayGroup } from '../utils/groupPlacesByDay.ts';
+import { splitLegsByDay } from '../utils/splitLegsByDay.ts';
 
 export const useDriveLegs = (days: DayGroup[]) => {
   const [legsByDay, setLegsByDay] = useState<
@@ -11,23 +13,32 @@ export const useDriveLegs = (days: DayGroup[]) => {
 
   useEffect(() => {
     let isCurrent = true;
+    const places = days.flatMap(({ places: dayPlaces }) => dayPlaces);
+    const segments = getRouteSegments(places);
 
-    Promise.allSettled(days.map(({ places }) => getDriveLegs(places))).then(
-      (results) => {
-        if (!isCurrent) {
-          return;
+    Promise.allSettled(
+      segments.map(({ coordinates }) => getRouteSegmentLegs(coordinates)),
+    ).then((results) => {
+      if (!isCurrent) {
+        return;
+      }
+
+      const legs: (DriveLeg | null)[] = Array.from(
+        { length: Math.max(places.length - 1, 0) },
+        () => null,
+      );
+
+      results.forEach((result, index) => {
+        if (result.status === 'fulfilled') {
+          result.value.forEach((leg, offset) => {
+            legs[segments[index].startIndex + offset] = leg;
+          });
         }
+      });
 
-        const loadedLegs = days.flatMap(({ day }, index) => {
-          const result = results[index];
-
-          return result.status === 'fulfilled' ? [[day, result.value]] : [];
-        });
-
-        setLegsByDay(Object.fromEntries(loadedLegs));
-        setHasError(results.some(({ status }) => status === 'rejected'));
-      },
-    );
+      setLegsByDay(splitLegsByDay(days, legs));
+      setHasError(results.some(({ status }) => status === 'rejected'));
+    });
 
     return () => {
       isCurrent = false;
