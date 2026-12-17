@@ -1,0 +1,13 @@
+.modal {
+  width: min(90vw, 28rem);
+  padding: var(--space-6);
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+}
+
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 40%);
+}

@@ -44,3 +44,8 @@ export { CardHeading } from './text/CardHeading/index.tsx';
 export { ChevronIcon } from './icons/ChevronIcon/index.tsx';
 export { Pill, type PillProps } from './Pill/index.tsx';
 export { ArrowDownIcon } from './icons/ArrowDownIcon/index.tsx';
+export {
+  SearchInput,
+  type SearchInputProps,
+} from './inputs/SearchInput/index.tsx';
+export { Modal, type ModalProps } from './Modal/index.tsx';
