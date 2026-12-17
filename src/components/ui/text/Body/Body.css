@@ -5,13 +5,19 @@
   font-size: var(--font-size-md);
 }
 
-.body--muted {
+.body[data-muted='true'] {
   color: var(--color-text-muted);
 }
 
-.body--clamped {
+.body[data-clamped='true'] {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+.body[data-truncated='true'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

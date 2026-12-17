@@ -4,15 +4,21 @@ export interface BodyProps {
   text: string;
   isMuted?: boolean;
   isClamped?: boolean;
+  isTruncated?: boolean;
 }
 
 export const Body = ({
   text,
   isMuted = false,
   isClamped = false,
-}: BodyProps) => {
-  const mutedClassName = isMuted ? 'body--muted' : '';
-  const clampedClassName = isClamped ? 'body--clamped' : '';
-
-  return <p className={`body ${mutedClassName} ${clampedClassName}`}>{text}</p>;
-};
+  isTruncated = false,
+}: BodyProps) => (
+  <p
+    className="body"
+    data-muted={isMuted}
+    data-clamped={isClamped}
+    data-truncated={isTruncated}
+  >
+    {text}
+  </p>
+);

@@ -15,3 +15,7 @@
 .rating__text {
   color: var(--color-text-muted);
 }
+
+.rating__value {
+  color: var(--color-text);
+}
