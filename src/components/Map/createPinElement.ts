@@ -1,5 +1,8 @@
 import type { MapPin } from '../../types/mapPin.ts';
-import { PIN_BUTTON_CLASS, PIN_CLASS, PIN_LABEL } from './constants.ts';
+import { PIN_BUTTON_CLASS, PIN_CLASS } from './constants.ts';
+
+const getPinLabel = (pin: MapPin): string =>
+  `Day ${pin.day}, place ${pin.number}: ${pin.name}`;
 
 export const createPinElement = (
   pin: MapPin,
@@ -13,7 +16,7 @@ export const createPinElement = (
   button.className = PIN_BUTTON_CLASS;
   button.dataset.dayColor = String(pin.colorIndex);
   button.textContent = String(pin.number);
-  button.setAttribute('aria-label', PIN_LABEL(pin));
+  button.setAttribute('aria-label', getPinLabel(pin));
   button.setAttribute('aria-pressed', 'false');
   button.addEventListener('click', () => onSelect(pin.id));
 
