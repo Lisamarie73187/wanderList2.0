@@ -1,11 +1,54 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc", "nextjs"],
+  "plugins": ["react", "typescript", "oxc", "nextjs", "import", "jsx-a11y"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
       "warn",
       { "allowConstantExport": true, "allowExportNames": ["metadata"] }
-    ]
-  }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-non-null-assertion": "error",
+    "import/no-default-export": "error",
+    "react/jsx-props-no-spreading": "error",
+    "react/forbid-dom-props": ["error", { "forbid": ["style"] }],
+    "react/no-array-index-key": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "no-console": "error",
+    "no-warning-comments": ["error", { "terms": ["todo", "fixme"] }],
+    "no-nested-ternary": "error",
+    "no-else-return": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/no-static-element-interactions": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/label-has-associated-control": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/app/**/page.tsx",
+        "src/app/**/layout.tsx",
+        "src/app/**/error.tsx",
+        "src/app/**/not-found.tsx",
+        "src/app/**/loading.tsx",
+        "**/*.stories.tsx",
+        "*.config.ts",
+        "*.config.mjs",
+        ".storybook/**"
+      ],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      "files": ["src/**/*.tsx", "src/**/use*.ts"],
+      "rules": {
+        "max-lines": ["error", { "max": 200, "skipBlankLines": true }]
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "src/test/**"],
+      "rules": { "no-console": "off" }
+    }
+  ]
 }
