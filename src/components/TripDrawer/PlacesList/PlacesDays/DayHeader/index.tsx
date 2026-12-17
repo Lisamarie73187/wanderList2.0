@@ -24,7 +24,7 @@ export const DayHeader = ({
 
   return (
     <SpaceBetweenContainer>
-      <HorizontalContainer>
+      <HorizontalContainer gap="lg">
         <SectionHeading
           text={`Day ${day}`}
           id={`day-${day}-title`}

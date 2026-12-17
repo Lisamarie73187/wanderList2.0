@@ -3,3 +3,7 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+.horizontal-container[data-gap='lg'] {
+  gap: var(--space-4);
+}
