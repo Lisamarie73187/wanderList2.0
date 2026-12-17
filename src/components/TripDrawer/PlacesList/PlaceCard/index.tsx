@@ -5,17 +5,12 @@ import {
   Body,
   Card,
   CardHeading,
+  ChevronIcon,
   NumberBadge,
   Photo,
   Rating,
-  Select,
   VerticalContainer,
 } from '../../../ui/index.ts';
-import {
-  CARD_CLASS,
-  RATING_OPTIONS,
-  SELECTED_CARD_CLASS,
-} from './constants.ts';
 import { usePlaceCard } from './usePlaceCard.ts';
 import './PlaceCard.css';
 
@@ -26,54 +21,52 @@ interface PlaceCardProps {
   onSelect: () => void;
 }
 
+const cardClass: Record<'true' | 'false', string> = {
+  true: 'place-card place-card--selected',
+  false: 'place-card',
+};
+
 export const PlaceCard = ({
   place,
   colorIndex,
   isSelected,
   onSelect,
 }: PlaceCardProps) => {
-  const { cardRef, myRating, setMyRating, imageSrc, meta } = usePlaceCard(
-    place,
-    isSelected,
-  );
-  const className = isSelected ? SELECTED_CARD_CLASS : CARD_CLASS;
+  const { cardRef, imageSrc, meta } = usePlaceCard(place, isSelected);
+  const className = cardClass[String(isSelected) as 'true' | 'false'];
 
   return (
     <li ref={cardRef} className={className} data-day-color={colorIndex}>
-      <Card>
-        <VerticalContainer>
+      <Card size="none">
+        <div className="place-card__row">
           <div className="place-card__media">
-            <Photo src={imageSrc} />
+            <Photo src={imageSrc} fit="fill" />
             <div className="place-card__badge">
               <NumberBadge number={place.number} colorIndex={colorIndex} />
             </div>
           </div>
-          <CardHeading>
-            <button
-              type="button"
-              className="place-card__select"
-              aria-pressed={isSelected}
-              onClick={onSelect}
-            >
-              {place.name}
-            </button>
-          </CardHeading>
-          {place.rating !== null && (
-            <Rating value={place.rating} reviewCount={place.review_count} />
-          )}
-          <Body text={meta} isMuted />
-          {place.description && <Body text={place.description} isClamped />}
-          <div className="place-card__control">
-            <Select
-              id={`rate-${place.id}`}
-              label="Rate this place"
-              value={myRating}
-              options={RATING_OPTIONS}
-              placeholder="Choose a rating"
-              onChange={setMyRating}
-            />
+          <div className="place-card__content">
+            <VerticalContainer>
+              <CardHeading
+                text={place.name}
+                isSelected={isSelected}
+                isTruncated
+                onSelect={onSelect}
+              />
+              {place.rating !== null && (
+                <Rating
+                  value={place.rating}
+                  reviewCount={place.review_count}
+                  variant="compact"
+                />
+              )}
+              <Body text={meta} isMuted isTruncated />
+            </VerticalContainer>
           </div>
-        </VerticalContainer>
+          <div className="place-card__chevron">
+            <ChevronIcon />
+          </div>
+        </div>
       </Card>
     </li>
   );

@@ -8,35 +8,28 @@
   outline-offset: var(--border-width-md);
 }
 
-.place-card__select {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
+.place-card__row {
+  display: grid;
+  grid-template-columns: calc(var(--space-16) * 2) 1fr auto;
+  height: calc(var(--space-16) * 2);
+  align-items: stretch;
 }
 
-.place-card__select::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-md);
+.place-card__content {
+  align-self: center;
+  min-width: 0;
+  padding: 0 var(--space-4);
 }
 
-.place-card__select:focus-visible::after {
-  outline: var(--border-width-md) solid var(--color-focus-ring);
-  outline-offset: var(--border-width-md);
-}
-
-.place-card__control {
-  position: relative;
-  z-index: 1;
+.place-card__chevron {
+  align-self: center;
+  padding-right: var(--space-4);
+  font-size: var(--font-size-xl);
 }
 
 .place-card__media {
   position: relative;
+  min-height: 0;
 }
 
 .place-card__badge {
