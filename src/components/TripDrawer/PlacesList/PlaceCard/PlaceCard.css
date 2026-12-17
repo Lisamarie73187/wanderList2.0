@@ -1,3 +1,40 @@
+.place-card {
+  position: relative;
+  border-radius: var(--radius-md);
+}
+
+.place-card--selected {
+  outline: var(--border-width-md) solid var(--day-color);
+  outline-offset: var(--border-width-md);
+}
+
+.place-card__select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.place-card__select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.place-card__select:focus-visible::after {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.place-card__control {
+  position: relative;
+  z-index: 1;
+}
+
 .place-card__media {
   position: relative;
 }
@@ -6,31 +43,4 @@
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
-}
-
-.place-card__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-}
-
-.place-card__image--empty {
-  background: linear-gradient(
-    135deg,
-    var(--color-primary),
-    var(--color-accent-warm),
-    var(--color-accent)
-  );
-  opacity: 0.35;
-}
-
-.place-card__name {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-family);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
 }

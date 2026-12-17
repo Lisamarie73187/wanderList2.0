@@ -5,11 +5,8 @@ import type { DayGroup } from '../../../utils/groupPlacesByDay.ts';
 import { Body, ErrorMessage } from '../../ui/index.ts';
 import { PlacesDays } from './PlacesDays/index.tsx';
 import { PlacesListSkeleton } from './PlacesListSkeleton/index.tsx';
-import { usePlacesByDay, type PlacesStatus } from './usePlacesByDay.ts';
-
-interface PlacesListProps {
-  tripId: string;
-}
+import { useTripPlaces } from '../../../hooks/useTripPlaces.ts';
+import type { PlacesStatus } from '../../../types/tripPlaces.ts';
 
 interface PlacesViewProps {
   days: DayGroup[];
@@ -24,8 +21,8 @@ const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
   ready: PlacesDays,
 };
 
-export const PlacesList = ({ tripId }: PlacesListProps) => {
-  const { days, status } = usePlacesByDay(tripId);
+export const PlacesList = () => {
+  const { days, status } = useTripPlaces();
   const PlacesView = PLACES_VIEWS[status];
 
   return <PlacesView days={days} />;

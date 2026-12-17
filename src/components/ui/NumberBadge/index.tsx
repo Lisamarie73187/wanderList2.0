@@ -6,7 +6,7 @@ export interface NumberBadgeProps {
 }
 
 export const NumberBadge = ({ number, colorIndex }: NumberBadgeProps) => (
-  <span className="number-badge" data-color={colorIndex}>
+  <span className="number-badge" data-day-color={colorIndex}>
     {number}
   </span>
 );

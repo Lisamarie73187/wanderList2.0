@@ -4,6 +4,7 @@ import {
   Body,
   CalendarIcon,
   Card,
+  CardHeading,
   HorizontalContainer,
   VerticalContainer,
 } from '../../ui/index.ts';
@@ -25,7 +26,7 @@ export const TripCard = ({ id, name, startDate, endDate }: TripCardProps) => {
       <NextLink className="trip-card__link" href={href}>
         <Card>
           <VerticalContainer>
-            <h3 className="trip-card__name">{name}</h3>
+            <CardHeading text={name} />
             <HorizontalContainer>
               <CalendarIcon />
               <Body text={formatTripDates(startDate, endDate)} isMuted />

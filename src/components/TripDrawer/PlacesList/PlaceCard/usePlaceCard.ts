@@ -1,22 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { NumberedPlace } from '../../../../types/place.ts';
-import { META_SEPARATOR, PHOTO_PATH } from './constants.ts';
+import { getPlacePhotoSrc } from '../../../../utils/getPlacePhotoSrc.ts';
+import { META_SEPARATOR, REDUCED_MOTION_QUERY } from './constants.ts';
 
-export const usePlaceCard = (place: NumberedPlace) => {
+export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
+  const cardRef = useRef<HTMLLIElement>(null);
   const [myRating, setMyRating] = useState('');
-  const [hasImageFailed, setHasImageFailed] = useState(false);
 
-  const lookedUpPhotoUrl = place.google_place_id
-    ? PHOTO_PATH(place.google_place_id)
-    : null;
-  const imageSrc = hasImageFailed
-    ? null
-    : (place.photo_url ?? lookedUpPhotoUrl);
+  const imageSrc = getPlacePhotoSrc(place);
   const meta = [place.category, place.address]
     .filter(Boolean)
     .join(META_SEPARATOR);
 
-  const handleImageError = () => setHasImageFailed(true);
+  useEffect(() => {
+    if (isSelected) {
+      const prefersReducedMotion =
+        window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
-  return { myRating, setMyRating, imageSrc, meta, handleImageError };
+      cardRef.current?.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+  }, [isSelected]);
+
+  return { cardRef, myRating, setMyRating, imageSrc, meta };
 };

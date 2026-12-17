@@ -1,32 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Place } from '../types/place.ts';
+import { createPlace } from '../test/createPlace.ts';
 import { groupPlacesByDay } from './groupPlacesByDay.ts';
-
-const createPlace = (id: string, day: number, orderIndex: number): Place => ({
-  id,
-  trip_id: 'trip-1',
-  day,
-  order_index: orderIndex,
-  name: id,
-  address: '1 Main St',
-  lat: 0,
-  lng: 0,
-  appointments: null,
-  category: null,
-  created_at: '2026-01-01T00:00:00Z',
-  description: null,
-  google_place_id: null,
-  hours: null,
-  long_description: null,
-  menu_url: null,
-  notes: null,
-  phone: null,
-  photo_url: null,
-  rating: null,
-  review_count: null,
-  user_id: null,
-  website: null,
-});
 
 const getNumbers = (days: ReturnType<typeof groupPlacesByDay>) =>
   days.map(({ day, places }) => ({

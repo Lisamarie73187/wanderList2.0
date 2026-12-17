@@ -8,6 +8,7 @@ const INITIAL_ZOOM = 1.5;
 
 export const useMap = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<mapboxgl.Map | null>(null);
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export const useMap = () => {
         center: INITIAL_CENTER,
         zoom: INITIAL_ZOOM,
       });
+      mapRef.current = map;
       map.addControl(new mapboxgl.NavigationControl());
       map.on('load', () => {
         isLoaded = true;
@@ -42,8 +44,11 @@ export const useMap = () => {
       setHasLoadFailed(true);
     }
 
-    return () => map?.remove();
+    return () => {
+      mapRef.current = null;
+      map?.remove();
+    };
   }, []);
 
-  return { containerRef, hasError: !MAPBOX_TOKEN || hasLoadFailed };
+  return { containerRef, mapRef, hasError: !MAPBOX_TOKEN || hasLoadFailed };
 };

@@ -1,0 +1,17 @@
+.dashboard__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  --panel-padding: var(--space-6);
+  padding: var(--panel-padding);
+  overflow-y: auto;
+  background-color: var(--color-surface);
+}
+
+.dashboard__title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
