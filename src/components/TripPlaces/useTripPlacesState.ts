@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { usePlaceReorder } from '../../hooks/usePlaceReorder.ts';
 import { usePlaces } from '../../hooks/usePlaces.ts';
 import { createPlace } from '../../services/places.ts';
 import type { PlaceDetails } from '../../types/placeDetails.ts';
@@ -10,10 +11,16 @@ import type { PlacesStatus, TripPlacesValue } from '../../types/tripPlaces.ts';
 const STATUS_PRIORITY: PlacesStatus[] = ['loading', 'error', 'empty', 'ready'];
 
 export const useTripPlacesState = (tripId: string): TripPlacesValue => {
-  const { places, isLoading, error, addLoadedPlace } = usePlaces(tripId);
+  const { places, isLoading, error, addLoadedPlace, setPlaces } =
+    usePlaces(tripId);
+  const { draftPlaces, ...reorder } = usePlaceReorder(places, setPlaces);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
 
-  const days = useMemo(() => groupPlacesByDay(places), [places]);
+  const settledDays = useMemo(() => groupPlacesByDay(places), [places]);
+  const days = useMemo(
+    () => (draftPlaces ? groupPlacesByDay(draftPlaces) : settledDays),
+    [draftPlaces, settledDays],
+  );
   const pins = useMemo(() => getMapPins(days), [days]);
   const selectPlace = useCallback(
     (id: string) => {
@@ -50,10 +57,17 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
 
   return {
     days,
+    settledDays,
     pins,
     status: status ?? 'ready',
     selectedPlaceId,
     selectPlace,
     addPlace,
+    isDragging: draftPlaces !== null,
+    isSaving: reorder.isSaving,
+    moveError: reorder.moveError,
+    previewMove: reorder.previewMove,
+    commitMove: reorder.commitMove,
+    cancelMove: reorder.cancelMove,
   };
 };

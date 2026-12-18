@@ -27,8 +27,15 @@ const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
 };
 
 export const PlacesList = ({ startDate }: PlacesListProps) => {
-  const { days, status } = useTripPlaces();
+  const { days, status, moveError } = useTripPlaces();
   const PlacesView = PLACES_VIEWS[status];
 
-  return <PlacesView days={days} startDate={startDate} />;
+  return (
+    <>
+      {Boolean(moveError) && (
+        <ErrorMessage type="error" message="The move couldn’t be saved." />
+      )}
+      <PlacesView days={days} startDate={startDate} />
+    </>
+  );
 };

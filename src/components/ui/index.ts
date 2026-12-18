@@ -51,6 +51,11 @@ export {
 export { Modal, type ModalProps } from './Modal/index.tsx';
 export { CloseIcon } from './icons/CloseIcon/index.tsx';
 export { PinIcon } from './icons/PinIcon/index.tsx';
+export { GripIcon } from './icons/GripIcon/index.tsx';
+export {
+  DragHandle,
+  type DragHandleProps,
+} from './buttons/DragHandle/index.tsx';
 export {
   PageWrapper,
   type PageWrapperProps,

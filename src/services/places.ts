@@ -19,6 +19,16 @@ export const getPlaces = async (tripId: string): Promise<Place[]> => {
   return data;
 };
 
+export const updatePlacePositions = async (places: Place[]): Promise<void> => {
+  const { error } = await getSupabase()
+    .from(TABLE)
+    .upsert(places, { onConflict: 'id' });
+
+  if (error) {
+    throw error;
+  }
+};
+
 export interface CreatePlaceInput {
   tripId: string;
   details: PlaceDetails;

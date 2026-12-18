@@ -1,0 +1,13 @@
+.new-day-drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  border: var(--border-width-md) dashed var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.new-day-drop-zone--over {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}

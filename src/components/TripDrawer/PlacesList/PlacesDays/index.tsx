@@ -1,7 +1,9 @@
 import { useDriveLegs } from '../../../../hooks/useDriveLegs.ts';
+import { useTripPlaces } from '../../../../hooks/useTripPlaces.ts';
 import type { DriveLeg } from '../../../../types/driveLeg.ts';
 import type { DayGroup } from '../../../../utils/groupPlacesByDay.ts';
 import { Section } from '../../../ui/index.ts';
+import { DayDragArea } from './DayDragArea/index.tsx';
 import { DayHeader } from './DayHeader/index.tsx';
 import { DayPlaces } from './DayPlaces/index.tsx';
 import { DriveLegsNotice } from './DriveLegsNotice/index.tsx';
@@ -14,7 +16,8 @@ export interface PlacesDaysProps {
 }
 
 export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
-  const { legsByDay, hasError } = useDriveLegs(days);
+  const { settledDays } = useTripPlaces();
+  const { legsByDay, hasError } = useDriveLegs(settledDays);
   const dayViews = days.map((day, index) => ({
     day,
     hasDivider: index < days.length - 1,
@@ -22,7 +25,7 @@ export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
   }));
 
   return (
-    <>
+    <DayDragArea>
       <DriveLegsNotice hasError={hasError} />
       {dayViews.map(({ day, legs, hasDivider }) => (
         <Section
@@ -39,6 +42,6 @@ export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
           <DayPlaces day={day} legs={legs} />
         </Section>
       ))}
-    </>
+    </DayDragArea>
   );
 };

@@ -23,5 +23,5 @@ export const usePlaces = (tripId: string) => {
   const addLoadedPlace = (place: Place) =>
     setPlaces((current) => [...current, place]);
 
-  return { places, isLoading, error, addLoadedPlace };
+  return { places, isLoading, error, addLoadedPlace, setPlaces };
 };

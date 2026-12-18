@@ -1,0 +1,39 @@
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  cursor: grab;
+  touch-action: none;
+  transition: background-color var(--transition-fast);
+}
+
+.drag-handle:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.drag-handle:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.drag-handle[aria-pressed='true'] {
+  cursor: grabbing;
+}
+
+.drag-handle:disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-handle {
+    transition: none;
+  }
+}

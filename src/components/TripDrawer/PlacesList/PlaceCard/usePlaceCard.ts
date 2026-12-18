@@ -4,7 +4,7 @@ import { getPlacePhotoSrc } from '../../../../utils/getPlacePhotoSrc.ts';
 import { META_SEPARATOR, REDUCED_MOTION_QUERY } from './constants.ts';
 
 export const usePlaceCard = (place: NumberedPlace, isSelected: boolean) => {
-  const cardRef = useRef<HTMLLIElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
   const imageSrc = getPlacePhotoSrc(place);
   const meta = [place.category, place.address]

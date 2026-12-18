@@ -1,0 +1,11 @@
+.sortable-place-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.sortable-place-card--dragging {
+  opacity: 0.4;
+}

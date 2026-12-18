@@ -36,7 +36,7 @@ export const PlaceCard = ({
   const className = cardClass[String(isSelected) as 'true' | 'false'];
 
   return (
-    <li ref={cardRef} className={className} data-day-color={colorIndex}>
+    <article ref={cardRef} className={className} data-day-color={colorIndex}>
       <Card size="none">
         <div className="place-card__row">
           <div className="place-card__media">
@@ -68,6 +68,6 @@ export const PlaceCard = ({
           </div>
         </div>
       </Card>
-    </li>
+    </article>
   );
 };
