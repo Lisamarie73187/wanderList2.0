@@ -1,6 +1,7 @@
 .dashboard {
+  --drawer-width: 33vw;
   display: grid;
-  grid-template-columns: 1.32fr 2.68fr;
+  grid-template-columns: var(--drawer-width) 1fr;
   grid-template-rows: 100%;
   height: 100dvh;
 }

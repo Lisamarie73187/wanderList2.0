@@ -17,6 +17,9 @@ interface PlacesListProps {
   startDate: string;
 }
 
+const RENUMBER_ERROR_MESSAGE =
+  'The place was deleted, but the days couldn’t be renumbered.';
+
 const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
   loading: () => <PlacesListSkeleton />,
   error: () => (
@@ -27,13 +30,16 @@ const PLACES_VIEWS: Record<PlacesStatus, ComponentType<PlacesViewProps>> = {
 };
 
 export const PlacesList = ({ startDate }: PlacesListProps) => {
-  const { days, status, moveError } = useTripPlaces();
+  const { days, status, moveError, editFailure } = useTripPlaces();
   const PlacesView = PLACES_VIEWS[status];
 
   return (
     <>
       {Boolean(moveError) && (
         <ErrorMessage type="error" message="The move couldn’t be saved." />
+      )}
+      {editFailure === 'renumber' && (
+        <ErrorMessage type="error" message={RENUMBER_ERROR_MESSAGE} />
       )}
       <PlacesView days={days} startDate={startDate} />
     </>

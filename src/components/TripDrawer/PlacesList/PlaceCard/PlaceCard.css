@@ -21,10 +21,29 @@
   padding: 0 var(--space-4);
 }
 
-.place-card__chevron {
-  align-self: center;
-  padding-right: var(--space-4);
+.place-card__details {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-16);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.place-card__details:hover {
+  background-color: var(--color-background);
+}
+
+.place-card__details:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--border-width-md));
 }
 
 .place-card__media {

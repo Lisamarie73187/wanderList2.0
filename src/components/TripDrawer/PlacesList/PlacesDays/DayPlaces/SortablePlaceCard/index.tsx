@@ -10,6 +10,7 @@ interface SortablePlaceCardProps {
   isSelected: boolean;
   isDisabled: boolean;
   onSelect: () => void;
+  onOpenDetails: () => void;
 }
 
 export const SortablePlaceCard = ({
@@ -18,6 +19,7 @@ export const SortablePlaceCard = ({
   isSelected,
   isDisabled,
   onSelect,
+  onOpenDetails,
 }: SortablePlaceCardProps) => {
   const { setNodeRef, dragHandle, className, style } = useSortablePlaceCard(
     place,
@@ -40,6 +42,7 @@ export const SortablePlaceCard = ({
         colorIndex={colorIndex}
         isSelected={isSelected}
         onSelect={onSelect}
+        onOpenDetails={onOpenDetails}
       />
     </li>
   );

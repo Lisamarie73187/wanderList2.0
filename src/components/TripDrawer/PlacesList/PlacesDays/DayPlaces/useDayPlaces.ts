@@ -7,7 +7,7 @@ import { getDayDropId } from '../DayDragArea/constants.ts';
 const NO_LEG: DriveLeg | null = null;
 
 export const useDayPlaces = (day: DayGroup, legs: (DriveLeg | null)[]) => {
-  const { selectedPlaceId, selectPlace, isDragging, isSaving } =
+  const { selectedPlaceId, selectPlace, openDetails, isDragging, isSaving } =
     useTripPlaces();
   const { setNodeRef } = useDroppable({ id: getDayDropId(day.day) });
 
@@ -22,6 +22,7 @@ export const useDayPlaces = (day: DayGroup, legs: (DriveLeg | null)[]) => {
     placeIds: day.places.map(({ id }) => id),
     selectedPlaceId,
     selectPlace,
+    openDetails,
     isSaving,
   };
 };

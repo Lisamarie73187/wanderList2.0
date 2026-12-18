@@ -53,6 +53,7 @@ export const DayDragArea = ({ children }: DayDragAreaProps) => {
             colorIndex={activePosition.colorIndex}
             isSelected={false}
             onSelect={ignoreSelection}
+            onOpenDetails={ignoreSelection}
           />
         )}
       </DragOverlay>

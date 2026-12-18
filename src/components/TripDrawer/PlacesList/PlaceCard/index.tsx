@@ -11,6 +11,7 @@ import {
   Rating,
   VerticalContainer,
 } from '../../../ui/index.ts';
+import { getDetailsTriggerId } from '../../../../utils/getDetailsTriggerId.ts';
 import { usePlaceCard } from './usePlaceCard.ts';
 import './PlaceCard.css';
 
@@ -19,6 +20,7 @@ interface PlaceCardProps {
   colorIndex: number;
   isSelected: boolean;
   onSelect: () => void;
+  onOpenDetails: () => void;
 }
 
 const cardClass: Record<'true' | 'false', string> = {
@@ -31,6 +33,7 @@ export const PlaceCard = ({
   colorIndex,
   isSelected,
   onSelect,
+  onOpenDetails,
 }: PlaceCardProps) => {
   const { cardRef, imageSrc, meta } = usePlaceCard(place, isSelected);
   const className = cardClass[String(isSelected) as 'true' | 'false'];
@@ -49,6 +52,7 @@ export const PlaceCard = ({
             <VerticalContainer>
               <CardHeading
                 text={place.name}
+                size="md"
                 isSelected={isSelected}
                 isTruncated
                 onSelect={onSelect}
@@ -60,12 +64,18 @@ export const PlaceCard = ({
                   variant="compact"
                 />
               )}
-              <Body text={meta} isMuted isTruncated />
+              <Body text={meta} size="sm" isMuted isTruncated />
             </VerticalContainer>
           </div>
-          <div className="place-card__chevron">
+          <button
+            type="button"
+            id={getDetailsTriggerId(place.id)}
+            className="place-card__details"
+            aria-label={`Details for ${place.name}`}
+            onClick={onOpenDetails}
+          >
             <ChevronIcon />
-          </div>
+          </button>
         </div>
       </Card>
     </article>

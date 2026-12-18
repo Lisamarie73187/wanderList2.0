@@ -1,0 +1,13 @@
+.place-overview__pin {
+  display: inline-flex;
+  color: var(--color-text-muted);
+}
+
+.place-overview__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}

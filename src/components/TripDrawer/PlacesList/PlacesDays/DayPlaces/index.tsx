@@ -22,6 +22,7 @@ export const DayPlaces = ({ day, legs }: DayPlacesProps) => {
     placeIds,
     selectedPlaceId,
     selectPlace,
+    openDetails,
     isSaving,
   } = useDayPlaces(day, legs);
 
@@ -36,6 +37,7 @@ export const DayPlaces = ({ day, legs }: DayPlacesProps) => {
               isSelected={place.id === selectedPlaceId}
               isDisabled={isSaving}
               onSelect={() => selectPlace(place.id)}
+              onOpenDetails={() => openDetails(place.id)}
             />
             <DriveLegItem leg={legToNext} />
           </Fragment>
