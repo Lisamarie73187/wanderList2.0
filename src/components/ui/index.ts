@@ -49,3 +49,5 @@ export {
   type SearchInputProps,
 } from './inputs/SearchInput/index.tsx';
 export { Modal, type ModalProps } from './Modal/index.tsx';
+export { CloseIcon } from './icons/CloseIcon/index.tsx';
+export { PinIcon } from './icons/PinIcon/index.tsx';

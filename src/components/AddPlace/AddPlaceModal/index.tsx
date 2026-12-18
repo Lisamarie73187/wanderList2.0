@@ -3,9 +3,7 @@
 import { useState } from 'react';
 import type { PlaceSuggestion } from '../../../types/placeSuggestion.ts';
 import {
-  Body,
   ErrorMessage,
-  HorizontalContainer,
   Modal,
   PrimaryButton,
   SecondaryButton,
@@ -13,8 +11,11 @@ import {
   VerticalContainer,
   type SelectOption,
 } from '../../ui/index.ts';
+import { PlaceSummary } from './PlaceSummary/index.tsx';
+import './AddPlaceModal.css';
 import {
   CANCEL_LABEL,
+  DAY_LABEL,
   DAY_PLACEHOLDER,
   ERROR_MESSAGE,
   MODAL_TITLE,
@@ -47,18 +48,17 @@ export const AddPlaceModal = ({
   return (
     <Modal title={MODAL_TITLE} isOpen={suggestion !== null} onClose={onClose}>
       <VerticalContainer>
-        <Body text={suggestion?.name ?? ''} />
-        <Body text={suggestion?.address ?? ''} isMuted />
+        <PlaceSummary suggestion={suggestion} />
         <Select
           id="add-place-day"
-          label="Day"
+          label={DAY_LABEL}
           value={selectedDay}
           options={dayOptions}
           placeholder={DAY_PLACEHOLDER}
           onChange={setSelectedDay}
         />
         {hasError && <ErrorMessage type="error" message={ERROR_MESSAGE} />}
-        <HorizontalContainer>
+        <div className="add-place-modal__actions">
           <SecondaryButton text={CANCEL_LABEL} onClick={onClose} />
           <PrimaryButton
             text={confirmLabel[String(isAlreadyAdded) as 'true' | 'false']}
@@ -66,7 +66,7 @@ export const AddPlaceModal = ({
             isLoading={isSaving}
             onClick={() => onConfirm(selectedDay)}
           />
-        </HorizontalContainer>
+        </div>
       </VerticalContainer>
     </Modal>
   );

@@ -3,6 +3,6 @@
   top: var(--space-4);
   left: 50%;
   z-index: 3;
-  width: min(90%, 28rem);
+  width: min(90%, 36rem);
   transform: translateX(-50%);
 }

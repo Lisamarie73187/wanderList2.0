@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { CloseIcon } from '../icons/CloseIcon/index.tsx';
 import { SectionHeading } from '../text/SectionHeading/index.tsx';
 import './Modal.css';
 
@@ -23,6 +24,7 @@ export const Modal = ({ title, isOpen, onClose, children }: ModalProps) => {
     }
     if (isOpen && !dialog.open) {
       dialog.showModal();
+      dialog.focus();
     }
     if (!isOpen && dialog.open) {
       dialog.close();
@@ -34,9 +36,20 @@ export const Modal = ({ title, isOpen, onClose, children }: ModalProps) => {
       ref={dialogRef}
       className="modal"
       aria-labelledby={titleId}
+      tabIndex={-1}
       onClose={onClose}
     >
-      <SectionHeading text={title} id={titleId} />
+      <header className="modal__header">
+        <SectionHeading text={title} id={titleId} />
+        <button
+          type="button"
+          className="modal__close"
+          aria-label="Close"
+          onClick={onClose}
+        >
+          <CloseIcon />
+        </button>
+      </header>
       {children}
     </dialog>
   );

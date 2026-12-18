@@ -14,14 +14,14 @@
 
 .search-input__control {
   flex: 1;
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-4) var(--space-8);
   border: var(--border-width-md) solid var(--color-border);
   border-radius: var(--radius-full);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-md);
   color: var(--color-text);
   font-family: var(--font-family);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
 }
 
 .search-input__control:focus-visible {
