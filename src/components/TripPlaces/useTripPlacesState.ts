@@ -1,9 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
+import { usePlaceEdits } from '../../hooks/usePlaceEdits.ts';
 import { usePlaceReorder } from '../../hooks/usePlaceReorder.ts';
 import { usePlaces } from '../../hooks/usePlaces.ts';
 import { createPlace } from '../../services/places.ts';
 import type { PlaceDetails } from '../../types/placeDetails.ts';
 import { getNextOrderIndex } from '../../utils/getNextOrderIndex.ts';
+import { findPlacePosition } from '../../utils/findPlacePosition.ts';
 import { getMapPins } from '../../utils/getMapPins.ts';
 import { groupPlacesByDay } from '../../utils/groupPlacesByDay.ts';
 import type { PlacesStatus, TripPlacesValue } from '../../types/tripPlaces.ts';
@@ -14,7 +16,9 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
   const { places, isLoading, error, addLoadedPlace, setPlaces } =
     usePlaces(tripId);
   const { draftPlaces, ...reorder } = usePlaceReorder(places, setPlaces);
+  const edits = usePlaceEdits(places, setPlaces);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [detailsPlaceId, setDetailsPlaceId] = useState<string | null>(null);
 
   const settledDays = useMemo(() => groupPlacesByDay(places), [places]);
   const days = useMemo(
@@ -47,6 +51,28 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     setSelectedPlaceId(savedPlace.id);
   };
 
+  const detailsPlace = detailsPlaceId
+    ? (findPlacePosition(days, detailsPlaceId)?.place ?? null)
+    : null;
+
+  const openDetails = (id: string) => {
+    setDetailsPlaceId(id);
+    setSelectedPlaceId(id);
+  };
+
+  const closeDetails = useCallback(() => setDetailsPlaceId(null), []);
+
+  const deletePlace = async (id: string) => {
+    const wasDeleted = await edits.removePlace(id);
+
+    if (wasDeleted) {
+      setDetailsPlaceId(null);
+      setSelectedPlaceId((current) => (current === id ? null : current));
+    }
+
+    return wasDeleted;
+  };
+
   const isStatus: Record<PlacesStatus, boolean> = {
     loading: isLoading,
     error: Boolean(error),
@@ -69,5 +95,14 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     previewMove: reorder.previewMove,
     commitMove: reorder.commitMove,
     cancelMove: reorder.cancelMove,
+    detailsPlace,
+    isEditing: edits.isWorking,
+    editError: edits.editError,
+    editFailure: edits.editFailure,
+    clearEditFailure: edits.clearEditFailure,
+    openDetails,
+    closeDetails,
+    savePlaceFields: edits.savePlaceFields,
+    deletePlace,
   };
 };
