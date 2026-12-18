@@ -57,3 +57,8 @@
 .map-popup.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
   border-top-color: var(--color-surface);
 }
+
+.map-color-probe {
+  display: none;
+  color: var(--day-color);
+}
