@@ -9,16 +9,17 @@ import {
   type DragEndEvent,
   type DragOverEvent,
   type DragStartEvent,
+  type UniqueIdentifier,
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTripPlaces } from '../../../../../hooks/useTripPlaces.ts';
 import { findPlacePosition } from '../../../../../utils/findPlacePosition.ts';
 import { getAnnouncements } from './announcements.ts';
 import { NEW_DAY_DROP_ID, POINTER_ACTIVATION_DISTANCE } from './constants.ts';
 import { getNextDay, getPlaceMove } from './getPlaceMove.ts';
 
-const detectCollisions: CollisionDetection = (args) => {
+const detectNearestCollisions: CollisionDetection = (args) => {
   const pointerCollisions = pointerWithin(args);
 
   return pointerCollisions.length > 0 ? pointerCollisions : closestCenter(args);
@@ -27,6 +28,30 @@ const detectCollisions: CollisionDetection = (args) => {
 export const useDayDrag = () => {
   const { days, previewMove, commitMove, cancelMove } = useTripPlaces();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const hasJustChangedDayRef = useRef(false);
+  const lastOverIdRef = useRef<UniqueIdentifier | null>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      hasJustChangedDayRef.current = false;
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [days]);
+
+  const collisionDetection: CollisionDetection = useCallback((args) => {
+    const lastOverId = lastOverIdRef.current;
+
+    if (hasJustChangedDayRef.current && lastOverId !== null) {
+      return [{ id: lastOverId }];
+    }
+
+    const collisions = detectNearestCollisions(args);
+
+    lastOverIdRef.current = collisions[0]?.id ?? null;
+
+    return collisions;
+  }, []);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -50,6 +75,7 @@ export const useDayDrag = () => {
     const activePosition = findPlacePosition(days, placeId);
 
     if (move && move.toDay !== activePosition?.day) {
+      hasJustChangedDayRef.current = true;
       previewMove(move);
     }
   };
@@ -78,7 +104,7 @@ export const useDayDrag = () => {
 
   return {
     sensors,
-    collisionDetection: detectCollisions,
+    collisionDetection,
     announcements: getAnnouncements(days),
     activePosition,
     nextDay: getNextDay(days),
