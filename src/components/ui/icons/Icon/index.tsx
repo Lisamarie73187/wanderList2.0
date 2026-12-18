@@ -1,7 +1,7 @@
 import './Icon.css';
 
 export type IconName =
-  'globe' | 'phone' | 'directions' | 'clock' | 'trash' | 'plus';
+  'globe' | 'phone' | 'directions' | 'clock' | 'trash' | 'plus' | 'route';
 
 export interface IconProps {
   name: IconName;
@@ -17,6 +17,8 @@ const ICON_PATHS: Record<IconName, string> = {
   trash:
     'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3',
   plus: 'M12 5v14M5 12h14',
+  route:
+    'M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M9 19a3 3 0 1 0-6 0 3 3 0 0 0 6 0M21 5a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
 };
 
 export const Icon = ({ name }: IconProps) => (

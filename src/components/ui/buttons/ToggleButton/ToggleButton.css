@@ -1,0 +1,101 @@
+.toggle-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  --toggle-spring: cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+.toggle-button:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.toggle-button__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--space-16) + var(--space-1));
+  height: calc(var(--space-8) + var(--space-1));
+  padding: var(--space-1);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  transition: background-color var(--transition-normal);
+}
+
+.toggle-button__track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--color-on-primary) var(--border-width-md),
+    transparent 0
+  );
+  background-size: var(--space-3) var(--space-3);
+  background-position-y: center;
+  background-repeat: repeat-x;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.toggle-button__knob {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  transition:
+    transform 0.5s var(--toggle-spring),
+    color var(--transition-normal);
+}
+
+.toggle-button[aria-checked='true'] .toggle-button__track {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent-warm)
+  );
+}
+
+.toggle-button[aria-checked='true'] .toggle-button__track::before {
+  opacity: 0.6;
+}
+
+.toggle-button[aria-checked='true'] .toggle-button__knob {
+  color: var(--color-primary);
+  transform: translateX(var(--space-8)) rotate(360deg);
+}
+
+.toggle-button:hover .toggle-button__knob {
+  transform: scale(1.1);
+}
+
+.toggle-button[aria-checked='true']:hover .toggle-button__knob {
+  transform: translateX(var(--space-8)) rotate(360deg) scale(1.1);
+}
+
+.toggle-button:active .toggle-button__knob {
+  transform: scaleX(1.2);
+}
+
+.toggle-button[aria-checked='true']:active .toggle-button__knob {
+  transform: translateX(var(--space-8)) rotate(360deg) scaleX(1.2);
+}
