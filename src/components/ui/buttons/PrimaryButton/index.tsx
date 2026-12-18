@@ -5,12 +5,14 @@ export type PrimaryButtonProps = Omit<BaseButtonProps, 'className'>;
 
 export const PrimaryButton = ({
   text,
+  size,
   onClick,
   disabled,
   isLoading,
 }: PrimaryButtonProps) => (
   <BaseButton
     text={text}
+    size={size}
     onClick={onClick}
     disabled={disabled}
     isLoading={isLoading}

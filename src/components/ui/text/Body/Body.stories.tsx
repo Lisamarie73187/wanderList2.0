@@ -31,3 +31,7 @@ export const Truncated: Story = {
     isTruncated: true,
   },
 };
+
+export const Small: Story = {
+  args: { size: 'sm' },
+};

@@ -1,7 +1,10 @@
 import './BaseButton.css';
 
+export type ButtonSize = 'sm' | 'md';
+
 export interface BaseButtonProps {
   text: string;
+  size?: ButtonSize;
   onClick: () => void;
   className: string;
   disabled?: boolean;
@@ -10,6 +13,7 @@ export interface BaseButtonProps {
 
 export const BaseButton = ({
   text,
+  size = 'md',
   onClick,
   className,
   disabled = false,
@@ -21,6 +25,7 @@ export const BaseButton = ({
     <button
       type="button"
       className={`base-button ${className} ${loadingClassName}`}
+      data-size={size}
       disabled={disabled || isLoading}
       onClick={onClick}
     >

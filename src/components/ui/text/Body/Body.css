@@ -21,3 +21,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.body[data-prewrapped='true'] {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.body[data-size='sm'] {
+  font-size: var(--font-size-sm);
+}

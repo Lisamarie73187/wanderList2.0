@@ -1,0 +1,32 @@
+.close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.close-button:hover {
+  background-color: var(--color-background);
+}
+
+.close-button:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.close-button--overlay {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  backdrop-filter: blur(4px);
+}

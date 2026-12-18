@@ -13,3 +13,13 @@
   font-size: var(--font-size-lg);
   white-space: nowrap;
 }
+
+.section-heading[data-size='lg'] {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.section-heading[data-size='md'] {
+  margin: 0;
+  font-size: var(--font-size-md);
+}

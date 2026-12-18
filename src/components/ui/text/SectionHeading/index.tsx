@@ -1,7 +1,10 @@
 import './SectionHeading.css';
 
+export type SectionHeadingSize = 'md' | 'lg' | 'xl';
+
 export interface SectionHeadingProps {
   text: string;
+  size?: SectionHeadingSize;
   id?: string;
   colorIndex?: number;
 }
@@ -13,6 +16,7 @@ const headingClass: Record<'true' | 'false', string> = {
 
 export const SectionHeading = ({
   text,
+  size = 'xl',
   id,
   colorIndex,
 }: SectionHeadingProps) => {
@@ -20,7 +24,12 @@ export const SectionHeading = ({
     headingClass[String(colorIndex !== undefined) as 'true' | 'false'];
 
   return (
-    <h2 className={className} id={id} data-day-color={colorIndex}>
+    <h2
+      className={className}
+      id={id}
+      data-size={size}
+      data-day-color={colorIndex}
+    >
       {text}
     </h2>
   );

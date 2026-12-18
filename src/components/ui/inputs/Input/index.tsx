@@ -3,6 +3,8 @@
 import { TEXTAREA_ROWS } from './constants.ts';
 import './Input.css';
 
+export type InputSize = 'sm' | 'md';
+
 export interface InputProps {
   id: string;
   label: string;
@@ -10,6 +12,9 @@ export interface InputProps {
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  placeholder?: string;
+  isLabelHidden?: boolean;
+  size?: InputSize;
 }
 
 export const Input = ({
@@ -19,6 +24,9 @@ export const Input = ({
   value,
   onChange,
   error,
+  placeholder,
+  isLabelHidden = false,
+  size = 'md',
 }: InputProps) => {
   const errorId = `${id}-error`;
   const describedBy = error ? errorId : undefined;
@@ -30,6 +38,7 @@ export const Input = ({
         className="input__control input__control--multiline"
         rows={TEXTAREA_ROWS}
         value={value}
+        placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
@@ -40,6 +49,7 @@ export const Input = ({
         className="input__control"
         type={type}
         value={value}
+        placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
@@ -47,8 +57,8 @@ export const Input = ({
     );
 
   return (
-    <div className="input">
-      <label className="input__label" htmlFor={id}>
+    <div className="input" data-size={size}>
+      <label className="input__label" htmlFor={id} data-hidden={isLabelHidden}>
         {label}
       </label>
       {control}
