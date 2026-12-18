@@ -1,0 +1,11 @@
+.page-wrapper {
+  min-height: 100dvh;
+  padding: var(--space-8) max(var(--space-4), calc((100% - 32rem) / 2));
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+.page-wrapper[data-background='background'] {
+  background-color: var(--color-background);
+}

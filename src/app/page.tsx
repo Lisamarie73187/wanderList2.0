@@ -1,13 +1,12 @@
 import { Home } from '../components/Home/index.tsx';
+import { PageWrapper } from '../components/ui/index.ts';
 import './page.css';
 
 const HomePage = () => (
-  <main className="home">
-    <div className="home__content">
-      <h1 className="home__title">wanderlist.</h1>
-      <Home />
-    </div>
-  </main>
+  <PageWrapper>
+    <h1 className="home__title">wanderlist.</h1>
+    <Home />
+  </PageWrapper>
 );
 
 export default HomePage;

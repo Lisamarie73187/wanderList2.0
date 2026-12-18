@@ -51,3 +51,7 @@ export {
 export { Modal, type ModalProps } from './Modal/index.tsx';
 export { CloseIcon } from './icons/CloseIcon/index.tsx';
 export { PinIcon } from './icons/PinIcon/index.tsx';
+export {
+  PageWrapper,
+  type PageWrapperProps,
+} from './layout/PageWrapper/index.tsx';
