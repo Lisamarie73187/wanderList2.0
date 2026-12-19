@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DM_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { QueryProvider } from '../components/QueryProvider/index.tsx';
 import '../styles/tokens.css';
 import '../styles/reset.css';
 
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: RootLayoutProps) => (
   <html lang="en" className={dmSans.variable}>
-    <body>{children}</body>
+    <body>
+      <QueryProvider>{children}</QueryProvider>
+    </body>
   </html>
 );
 

@@ -1,0 +1,9 @@
+export const queryKeys = {
+  trips: () => ['trips'] as const,
+  placeSearch: (query: string, lat?: number, lng?: number) =>
+    ['place-search', query, lat, lng] as const,
+  trip: (tripId: string) => ['trip', tripId] as const,
+  places: (tripId: string) => ['places', tripId] as const,
+  driveLegs: (path: string) => ['drive-legs', path] as const,
+  route: (path: string) => ['route', path] as const,
+};

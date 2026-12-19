@@ -1,82 +1,68 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useQueries, type UseQueryResult } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
 import { getRouteGeometry } from '../services/routes.ts';
 import type { DayRoute, LngLat } from '../types/dayRoute.ts';
-import { getRouteLines, type RouteLine } from '../utils/getRouteLines.ts';
+import { getRouteLines } from '../utils/getRouteLines.ts';
 import { getRouteSegments } from '../utils/getRouteSegments.ts';
 import type { DayGroup } from '../utils/groupPlacesByDay.ts';
+import { queryKeys } from './queryKeys.ts';
 
-interface SegmentPath {
-  points: LngLat[];
-  isFallback: boolean;
-}
-
-interface LoadedRoutes {
-  lines: RouteLine[];
+interface DayRoutes {
   routes: DayRoute[];
   hasFallback: boolean;
 }
 
-const NO_ROUTES: DayRoute[] = [];
-
-const loadLine = async (line: RouteLine) => {
-  const segments = await Promise.all(
-    getRouteSegments(line.coordinates).map(
-      async ({ coordinates }): Promise<SegmentPath> => {
-        try {
-          return {
-            points: await getRouteGeometry(coordinates),
-            isFallback: false,
-          };
-        } catch {
-          return {
-            points: coordinates.map(({ lng, lat }): LngLat => [lng, lat]),
-            isFallback: true,
-          };
-        }
-      },
-    ),
-  );
-
-  return {
-    route: {
-      day: line.day,
-      colorIndex: line.colorIndex,
-      coordinates: segments.flatMap(({ points }) => points),
-    },
-    hasFallback: segments.some(({ isFallback }) => isFallback),
-  };
-};
+const NOT_READY: DayRoutes = { routes: [], hasFallback: false };
 
 export const useDayRoutes = (days: DayGroup[], isEnabled: boolean) => {
   const lines = useMemo(() => getRouteLines(days), [days]);
-  const [loaded, setLoaded] = useState<LoadedRoutes | null>(null);
+  const lineSegments = useMemo(
+    () => lines.map((line) => getRouteSegments(line.coordinates)),
+    [lines],
+  );
 
-  useEffect(() => {
-    if (!isEnabled) {
-      return;
-    }
+  const combine = useCallback(
+    (results: UseQueryResult<LngLat[]>[]): DayRoutes => {
+      const isReady = results.every(
+        ({ isSuccess, isError }) => isSuccess || isError,
+      );
 
-    let isCurrent = true;
-
-    Promise.all(lines.map(loadLine)).then((results) => {
-      if (isCurrent) {
-        setLoaded({
-          lines,
-          routes: results.map(({ route }) => route),
-          hasFallback: results.some(({ hasFallback }) => hasFallback),
-        });
+      if (!isEnabled || !isReady) {
+        return NOT_READY;
       }
-    });
 
-    return () => {
-      isCurrent = false;
-    };
-  }, [lines, isEnabled]);
+      let offset = 0;
+      const routes = lines.map((line, lineIndex): DayRoute => {
+        const segments = lineSegments[lineIndex];
+        const parts = segments.map(({ coordinates }, index) => {
+          const { data } = results[offset + index];
 
-  const isReady = isEnabled && loaded?.lines === lines;
+          return data ?? coordinates.map(({ lng, lat }): LngLat => [lng, lat]);
+        });
 
-  return {
-    routes: isReady ? loaded.routes : NO_ROUTES,
-    hasFallback: isReady && loaded.hasFallback,
-  };
+        offset += segments.length;
+
+        return {
+          day: line.day,
+          colorIndex: line.colorIndex,
+          coordinates: parts.flat(),
+        };
+      });
+
+      return { routes, hasFallback: results.some(({ isError }) => isError) };
+    },
+    [lines, lineSegments, isEnabled],
+  );
+
+  return useQueries({
+    queries: lineSegments.flat().map(({ coordinates }) => ({
+      queryKey: queryKeys.route(
+        coordinates.map(({ lng, lat }) => `${lng},${lat}`).join(';'),
+      ),
+      queryFn: () => getRouteGeometry(coordinates),
+      enabled: isEnabled,
+      staleTime: Infinity,
+    })),
+    combine,
+  });
 };

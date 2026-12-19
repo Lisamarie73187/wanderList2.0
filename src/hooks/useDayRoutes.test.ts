@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getRouteGeometry } from '../services/routes.ts';
 import { createPlace } from '../test/createPlace.ts';
+import { createQueryWrapper } from '../test/createQueryWrapper.tsx';
 import { groupPlacesByDay } from '../utils/groupPlacesByDay.ts';
 import { useDayRoutes } from './useDayRoutes.ts';
 
@@ -18,7 +19,9 @@ beforeEach(() => {
 
 describe('useDayRoutes', () => {
   it('does not request routes while disabled', () => {
-    const { result } = renderHook(() => useDayRoutes(days, false));
+    const { result } = renderHook(() => useDayRoutes(days, false), {
+      wrapper: createQueryWrapper(),
+    });
 
     expect(getRouteGeometry).not.toHaveBeenCalled();
     expect(result.current.routes).toEqual([]);
@@ -31,7 +34,9 @@ describe('useDayRoutes', () => {
       [20, 2],
     ]);
 
-    const { result } = renderHook(() => useDayRoutes(days, true));
+    const { result } = renderHook(() => useDayRoutes(days, true), {
+      wrapper: createQueryWrapper(),
+    });
 
     await waitFor(() => expect(result.current.routes).toHaveLength(1));
 
@@ -42,7 +47,9 @@ describe('useDayRoutes', () => {
   it('falls back to a straight line when no route is found', async () => {
     vi.mocked(getRouteGeometry).mockRejectedValue(new Error('No route'));
 
-    const { result } = renderHook(() => useDayRoutes(days, true));
+    const { result } = renderHook(() => useDayRoutes(days, true), {
+      wrapper: createQueryWrapper(),
+    });
 
     await waitFor(() => expect(result.current.routes).toHaveLength(1));
 
@@ -61,7 +68,7 @@ describe('useDayRoutes', () => {
 
     const { result, rerender } = renderHook(
       ({ isEnabled }) => useDayRoutes(days, isEnabled),
-      { initialProps: { isEnabled: true } },
+      { initialProps: { isEnabled: true }, wrapper: createQueryWrapper() },
     );
 
     await waitFor(() => expect(result.current.routes).toHaveLength(1));

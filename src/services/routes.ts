@@ -9,13 +9,14 @@ interface RouteResponse {
   routes?: { geometry: { coordinates: LngLat[] } }[];
 }
 
-const routeRequests = new Map<string, Promise<LngLat[]>>();
-
-const requestRoute = async (path: string): Promise<LngLat[]> => {
+export const getRouteGeometry = async (
+  coordinates: Coordinate[],
+): Promise<LngLat[]> => {
   if (!MAPBOX_TOKEN) {
     throw new Error('Missing Mapbox token.');
   }
 
+  const path = coordinates.map(({ lng, lat }) => `${lng},${lat}`).join(';');
   const response = await fetch(
     `${DIRECTIONS_URL}/${path}?${ROUTE_PARAMS}&access_token=${MAPBOX_TOKEN}`,
   );
@@ -32,24 +33,4 @@ const requestRoute = async (path: string): Promise<LngLat[]> => {
   }
 
   return route.geometry.coordinates;
-};
-
-export const getRouteGeometry = (
-  coordinates: Coordinate[],
-): Promise<LngLat[]> => {
-  const path = coordinates.map(({ lng, lat }) => `${lng},${lat}`).join(';');
-  const cached = routeRequests.get(path);
-
-  if (cached) {
-    return cached;
-  }
-
-  const request = requestRoute(path).catch((error: unknown) => {
-    routeRequests.delete(path);
-    throw error;
-  });
-
-  routeRequests.set(path, request);
-
-  return request;
 };

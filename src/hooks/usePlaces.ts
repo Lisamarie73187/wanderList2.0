@@ -1,27 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getPlaces } from '../services/places.ts';
 import type { Place } from '../types/place.ts';
+import { queryKeys } from './queryKeys.ts';
+
+const NO_PLACES: Place[] = [];
 
 export const usePlaces = (tripId: string) => {
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<unknown>(null);
+  const queryClient = useQueryClient();
+  const queryKey = queryKeys.places(tripId);
+  const { data, isPending, error } = useQuery({
+    queryKey,
+    queryFn: () => getPlaces(tripId),
+  });
 
-  useEffect(() => {
-    let isCurrent = true;
-
-    getPlaces(tripId)
-      .then((loadedPlaces) => isCurrent && setPlaces(loadedPlaces))
-      .catch((caught) => isCurrent && setError(caught))
-      .finally(() => isCurrent && setIsLoading(false));
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [tripId]);
+  const setPlaces = (places: Place[]) =>
+    queryClient.setQueryData<Place[]>(queryKey, places);
 
   const addLoadedPlace = (place: Place) =>
-    setPlaces((current) => [...current, place]);
+    queryClient.setQueryData<Place[]>(queryKey, (current = NO_PLACES) => [
+      ...current,
+      place,
+    ]);
 
-  return { places, isLoading, error, addLoadedPlace, setPlaces };
+  return {
+    places: data ?? NO_PLACES,
+    isLoading: isPending,
+    error,
+    addLoadedPlace,
+    setPlaces,
+  };
 };
