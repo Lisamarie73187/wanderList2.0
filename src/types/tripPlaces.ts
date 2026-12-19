@@ -21,7 +21,7 @@ export interface TripPlacesValue {
   isSaving: boolean;
   moveError: unknown;
   previewMove: (move: PlaceMove) => void;
-  commitMove: (move: PlaceMove | null) => Promise<void>;
+  commitMove: (move: PlaceMove | null) => void;
   cancelMove: () => void;
   detailsPlace: NumberedPlace | null;
   isEditing: boolean;

@@ -1,6 +1,7 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createPlace } from '../test/createPlace.ts';
+import { createQueryWrapper } from '../test/createQueryWrapper.tsx';
 import {
   deletePlace,
   updatePlace,
@@ -31,7 +32,9 @@ describe('usePlaceEdits', () => {
 
     vi.mocked(updatePlace).mockResolvedValue(saved);
 
-    const { result } = renderHook(() => usePlaceEdits(places, setPlaces));
+    const { result } = renderHook(() => usePlaceEdits(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
     let wasSaved = false;
 
     await act(async () => {
@@ -53,7 +56,9 @@ describe('usePlaceEdits', () => {
 
     vi.mocked(updatePlace).mockRejectedValue(failure);
 
-    const { result } = renderHook(() => usePlaceEdits(places, setPlaces));
+    const { result } = renderHook(() => usePlaceEdits(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
     let wasSaved = true;
 
     await act(async () => {
@@ -61,8 +66,8 @@ describe('usePlaceEdits', () => {
     });
 
     expect(wasSaved).toBe(false);
+    await waitFor(() => expect(result.current.editFailure).toBe('save'));
     expect(result.current.editError).toBe(failure);
-    expect(result.current.editFailure).toBe('save');
     expect(setPlaces).not.toHaveBeenCalled();
     expect(result.current.isWorking).toBe(false);
   });
@@ -73,7 +78,9 @@ describe('usePlaceEdits', () => {
     vi.mocked(deletePlace).mockResolvedValue();
     vi.mocked(updatePlacePositions).mockResolvedValue();
 
-    const { result } = renderHook(() => usePlaceEdits(places, setPlaces));
+    const { result } = renderHook(() => usePlaceEdits(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
     let wasDeleted = false;
 
     await act(async () => {
@@ -94,7 +101,9 @@ describe('usePlaceEdits', () => {
 
     vi.mocked(deletePlace).mockRejectedValue(failure);
 
-    const { result } = renderHook(() => usePlaceEdits(places, setPlaces));
+    const { result } = renderHook(() => usePlaceEdits(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
     let wasDeleted = true;
 
     await act(async () => {
@@ -102,8 +111,8 @@ describe('usePlaceEdits', () => {
     });
 
     expect(wasDeleted).toBe(false);
+    await waitFor(() => expect(result.current.editFailure).toBe('delete'));
     expect(result.current.editError).toBe(failure);
-    expect(result.current.editFailure).toBe('delete');
     expect(updatePlacePositions).not.toHaveBeenCalled();
     expect(setPlaces).not.toHaveBeenCalled();
   });
@@ -115,7 +124,9 @@ describe('usePlaceEdits', () => {
     vi.mocked(deletePlace).mockResolvedValue();
     vi.mocked(updatePlacePositions).mockRejectedValue(failure);
 
-    const { result } = renderHook(() => usePlaceEdits(places, setPlaces));
+    const { result } = renderHook(() => usePlaceEdits(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
     let wasDeleted = false;
 
     await act(async () => {
@@ -123,7 +134,7 @@ describe('usePlaceEdits', () => {
     });
 
     expect(wasDeleted).toBe(true);
-    expect(result.current.editFailure).toBe('renumber');
+    await waitFor(() => expect(result.current.editFailure).toBe('renumber'));
     expect(setPlaces).toHaveBeenCalledTimes(1);
     expect(setPlaces).toHaveBeenCalledWith([places[0], places[2]]);
   });
@@ -131,7 +142,9 @@ describe('usePlaceEdits', () => {
   it('clears the failure on request', async () => {
     vi.mocked(updatePlace).mockRejectedValue(new Error('save failed'));
 
-    const { result } = renderHook(() => usePlaceEdits(places, vi.fn()));
+    const { result } = renderHook(() => usePlaceEdits(places, vi.fn()), {
+      wrapper: createQueryWrapper(),
+    });
 
     await act(async () => {
       await result.current.savePlaceFields('b', { notes: 'x' });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
 import {
   deletePlace,
   updatePlace,
@@ -10,64 +10,94 @@ import type { EditFailure } from '../types/tripPlaces.ts';
 import { compactDays } from '../utils/compactDays.ts';
 import { getChangedPlaces } from '../utils/getChangedPlaces.ts';
 
+const EDIT_FAILURES: EditFailure[] = ['save', 'delete', 'renumber'];
+
+interface SaveVariables {
+  id: string;
+  fields: Partial<PlaceUserFields>;
+}
+
+interface DeleteVariables {
+  id: string;
+  remaining: Place[];
+}
+
+interface RenumberVariables {
+  remaining: Place[];
+  compacted: Place[];
+}
+
 export const usePlaceEdits = (
   places: Place[],
   setPlaces: (places: Place[]) => void,
 ) => {
-  const [isWorking, setIsWorking] = useState(false);
-  const [editError, setEditError] = useState<unknown>(null);
-  const [editFailure, setEditFailure] = useState<EditFailure | null>(null);
+  const saveMutation = useMutation({
+    mutationFn: ({ id, fields }: SaveVariables) => updatePlace(id, fields),
+    onSuccess: (saved) =>
+      setPlaces(places.map((place) => (place.id === saved.id ? saved : place))),
+  });
+  const deleteMutation = useMutation({
+    mutationFn: ({ id }: DeleteVariables) => deletePlace(id),
+    onSuccess: (_result, { remaining }) => setPlaces(remaining),
+  });
+  const renumberMutation = useMutation({
+    mutationFn: ({ remaining, compacted }: RenumberVariables) =>
+      updatePlacePositions(getChangedPlaces(remaining, compacted)),
+    onSuccess: (_result, { compacted }) => setPlaces(compacted),
+  });
+
+  const mutations = {
+    save: saveMutation,
+    delete: deleteMutation,
+    renumber: renumberMutation,
+  };
+  const editFailure =
+    EDIT_FAILURES.find((failure) => mutations[failure].isError) ?? null;
+  const editError = editFailure ? mutations[editFailure].error : null;
+  const isWorking = EDIT_FAILURES.some(
+    (failure) => mutations[failure].isPending,
+  );
 
   const clearEditFailure = () => {
-    setEditError(null);
-    setEditFailure(null);
+    saveMutation.reset();
+    deleteMutation.reset();
+    renumberMutation.reset();
   };
 
-  const run = async (
-    failure: EditFailure,
-    action: () => Promise<void>,
-  ): Promise<boolean> => {
+  const savePlaceFields = async (
+    id: string,
+    fields: Partial<PlaceUserFields>,
+  ) => {
     clearEditFailure();
-    setIsWorking(true);
 
     try {
-      await action();
+      await saveMutation.mutateAsync({ id, fields });
 
       return true;
-    } catch (caught) {
-      setEditError(caught);
-      setEditFailure(failure);
-
+    } catch {
       return false;
-    } finally {
-      setIsWorking(false);
     }
   };
-
-  const savePlaceFields = (id: string, fields: Partial<PlaceUserFields>) =>
-    run('save', async () => {
-      const saved = await updatePlace(id, fields);
-
-      setPlaces(places.map((place) => (place.id === id ? saved : place)));
-    });
 
   const removePlace = async (id: string) => {
     const remaining = places.filter((place) => place.id !== id);
-    const wasDeleted = await run('delete', async () => {
-      await deletePlace(id);
-      setPlaces(remaining);
-    });
 
-    if (!wasDeleted) {
+    clearEditFailure();
+
+    try {
+      await deleteMutation.mutateAsync({ id, remaining });
+    } catch {
       return false;
     }
 
-    const compacted = compactDays(remaining);
-
-    await run('renumber', async () => {
-      await updatePlacePositions(getChangedPlaces(remaining, compacted));
-      setPlaces(compacted);
-    });
+    try {
+      await renumberMutation.mutateAsync({
+        remaining,
+        compacted: compactDays(remaining),
+      });
+    } catch {
+      return true;
+    }
 
     return true;
   };
