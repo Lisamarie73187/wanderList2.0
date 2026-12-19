@@ -5,6 +5,8 @@ import { getSupabase } from './supabase.ts';
 export const TABLE = 'trips';
 export const COLUMNS = 'id, name, start_date, end_date';
 const SLUG_SUFFIX_LENGTH = 4;
+const UPDATE_BLOCKED_MESSAGE = 'No trip was updated';
+const DELETE_BLOCKED_MESSAGE = 'No trip was deleted';
 
 export interface TripRow {
   id: string;
@@ -56,4 +58,46 @@ export const createTrip = async (details: TripDetails): Promise<Trip> => {
   }
 
   return toTrip(data);
+};
+
+export const updateTrip = async (
+  id: string,
+  details: TripDetails,
+): Promise<Trip> => {
+  const { data, error } = await getSupabase()
+    .from(TABLE)
+    .update({
+      name: details.name,
+      start_date: details.startDate || null,
+      end_date: details.endDate || null,
+    })
+    .eq('id', id)
+    .select(COLUMNS)
+    .maybeSingle<TripRow>();
+
+  if (error) {
+    throw error;
+  }
+
+  if (!data) {
+    throw new Error(UPDATE_BLOCKED_MESSAGE);
+  }
+
+  return toTrip(data);
+};
+
+export const deleteTrip = async (id: string): Promise<void> => {
+  const { data, error } = await getSupabase()
+    .from(TABLE)
+    .delete()
+    .eq('id', id)
+    .select('id');
+
+  if (error) {
+    throw error;
+  }
+
+  if (data.length === 0) {
+    throw new Error(DELETE_BLOCKED_MESSAGE);
+  }
 };

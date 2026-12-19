@@ -1,0 +1,6 @@
+.delete-trip-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}

@@ -1,6 +1,7 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { createTrip } from '../../services/trips.ts';
+import { queryKeys } from '../../hooks/queryKeys.ts';
+import { createTrip, updateTrip } from '../../services/trips.ts';
 import type { Trip, TripDetails } from '../../types/trip.ts';
 import type { TripFormErrors } from './types.ts';
 
@@ -20,12 +21,23 @@ const getErrors = ({ name }: TripDetails): TripFormErrors => {
   return errors;
 };
 
-export const useTripForm = (onSaved: (trip: Trip) => void) => {
-  const [values, setValues] = useState(EMPTY_VALUES);
+const getInitialValues = (trip?: Trip): TripDetails =>
+  trip
+    ? { name: trip.name, startDate: trip.startDate, endDate: trip.endDate }
+    : EMPTY_VALUES;
+
+export const useTripForm = (onSaved: (trip: Trip) => void, trip?: Trip) => {
+  const queryClient = useQueryClient();
+  const [values, setValues] = useState(() => getInitialValues(trip));
   const [errors, setErrors] = useState<TripFormErrors>({});
   const saveMutation = useMutation({
-    mutationFn: createTrip,
-    onSuccess: onSaved,
+    mutationFn: (details: TripDetails) =>
+      trip ? updateTrip(trip.id, details) : createTrip(details),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(queryKeys.trip(saved.id), saved);
+      queryClient.invalidateQueries({ queryKey: queryKeys.trips() });
+      onSaved(saved);
+    },
   });
 
   const setValue = (field: keyof TripDetails, value: string) => {

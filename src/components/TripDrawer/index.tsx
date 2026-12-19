@@ -24,11 +24,7 @@ export const TripDrawer = ({ tripId }: TripDrawerProps) => {
 
   return (
     <>
-      <TripHeader
-        name={trip.name}
-        startDate={trip.startDate}
-        endDate={trip.endDate}
-      />
+      <TripHeader trip={trip} />
       <PlacesList startDate={trip.startDate} />
       <PlaceDetailsSheet startDate={trip.startDate} />
     </>

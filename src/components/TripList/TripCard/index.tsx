@@ -1,4 +1,5 @@
 import NextLink from 'next/link';
+import { getTripPath } from '../../../utils/getTripPath.ts';
 import { formatTripDates } from '../../../utils/formatTripDates.ts';
 import {
   Body,
@@ -8,7 +9,6 @@ import {
   HorizontalContainer,
   VerticalContainer,
 } from '../../ui/index.ts';
-import { DASHBOARD_PATH, TRIP_QUERY_PARAM } from './constants.ts';
 import './TripCard.css';
 
 export interface TripCardProps {
@@ -19,7 +19,7 @@ export interface TripCardProps {
 }
 
 export const TripCard = ({ id, name, startDate, endDate }: TripCardProps) => {
-  const href = `${DASHBOARD_PATH}?${TRIP_QUERY_PARAM}=${id}`;
+  const href = getTripPath(id);
 
   return (
     <li>

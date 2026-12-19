@@ -17,3 +17,13 @@
     var(--color-accent)
   );
 }
+
+.trip-header__summary {
+  position: relative;
+}
+
+.trip-header__menu {
+  position: absolute;
+  top: calc(-1 * var(--space-6));
+  right: calc(-1 * var(--space-6));
+}
