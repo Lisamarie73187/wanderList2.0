@@ -78,3 +78,8 @@ export {
   ToggleButton,
   type ToggleButtonProps,
 } from './buttons/ToggleButton/index.tsx';
+export {
+  ActionMenu,
+  type ActionMenuProps,
+  type ActionMenuItem,
+} from './buttons/ActionMenu/index.tsx';
