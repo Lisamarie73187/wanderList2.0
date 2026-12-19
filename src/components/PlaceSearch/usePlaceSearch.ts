@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { queryKeys } from '../../hooks/queryKeys.ts';
+import { useDebouncedValue } from '../../hooks/useDebouncedValue.ts';
 import { fetchSuggestions } from '../../services/placeSearch.ts';
 import type { Coordinate } from '../../types/coordinate.ts';
 import type { PlaceSuggestion } from '../../types/placeSuggestion.ts';
@@ -6,6 +9,16 @@ import { DEBOUNCE_MS, MIN_QUERY_LENGTH } from './constants.ts';
 import type { SearchStatus } from './types.ts';
 
 type FetchStatus = 'loading' | 'ready' | 'error';
+
+const NO_SUGGESTIONS: PlaceSuggestion[] = [];
+
+const getFetchStatus = (isError: boolean, isSettled: boolean): FetchStatus => {
+  if (isError) {
+    return 'error';
+  }
+
+  return isSettled ? 'ready' : 'loading';
+};
 
 const getSearchStatus = (
   canSearch: boolean,
@@ -32,53 +45,32 @@ export const usePlaceSearch = (
   onPick: PickHandler,
 ) => {
   const [query, setQuery] = useState('');
-  const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
-  const [fetchStatus, setFetchStatus] = useState<FetchStatus>('ready');
   const [activeIndex, setActiveIndex] = useState(-1);
   const [isListOpen, setIsListOpen] = useState(true);
   const sessionTokenRef = useRef<string | null>(null);
 
   const trimmedQuery = query.trim();
+  const debouncedQuery = useDebouncedValue(trimmedQuery, DEBOUNCE_MS);
   const canSearch = trimmedQuery.length >= MIN_QUERY_LENGTH;
-  const biasLat = bias?.lat;
-  const biasLng = bias?.lng;
+  const isQueryReady = canSearch && debouncedQuery === trimmedQuery;
 
-  useEffect(() => {
-    if (!canSearch) {
-      return;
-    }
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      sessionTokenRef.current ??= crypto.randomUUID();
-      setFetchStatus('loading');
-
+  const { data, isError } = useQuery({
+    queryKey: queryKeys.placeSearch(debouncedQuery, bias?.lat, bias?.lng),
+    queryFn: ({ signal }) =>
       fetchSuggestions({
-        query: trimmedQuery,
-        sessionToken: sessionTokenRef.current,
-        bias:
-          biasLat === undefined || biasLng === undefined
-            ? null
-            : { lat: biasLat, lng: biasLng },
-        signal: controller.signal,
-      })
-        .then((results) => {
-          setSuggestions(results);
-          setActiveIndex(-1);
-          setFetchStatus('ready');
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) {
-            setFetchStatus('error');
-          }
-        });
-    }, DEBOUNCE_MS);
+        query: debouncedQuery,
+        sessionToken: sessionTokenRef.current ?? crypto.randomUUID(),
+        bias,
+        signal,
+      }),
+    enabled: isQueryReady,
+  });
 
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [trimmedQuery, canSearch, biasLat, biasLng]);
+  const suggestions = canSearch ? (data ?? NO_SUGGESTIONS) : NO_SUGGESTIONS;
+  const fetchStatus = getFetchStatus(
+    isError,
+    isQueryReady && data !== undefined,
+  );
 
   const status = getSearchStatus(canSearch, fetchStatus, suggestions.length);
   const isOpen = status !== 'idle' && isListOpen;
@@ -89,10 +81,10 @@ export const usePlaceSearch = (
     setQuery(value);
     setIsListOpen(true);
     setActiveIndex(-1);
-
-    if (value.trim() === '') {
-      sessionTokenRef.current = null;
-    }
+    sessionTokenRef.current =
+      value.trim() === ''
+        ? null
+        : (sessionTokenRef.current ?? crypto.randomUUID());
   };
 
   const handlePick = (suggestion: PlaceSuggestion) => {
@@ -100,7 +92,6 @@ export const usePlaceSearch = (
 
     sessionTokenRef.current = null;
     setQuery('');
-    setSuggestions([]);
     setActiveIndex(-1);
 
     if (sessionToken) {

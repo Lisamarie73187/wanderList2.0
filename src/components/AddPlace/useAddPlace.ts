@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTripPlaces } from '../../hooks/useTripPlaces.ts';
 import { fetchPlaceDetails } from '../../services/placeDetails.ts';
@@ -10,8 +11,23 @@ const FIRST_DAY = 1;
 export const useAddPlace = () => {
   const { days, pins, addPlace } = useTripPlaces();
   const [pickedPlace, setPickedPlace] = useState<PickedPlace | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState<unknown>(null);
+  const saveMutation = useMutation({
+    mutationFn: async ({
+      picked,
+      day,
+    }: {
+      picked: PickedPlace;
+      day: number;
+    }) => {
+      const details = await fetchPlaceDetails(
+        picked.suggestion.googlePlaceId,
+        picked.sessionToken,
+      );
+
+      await addPlace(details, day);
+    },
+    onSuccess: () => setPickedPlace(null),
+  });
 
   const lastDay = days.at(-1)?.day ?? 0;
   const nextDay = lastDay + 1;
@@ -25,35 +41,18 @@ export const useAddPlace = () => {
   );
 
   const handlePick = (picked: PlaceSuggestion, sessionToken: string) => {
-    setError(null);
+    saveMutation.reset();
     setPickedPlace({ suggestion: picked, sessionToken });
   };
 
   const handleClose = () => {
-    setError(null);
+    saveMutation.reset();
     setPickedPlace(null);
   };
 
-  const handleConfirm = async (day: string) => {
-    if (!pickedPlace) {
-      return;
-    }
-
-    setIsSaving(true);
-    setError(null);
-
-    try {
-      const details = await fetchPlaceDetails(
-        pickedPlace.suggestion.googlePlaceId,
-        pickedPlace.sessionToken,
-      );
-
-      await addPlace(details, Number(day));
-      setPickedPlace(null);
-    } catch (caught) {
-      setError(caught);
-    } finally {
-      setIsSaving(false);
+  const handleConfirm = (day: string) => {
+    if (pickedPlace) {
+      saveMutation.mutate({ picked: pickedPlace, day: Number(day) });
     }
   };
 
@@ -63,8 +62,8 @@ export const useAddPlace = () => {
     dayOptions,
     defaultDay: String(Math.max(lastDay, FIRST_DAY)),
     isAlreadyAdded,
-    isSaving,
-    hasError: Boolean(error),
+    isSaving: saveMutation.isPending,
+    hasError: saveMutation.isError,
     handlePick,
     handleClose,
     handleConfirm,

@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createTrip } from '../../services/trips.ts';
 import type { Trip, TripDetails } from '../../types/trip.ts';
@@ -22,14 +23,16 @@ const getErrors = ({ name }: TripDetails): TripFormErrors => {
 export const useTripForm = (onSaved: (trip: Trip) => void) => {
   const [values, setValues] = useState(EMPTY_VALUES);
   const [errors, setErrors] = useState<TripFormErrors>({});
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveError, setSaveError] = useState<unknown>(null);
+  const saveMutation = useMutation({
+    mutationFn: createTrip,
+    onSuccess: onSaved,
+  });
 
   const setValue = (field: keyof TripDetails, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     const nextErrors = getErrors(values);
     setErrors(nextErrors);
 
@@ -37,16 +40,15 @@ export const useTripForm = (onSaved: (trip: Trip) => void) => {
       return;
     }
 
-    setIsSaving(true);
-    setSaveError(null);
-
-    try {
-      onSaved(await createTrip(values));
-    } catch (error) {
-      setSaveError(error);
-      setIsSaving(false);
-    }
+    saveMutation.mutate(values);
   };
 
-  return { values, errors, isSaving, saveError, setValue, handleSubmit };
+  return {
+    values,
+    errors,
+    isSaving: saveMutation.isPending || saveMutation.isSuccess,
+    saveError: saveMutation.error,
+    setValue,
+    handleSubmit,
+  };
 };
