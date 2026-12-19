@@ -76,4 +76,31 @@ describe('useDayRoutes', () => {
 
     expect(result.current.routes).toEqual([]);
   });
+
+  it('keeps a loaded day drawn while a newly added day is still loading', async () => {
+    vi.mocked(getRouteGeometry)
+      .mockResolvedValueOnce([
+        [10, 1],
+        [20, 2],
+      ])
+      .mockReturnValue(new Promise(() => {}));
+
+    const moreDays = groupPlacesByDay([
+      { ...createPlace('a', 1, 0), lat: 1, lng: 10 },
+      { ...createPlace('b', 1, 1), lat: 2, lng: 20 },
+      { ...createPlace('c', 2, 0), lat: 3, lng: 30 },
+      { ...createPlace('d', 2, 1), lat: 4, lng: 40 },
+    ]);
+
+    const { result, rerender } = renderHook(
+      ({ currentDays }) => useDayRoutes(currentDays, true),
+      { initialProps: { currentDays: days }, wrapper: createQueryWrapper() },
+    );
+
+    await waitFor(() => expect(result.current.routes).toHaveLength(1));
+    rerender({ currentDays: moreDays });
+
+    expect(result.current.routes).toHaveLength(1);
+    expect(result.current.routes[0].day).toBe(1);
+  });
 });

@@ -14,6 +14,9 @@ interface DayRoutes {
 
 const NOT_READY: DayRoutes = { routes: [], hasFallback: false };
 
+const isSettled = ({ isSuccess, isError }: UseQueryResult<LngLat[]>) =>
+  isSuccess || isError;
+
 export const useDayRoutes = (days: DayGroup[], isEnabled: boolean) => {
   const lines = useMemo(() => getRouteLines(days), [days]);
   const lineSegments = useMemo(
@@ -23,30 +26,34 @@ export const useDayRoutes = (days: DayGroup[], isEnabled: boolean) => {
 
   const combine = useCallback(
     (results: UseQueryResult<LngLat[]>[]): DayRoutes => {
-      const isReady = results.every(
-        ({ isSuccess, isError }) => isSuccess || isError,
-      );
-
-      if (!isEnabled || !isReady) {
+      if (!isEnabled) {
         return NOT_READY;
       }
 
       let offset = 0;
-      const routes = lines.map((line, lineIndex): DayRoute => {
+      const routes = lines.flatMap((line, lineIndex): DayRoute[] => {
         const segments = lineSegments[lineIndex];
+        const lineResults = results.slice(offset, offset + segments.length);
+
+        offset += segments.length;
+
+        if (!lineResults.every(isSettled)) {
+          return [];
+        }
+
         const parts = segments.map(({ coordinates }, index) => {
-          const { data } = results[offset + index];
+          const { data } = lineResults[index];
 
           return data ?? coordinates.map(({ lng, lat }): LngLat => [lng, lat]);
         });
 
-        offset += segments.length;
-
-        return {
-          day: line.day,
-          colorIndex: line.colorIndex,
-          coordinates: parts.flat(),
-        };
+        return [
+          {
+            day: line.day,
+            colorIndex: line.colorIndex,
+            coordinates: parts.flat(),
+          },
+        ];
       });
 
       return { routes, hasFallback: results.some(({ isError }) => isError) };

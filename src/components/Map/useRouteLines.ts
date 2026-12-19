@@ -52,11 +52,11 @@ export const useRouteLines = ({ mapRef, routes }: UseRouteLinesOptions) => {
     if (map.isStyleLoaded()) {
       drawRoutes();
     } else {
-      map.once('load', drawRoutes);
+      map.once('idle', drawRoutes);
     }
 
     return () => {
-      map.off('load', drawRoutes);
+      map.off('idle', drawRoutes);
     };
   }, [mapRef, routes]);
 };

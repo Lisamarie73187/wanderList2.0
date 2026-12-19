@@ -9,15 +9,22 @@ export interface RouteLine {
   coordinates: Coordinate[];
 }
 
-export const getRouteLines = (days: DayGroup[]): RouteLine[] =>
-  days
-    .map(({ day, colorIndex, places }) => ({
-      day,
-      colorIndex,
-      coordinates: places
-        .filter(
-          (place) => Number.isFinite(place.lat) && Number.isFinite(place.lng),
-        )
-        .map(({ lat, lng }) => ({ lat, lng })),
-    }))
+const hasUsableCoordinates = ({ lat, lng }: Coordinate) =>
+  Number.isFinite(lat) && Number.isFinite(lng);
+
+export const getRouteLines = (days: DayGroup[]): RouteLine[] => {
+  let previousEnd: Coordinate | null = null;
+
+  return days
+    .map(({ day, colorIndex, places }): RouteLine => {
+      const stops = places
+        .filter(hasUsableCoordinates)
+        .map(({ lat, lng }) => ({ lat, lng }));
+      const coordinates = previousEnd ? [previousEnd, ...stops] : stops;
+
+      previousEnd = stops.at(-1) ?? previousEnd;
+
+      return { day, colorIndex, coordinates };
+    })
     .filter(({ coordinates }) => coordinates.length >= MIN_LINE_POINTS);
+};

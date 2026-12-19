@@ -33,7 +33,7 @@ describe('getRouteLines', () => {
     ]);
   });
 
-  it('does not join the last place of a day to the next day', () => {
+  it('starts each day at the last place of the day before', () => {
     const days = groupPlacesByDay([
       at('a', 1, 0, 1, 10),
       at('b', 1, 1, 2, 20),
@@ -44,7 +44,29 @@ describe('getRouteLines', () => {
 
     expect(lines).toHaveLength(2);
     expect(lines[0].coordinates).toHaveLength(2);
-    expect(lines[1].coordinates[0]).toEqual({ lat: 3, lng: 30 });
+    expect(lines[1].coordinates).toEqual([
+      { lat: 2, lng: 20 },
+      { lat: 3, lng: 30 },
+      { lat: 4, lng: 40 },
+    ]);
+  });
+
+  it('draws a line to a new day that has only one place', () => {
+    const days = groupPlacesByDay([
+      at('a', 1, 0, 1, 10),
+      at('b', 1, 1, 2, 20),
+      at('c', 2, 0, 3, 30),
+    ]);
+    const lines = getRouteLines(days);
+
+    expect(lines[1]).toEqual({
+      day: 2,
+      colorIndex: 1,
+      coordinates: [
+        { lat: 2, lng: 20 },
+        { lat: 3, lng: 30 },
+      ],
+    });
   });
 
   it('gives a day with one place no line', () => {
