@@ -1,12 +1,12 @@
 import { getPlaceDetails } from '../../../../../services/googlePlaceDetails.ts';
 import { isSessionToken } from '../../../../../utils/parseSearchParams.ts';
-import { guardLookup } from '../../guard.ts';
+import { guardLookup } from '../../../_lib/guard.ts';
 import {
   badRequest,
   errorResponse,
   jsonNoStore,
   notFound,
-} from '../../responses.ts';
+} from '../../../_lib/responses.ts';
 
 const PLACE_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 

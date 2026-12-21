@@ -1,3 +1,4 @@
+import { AiError } from '../../../services/aiCategories.ts';
 import { GoogleApiError } from '../../../services/googleApi.ts';
 
 const NO_STORE = 'no-store';
@@ -25,10 +26,11 @@ export const notFound = () => new Response(null, { status: STATUS_NOT_FOUND });
 export const jsonNoStore = (body: unknown) =>
   Response.json(body, { headers: { 'Cache-Control': NO_STORE } });
 
+const isConfigError = (error: unknown): boolean =>
+  (error instanceof GoogleApiError || error instanceof AiError) &&
+  error.kind === 'config';
+
 export const errorResponse = (error: unknown) =>
   new Response(null, {
-    status:
-      error instanceof GoogleApiError && error.kind === 'config'
-        ? STATUS_INTERNAL_ERROR
-        : STATUS_BAD_GATEWAY,
+    status: isConfigError(error) ? STATUS_INTERNAL_ERROR : STATUS_BAD_GATEWAY,
   });

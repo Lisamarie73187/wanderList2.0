@@ -1,5 +1,5 @@
 import { getPhotoUri } from '../../../../../services/googlePlaces.ts';
-import { guardPhoto } from '../../guard.ts';
+import { guardPhoto } from '../../../_lib/guard.ts';
 
 const PLACE_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 const PHOTO_CACHE_CONTROL = 'public, max-age=3600';
