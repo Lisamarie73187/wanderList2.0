@@ -7,6 +7,7 @@ export const PrimaryButton = ({
   text,
   size,
   onClick,
+  type,
   disabled,
   isLoading,
 }: PrimaryButtonProps) => (
@@ -14,6 +15,7 @@ export const PrimaryButton = ({
     text={text}
     size={size}
     onClick={onClick}
+    type={type}
     disabled={disabled}
     isLoading={isLoading}
     className="primary-button"

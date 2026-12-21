@@ -8,13 +8,14 @@ export type InputSize = 'sm' | 'md';
 export interface InputProps {
   id: string;
   label: string;
-  type: 'text' | 'textarea';
+  type: 'text' | 'textarea' | 'email' | 'password';
   value: string;
   onChange: (value: string) => void;
   error?: string;
   placeholder?: string;
   isLabelHidden?: boolean;
   size?: InputSize;
+  autoComplete?: string;
 }
 
 export const Input = ({
@@ -27,6 +28,7 @@ export const Input = ({
   placeholder,
   isLabelHidden = false,
   size = 'md',
+  autoComplete,
 }: InputProps) => {
   const errorId = `${id}-error`;
   const describedBy = error ? errorId : undefined;
@@ -48,6 +50,7 @@ export const Input = ({
         id={id}
         className="input__control"
         type={type}
+        autoComplete={autoComplete}
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}

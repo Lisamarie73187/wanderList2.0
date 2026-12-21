@@ -5,7 +5,8 @@ export type ButtonSize = 'sm' | 'md';
 export interface BaseButtonProps {
   text: string;
   size?: ButtonSize;
-  onClick: () => void;
+  onClick?: () => void;
+  type?: 'button' | 'submit';
   className: string;
   disabled?: boolean;
   isLoading?: boolean;
@@ -15,6 +16,7 @@ export const BaseButton = ({
   text,
   size = 'md',
   onClick,
+  type = 'button',
   className,
   disabled = false,
   isLoading = false,
@@ -23,7 +25,7 @@ export const BaseButton = ({
 
   return (
     <button
-      type="button"
+      type={type}
       className={`base-button ${className} ${loadingClassName}`}
       data-size={size}
       disabled={disabled || isLoading}
