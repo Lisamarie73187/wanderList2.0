@@ -5,6 +5,7 @@ import {
   FIT_MAX_ZOOM,
   FIT_PADDING,
   PIN_BUTTON_CLASS,
+  SELECTED_MIN_ZOOM,
   SELECTED_PIN_CLASS,
 } from './constants.ts';
 import { createPinElement } from './createPinElement.ts';
@@ -23,6 +24,9 @@ export const useMapPins = ({
   onSelectPin,
 }: UseMapPinsOptions) => {
   const elementsRef = useRef(new globalThis.Map<string, HTMLElement>());
+  const selectedPin = pins.find((pin) => pin.id === selectedPlaceId);
+  const selectedLng = selectedPin?.lng;
+  const selectedLat = selectedPin?.lat;
 
   useEffect(() => {
     const map = mapRef.current;
@@ -55,9 +59,6 @@ export const useMapPins = ({
   }, [mapRef, pins, onSelectPin]);
 
   useEffect(() => {
-    const map = mapRef.current;
-    const selectedPin = pins.find((pin) => pin.id === selectedPlaceId);
-
     elementsRef.current.forEach((element, id) => {
       const isSelected = id === selectedPlaceId;
 
@@ -66,11 +67,22 @@ export const useMapPins = ({
         .querySelector(`.${PIN_BUTTON_CLASS}`)
         ?.setAttribute('aria-pressed', String(isSelected));
     });
+  }, [pins, selectedPlaceId]);
 
-    if (!map || !selectedPin) {
+  useEffect(() => {
+    const map = mapRef.current;
+
+    if (!map || selectedLng === undefined || selectedLat === undefined) {
       return;
     }
 
-    map.panTo([selectedPin.lng, selectedPin.lat]);
-  }, [mapRef, pins, selectedPlaceId]);
+    if (map.getBounds()?.contains([selectedLng, selectedLat])) {
+      return;
+    }
+
+    map.easeTo({
+      center: [selectedLng, selectedLat],
+      zoom: Math.max(map.getZoom(), SELECTED_MIN_ZOOM),
+    });
+  }, [mapRef, selectedPlaceId, selectedLng, selectedLat]);
 };

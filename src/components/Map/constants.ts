@@ -7,6 +7,7 @@ export const SELECTED_PIN_CLASS = 'map-pin--selected';
 export const NO_PINS: MapPin[] = [];
 export const FIT_PADDING = { top: 90, right: 90, bottom: 60, left: 60 };
 export const FIT_MAX_ZOOM = 14;
+export const SELECTED_MIN_ZOOM = 4;
 export const NO_ROUTES: DayRoute[] = [];
 export const ROUTE_SOURCE_ID = 'day-routes';
 export const ROUTE_LAYER_ID = 'day-routes-line';
