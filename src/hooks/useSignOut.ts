@@ -1,12 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { signOut } from '../services/auth.ts';
 
 export const useSignOut = () => {
-  const queryClient = useQueryClient();
-  const signOutMutation = useMutation({
-    mutationFn: signOut,
-    onSuccess: () => queryClient.clear(),
-  });
+  const signOutMutation = useMutation({ mutationFn: signOut });
 
   return {
     signOut: signOutMutation.mutate,
