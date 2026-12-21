@@ -1,4 +1,5 @@
 import { getPhotoUri } from '../../../../../services/googlePlaces.ts';
+import { guardPhoto } from '../../guard.ts';
 
 const PLACE_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 const PHOTO_CACHE_CONTROL = 'public, max-age=3600';
@@ -8,9 +9,15 @@ const STATUS_NOT_FOUND = 404;
 const STATUS_BAD_GATEWAY = 502;
 
 export const GET = async (
-  _request: Request,
+  request: Request,
   { params }: RouteContext<'/api/places/[googlePlaceId]/photo'>,
 ) => {
+  const blocked = guardPhoto(request);
+
+  if (blocked) {
+    return blocked;
+  }
+
   const { googlePlaceId } = await params;
 
   if (!PLACE_ID_PATTERN.test(googlePlaceId)) {

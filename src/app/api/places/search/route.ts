@@ -4,9 +4,16 @@ import {
   isValidQuery,
   parseBias,
 } from '../../../../utils/parseSearchParams.ts';
+import { guardLookup } from '../guard.ts';
 import { badRequest, errorResponse, jsonNoStore } from '../responses.ts';
 
 export const GET = async (request: Request) => {
+  const blocked = await guardLookup(request);
+
+  if (blocked) {
+    return blocked;
+  }
+
   const { searchParams } = new URL(request.url);
   const query = searchParams.get('q');
   const token = searchParams.get('token');

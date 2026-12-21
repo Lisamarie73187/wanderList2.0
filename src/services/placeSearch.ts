@@ -1,5 +1,6 @@
 import type { Coordinate } from '../types/coordinate.ts';
 import type { PlaceSuggestion } from '../types/placeSuggestion.ts';
+import { authorizedFetch } from './authorizedFetch.ts';
 
 const SEARCH_URL = '/api/places/search';
 
@@ -27,7 +28,9 @@ export const fetchSuggestions = async ({
     params.set('lng', String(bias.lng));
   }
 
-  const response = await fetch(`${SEARCH_URL}?${params}`, { signal });
+  const response = await authorizedFetch(`${SEARCH_URL}?${params}`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error(`Place search failed with ${response.status}.`);

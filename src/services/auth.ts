@@ -33,6 +33,16 @@ export const onSessionChange = (
   return () => data.subscription.unsubscribe();
 };
 
+export const getAccessToken = async (): Promise<string | null> => {
+  const { data, error } = await getSupabase().auth.getSession();
+
+  if (error) {
+    throw error;
+  }
+
+  return data.session?.access_token ?? null;
+};
+
 export const signInWithPassword = async ({
   email,
   password,
