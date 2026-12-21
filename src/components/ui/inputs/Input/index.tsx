@@ -1,6 +1,12 @@
 'use client';
 
-import { TEXTAREA_ROWS } from './constants.ts';
+import { useState } from 'react';
+import { Icon, type IconName } from '../../icons/Icon/index.tsx';
+import {
+  HIDE_PASSWORD_LABEL,
+  SHOW_PASSWORD_LABEL,
+  TEXTAREA_ROWS,
+} from './constants.ts';
 import './Input.css';
 
 export type InputSize = 'sm' | 'md';
@@ -18,6 +24,16 @@ export interface InputProps {
   autoComplete?: string;
 }
 
+const revealIcon: Record<'true' | 'false', IconName> = {
+  true: 'eye-off',
+  false: 'eye',
+};
+
+const revealLabel: Record<'true' | 'false', string> = {
+  true: HIDE_PASSWORD_LABEL,
+  false: SHOW_PASSWORD_LABEL,
+};
+
 export const Input = ({
   id,
   label,
@@ -30,6 +46,9 @@ export const Input = ({
   size = 'md',
   autoComplete,
 }: InputProps) => {
+  const [isRevealed, setIsRevealed] = useState(false);
+  const revealKey = String(isRevealed) as 'true' | 'false';
+  const isPassword = type === 'password';
   const errorId = `${id}-error`;
   const describedBy = error ? errorId : undefined;
 
@@ -49,7 +68,7 @@ export const Input = ({
       <input
         id={id}
         className="input__control"
-        type={type}
+        type={isPassword && isRevealed ? 'text' : type}
         autoComplete={autoComplete}
         value={value}
         placeholder={placeholder}
@@ -64,7 +83,20 @@ export const Input = ({
       <label className="input__label" htmlFor={id} data-hidden={isLabelHidden}>
         {label}
       </label>
-      {control}
+      <div className="input__field" data-has-toggle={isPassword}>
+        {control}
+        {isPassword && (
+          <button
+            type="button"
+            className="input__reveal"
+            aria-label={revealLabel[revealKey]}
+            aria-pressed={isRevealed}
+            onClick={() => setIsRevealed((current) => !current)}
+          >
+            <Icon name={revealIcon[revealKey]} />
+          </button>
+        )}
+      </div>
       {error && (
         <p className="input__error" id={errorId}>
           {error}

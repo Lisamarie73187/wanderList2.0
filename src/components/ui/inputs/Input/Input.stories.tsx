@@ -36,6 +36,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
 
+export const Password: Story = {
+  args: { label: 'Password', type: 'password', initialValue: 'secret1' },
+};
+
 export const Filled: Story = {
   args: { initialValue: 'Spring in Lisbon' },
 };
