@@ -1,5 +1,6 @@
 'use client';
 
+import { useSession } from '../../hooks/useSession.ts';
 import {
   ActionButton,
   Body,
@@ -12,18 +13,27 @@ import {
 } from '../ui/index.ts';
 import {
   FORGOT_PASSWORD_PATH,
+  EMAIL_TAKEN_MESSAGE,
   GOOGLE_FAILURE_MESSAGE,
   GOOGLE_TEXT,
+  GUEST_SIGN_IN_WARNING,
   LOGIN_COPY,
+  type LoginMode,
 } from './constants.ts';
 import './LoginForm.css';
 import { useLoginForm } from './useLoginForm.ts';
 
 export interface LoginFormProps {
-  onSignedIn: () => void;
+  onSignedIn: (mode: LoginMode) => void;
+  initialMode?: LoginMode;
 }
 
-export const LoginForm = ({ onSignedIn }: LoginFormProps) => {
+export const LoginForm = ({
+  onSignedIn,
+  initialMode = 'signIn',
+}: LoginFormProps) => {
+  const { session } = useSession();
+  const isGuest = session?.isGuest ?? false;
   const {
     mode,
     email,
@@ -32,14 +42,19 @@ export const LoginForm = ({ onSignedIn }: LoginFormProps) => {
     isSubmitting,
     isGoogleLoading,
     hasPasswordError,
+    isEmailTaken,
     hasGoogleError,
     setEmail,
     setPassword,
     handleSubmit,
     handleSwitchMode,
     handleGoogle,
-  } = useLoginForm(onSignedIn);
+  } = useLoginForm(onSignedIn, isGuest, initialMode);
   const copy = LOGIN_COPY[mode];
+  const shouldWarn = isGuest && mode === 'signIn';
+  const passwordFailureMessage = isEmailTaken
+    ? EMAIL_TAKEN_MESSAGE
+    : copy.failureMessage;
 
   return (
     <VerticalContainer>
@@ -83,7 +98,7 @@ export const LoginForm = ({ onSignedIn }: LoginFormProps) => {
           <Link text="Forgot password?" href={FORGOT_PASSWORD_PATH} />
         )}
         {hasPasswordError && (
-          <ErrorMessage type="error" message={copy.failureMessage} />
+          <ErrorMessage type="error" message={passwordFailureMessage} />
         )}
         <PrimaryButton
           text={copy.submitText}
@@ -91,6 +106,9 @@ export const LoginForm = ({ onSignedIn }: LoginFormProps) => {
           isLoading={isSubmitting}
         />
       </form>
+      {shouldWarn && (
+        <ErrorMessage type="warning" message={GUEST_SIGN_IN_WARNING} />
+      )}
       <ActionButton text={copy.switchText} onClick={handleSwitchMode} />
     </VerticalContainer>
   );

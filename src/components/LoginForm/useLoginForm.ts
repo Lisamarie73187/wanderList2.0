@@ -1,11 +1,14 @@
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import {
+  linkGoogle,
   signInWithGoogle,
   signInWithPassword,
   signUpWithPassword,
+  upgradeWithPassword,
 } from '../../services/auth.ts';
 import type { Credentials } from '../../types/session.ts';
+import { isEmailTakenError } from '../../utils/isEmailTakenError.ts';
 import {
   EMAIL_ERROR,
   LOGIN_COPY,
@@ -15,12 +18,17 @@ import {
 } from './constants.ts';
 import type { LoginFormErrors } from './types.ts';
 
-const submitByMode: Record<
-  LoginMode,
-  (credentials: Credentials) => Promise<void>
-> = {
-  signIn: signInWithPassword,
-  signUp: signUpWithPassword,
+type SubmitHandler = (credentials: Credentials) => Promise<void>;
+type RoleKey = 'guest' | 'member';
+
+const submitByRole: Record<RoleKey, Record<LoginMode, SubmitHandler>> = {
+  guest: { signIn: signInWithPassword, signUp: upgradeWithPassword },
+  member: { signIn: signInWithPassword, signUp: signUpWithPassword },
+};
+
+const googleByRole: Record<RoleKey, Record<LoginMode, () => Promise<void>>> = {
+  guest: { signIn: signInWithGoogle, signUp: linkGoogle },
+  member: { signIn: signInWithGoogle, signUp: signInWithGoogle },
 };
 
 const getErrors = ({ email, password }: Credentials): LoginFormErrors => {
@@ -36,16 +44,24 @@ const getErrors = ({ email, password }: Credentials): LoginFormErrors => {
   return errors;
 };
 
-export const useLoginForm = (onSignedIn: () => void) => {
-  const [mode, setMode] = useState<LoginMode>('signIn');
+export const useLoginForm = (
+  onSignedIn: (mode: LoginMode) => void,
+  isGuest = false,
+  initialMode: LoginMode = 'signIn',
+) => {
+  const roleKey: RoleKey = isGuest ? 'guest' : 'member';
+  const [mode, setMode] = useState<LoginMode>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<LoginFormErrors>({});
   const passwordMutation = useMutation({
-    mutationFn: (credentials: Credentials) => submitByMode[mode](credentials),
-    onSuccess: onSignedIn,
+    mutationFn: (credentials: Credentials) =>
+      submitByRole[roleKey][mode](credentials),
+    onSuccess: () => onSignedIn(mode),
   });
-  const googleMutation = useMutation({ mutationFn: signInWithGoogle });
+  const googleMutation = useMutation({
+    mutationFn: () => googleByRole[roleKey][mode](),
+  });
 
   const handleSubmit = () => {
     const nextErrors = getErrors({ email, password });
@@ -78,6 +94,7 @@ export const useLoginForm = (onSignedIn: () => void) => {
     isSubmitting: passwordMutation.isPending || passwordMutation.isSuccess,
     isGoogleLoading: googleMutation.isPending,
     hasPasswordError: passwordMutation.isError,
+    isEmailTaken: isEmailTakenError(passwordMutation.error),
     hasGoogleError: googleMutation.isError,
     setEmail,
     setPassword,

@@ -5,7 +5,13 @@ import { getSupabase } from './supabase.ts';
 const RESET_PASSWORD_PATH = '/reset-password';
 
 const toUserSession = (session: Session | null): UserSession | null =>
-  session ? { userId: session.user.id, email: session.user.email ?? '' } : null;
+  session
+    ? {
+        userId: session.user.id,
+        email: session.user.email ?? '',
+        isGuest: session.user.is_anonymous ?? false,
+      }
+    : null;
 
 export const getSession = async (): Promise<UserSession | null> => {
   const { data, error } = await getSupabase().auth.getSession();
@@ -79,6 +85,42 @@ export const requestPasswordReset = async (email: string): Promise<void> => {
 
 export const updatePassword = async (password: string): Promise<void> => {
   const { error } = await getSupabase().auth.updateUser({ password });
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const ensureSession = async (): Promise<void> => {
+  const current = await getSession();
+
+  if (current) {
+    return;
+  }
+
+  const { error } = await getSupabase().auth.signInAnonymously();
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const upgradeWithPassword = async ({
+  email,
+  password,
+}: Credentials): Promise<void> => {
+  const { error } = await getSupabase().auth.updateUser({ email, password });
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const linkGoogle = async (): Promise<void> => {
+  const { error } = await getSupabase().auth.linkIdentity({
+    provider: 'google',
+    options: { redirectTo: window.location.href },
+  });
 
   if (error) {
     throw error;

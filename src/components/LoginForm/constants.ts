@@ -34,6 +34,10 @@ export const LOGIN_COPY: Record<LoginMode, LoginCopy> = {
   },
 };
 
+export const GUEST_SIGN_IN_WARNING =
+  'Signing in to an existing account leaves the trips you made as a guest behind.';
+export const EMAIL_TAKEN_MESSAGE =
+  'That email already has an account. Try logging in instead.';
 export const GOOGLE_TEXT = 'Continue with Google';
 export const GOOGLE_FAILURE_MESSAGE =
   'Google sign-in didn’t work. Please try again.';

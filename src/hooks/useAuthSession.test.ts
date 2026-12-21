@@ -9,7 +9,11 @@ vi.mock('../services/auth.ts', () => ({
   onSessionChange: vi.fn(),
 }));
 
-const user: UserSession = { userId: 'u1', email: 'a@b.com' };
+const user: UserSession = {
+  userId: 'u1',
+  email: 'a@b.com',
+  isGuest: false,
+};
 
 beforeEach(() => {
   vi.resetAllMocks();

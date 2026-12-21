@@ -3,8 +3,8 @@
 import { useSession } from '../../hooks/useSession.ts';
 import { useSignOut } from '../../hooks/useSignOut.ts';
 import { Link, SecondaryButton } from '../ui/index.ts';
-
-const LOGIN_PATH = '/login';
+import { LOGIN_PATH, LOGIN_TEXT, SIGN_OUT_TEXT } from './constants.ts';
+import { GuestActions } from './GuestActions/index.tsx';
 
 export const AuthLink = () => {
   const { session, isLoading } = useSession();
@@ -14,12 +14,15 @@ export const AuthLink = () => {
     return null;
   }
   if (!session) {
-    return <Link text="Log in" href={LOGIN_PATH} isButton />;
+    return <Link text={LOGIN_TEXT} href={LOGIN_PATH} isButton />;
+  }
+  if (session.isGuest) {
+    return <GuestActions />;
   }
 
   return (
     <SecondaryButton
-      text="Sign out"
+      text={SIGN_OUT_TEXT}
       size="sm"
       onClick={() => signOut()}
       isLoading={isSigningOut}

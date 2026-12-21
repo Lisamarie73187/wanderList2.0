@@ -1,6 +1,10 @@
 'use client';
 
+import { useDisclosure } from '../../hooks/useDisclosure.ts';
+import { useSession } from '../../hooks/useSession.ts';
 import { useTrip } from '../../hooks/useTrip.ts';
+import { SaveAccountModal } from '../SaveAccountModal/index.tsx';
+import { SaveTripBanner } from '../SaveTripBanner/index.tsx';
 import { ErrorMessage, Skeleton } from '../ui/index.ts';
 import { PlaceDetailsSheet } from './PlaceDetailsSheet/index.tsx';
 import { PlacesList } from './PlacesList/index.tsx';
@@ -12,6 +16,9 @@ interface TripDrawerProps {
 
 export const TripDrawer = ({ tripId }: TripDrawerProps) => {
   const { trip, isLoading, error } = useTrip(tripId);
+  const { session } = useSession();
+  const { isOpen, open, close } = useDisclosure();
+  const isGuest = session?.isGuest ?? false;
 
   if (isLoading) {
     return <Skeleton size="card" />;
@@ -24,9 +31,11 @@ export const TripDrawer = ({ tripId }: TripDrawerProps) => {
 
   return (
     <>
-      <TripHeader trip={trip} />
+      <TripHeader trip={trip} isGuest={isGuest} onSaveTrip={open} />
+      {isGuest && <SaveTripBanner onSave={open} />}
       <PlacesList startDate={trip.startDate} />
       <PlaceDetailsSheet startDate={trip.startDate} />
+      <SaveAccountModal isOpen={isOpen} onClose={close} />
     </>
   );
 };
