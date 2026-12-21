@@ -1,0 +1,4 @@
+.login__title {
+  color: var(--color-primary);
+  font-size: var(--font-size-2xl);
+}
