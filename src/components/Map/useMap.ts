@@ -30,7 +30,7 @@ export const useMap = () => {
         zoom: INITIAL_ZOOM,
       });
       mapRef.current = map;
-      map.addControl(new mapboxgl.NavigationControl());
+      map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
       map.on('load', () => {
         isLoaded = true;
       });
