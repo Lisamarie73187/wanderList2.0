@@ -5,11 +5,13 @@ import {
   Body,
   ErrorMessage,
   Input,
+  Link,
   PrimaryButton,
   SecondaryButton,
   VerticalContainer,
 } from '../ui/index.ts';
 import {
+  FORGOT_PASSWORD_PATH,
   GOOGLE_FAILURE_MESSAGE,
   GOOGLE_TEXT,
   LOGIN_COPY,
@@ -77,6 +79,9 @@ export const LoginForm = ({ onSignedIn }: LoginFormProps) => {
           onChange={setPassword}
           error={errors.password}
         />
+        {copy.canResetPassword && (
+          <Link text="Forgot password?" href={FORGOT_PASSWORD_PATH} />
+        )}
         {hasPasswordError && (
           <ErrorMessage type="error" message={copy.failureMessage} />
         )}

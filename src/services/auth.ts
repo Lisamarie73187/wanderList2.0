@@ -2,6 +2,8 @@ import type { Session } from '@supabase/supabase-js';
 import type { Credentials, UserSession } from '../types/session.ts';
 import { getSupabase } from './supabase.ts';
 
+const RESET_PASSWORD_PATH = '/reset-password';
+
 const toUserSession = (session: Session | null): UserSession | null =>
   session ? { userId: session.user.id, email: session.user.email ?? '' } : null;
 
@@ -59,6 +61,24 @@ export const signInWithGoogle = async (): Promise<void> => {
     provider: 'google',
     options: { redirectTo: window.location.origin },
   });
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const requestPasswordReset = async (email: string): Promise<void> => {
+  const { error } = await getSupabase().auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}${RESET_PASSWORD_PATH}`,
+  });
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const updatePassword = async (password: string): Promise<void> => {
+  const { error } = await getSupabase().auth.updateUser({ password });
 
   if (error) {
     throw error;

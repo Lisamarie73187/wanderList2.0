@@ -15,7 +15,7 @@ const LoginPage = () => {
   };
 
   return (
-    <PageWrapper background="background">
+    <PageWrapper>
       <h1 className="login__title">wanderlist.</h1>
       <LoginForm onSignedIn={handleSignedIn} />
     </PageWrapper>
