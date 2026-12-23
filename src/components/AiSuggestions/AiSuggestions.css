@@ -1,0 +1,49 @@
+.ai-suggestions {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(var(--space-16) * 4);
+  max-height: calc(100% - var(--space-16) - var(--space-8));
+  overflow: hidden;
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.ai-suggestions__heading {
+  margin: 0;
+}
+
+.ai-suggestions__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ai-suggestions__toggle:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: calc(var(--border-width-md) * -1);
+}
+
+.ai-suggestions__toggle .chevron-icon {
+  transition: transform var(--transition-fast);
+}
+
+.ai-suggestions__toggle[aria-expanded='true'] .chevron-icon {
+  transform: rotate(90deg);
+}
