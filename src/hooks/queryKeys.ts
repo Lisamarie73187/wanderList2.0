@@ -1,3 +1,5 @@
+import type { MapArea } from '../types/mapArea.ts';
+
 export const queryKeys = {
   trips: () => ['trips'] as const,
   placeSearch: (query: string, lat?: number, lng?: number) =>
@@ -5,5 +7,7 @@ export const queryKeys = {
   trip: (tripId: string) => ['trip', tripId] as const,
   places: (tripId: string) => ['places', tripId] as const,
   driveLegs: (path: string) => ['drive-legs', path] as const,
+  suggestionCategories: (area: MapArea | null) =>
+    ['suggestion-categories', area] as const,
   route: (path: string) => ['route', path] as const,
 };
