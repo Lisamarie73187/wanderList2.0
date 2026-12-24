@@ -62,3 +62,30 @@
   display: none;
   color: var(--day-color);
 }
+
+.map-preview-pin__button {
+  display: block;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: calc(var(--border-width-md) * 1.5) solid var(--color-text-muted);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.map-preview-pin__button:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.map-preview-pin--selected {
+  z-index: 1;
+}
+
+.map-preview-pin--selected .map-preview-pin__button {
+  background-color: var(--color-text-muted);
+  transform: scale(1.3);
+}

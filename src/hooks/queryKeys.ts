@@ -9,5 +9,7 @@ export const queryKeys = {
   driveLegs: (path: string) => ['drive-legs', path] as const,
   suggestionCategories: (area: MapArea | null) =>
     ['suggestion-categories', area] as const,
+  explorePlaces: (query: string | null, area: MapArea | null) =>
+    ['explore-places', query, area] as const,
   route: (path: string) => ['route', path] as const,
 };

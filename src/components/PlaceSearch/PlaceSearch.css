@@ -1,8 +1,11 @@
 .place-search {
+  position: relative;
+  z-index: 2;
+}
+
+.place-search .suggestion-list {
   position: absolute;
-  top: var(--space-4);
-  left: 50%;
-  z-index: 3;
-  width: min(90%, 36rem);
-  transform: translateX(-50%);
+  top: 100%;
+  right: 0;
+  left: 0;
 }

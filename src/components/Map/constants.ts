@@ -1,5 +1,6 @@
 import type { DayRoute } from '../../types/dayRoute.ts';
 import type { MapPin } from '../../types/mapPin.ts';
+import type { PreviewPin } from '../../types/previewPin.ts';
 
 export const PIN_CLASS = 'map-pin';
 export const PIN_BUTTON_CLASS = 'map-pin__button';
@@ -14,3 +15,8 @@ export const ROUTE_LAYER_ID = 'day-routes-line';
 export const ROUTE_LINE_WIDTH = 3;
 export const ROUTE_LINE_OPACITY = 0.9;
 export const ROUTE_LINE_DASH = [0.1, 2];
+export const PREVIEW_POPUP_OFFSET: [number, number] = [0, -16];
+export const PREVIEW_PIN_CLASS = 'map-preview-pin';
+export const PREVIEW_PIN_BUTTON_CLASS = 'map-preview-pin__button';
+export const SELECTED_PREVIEW_PIN_CLASS = 'map-preview-pin--selected';
+export const NO_PREVIEW_PINS: PreviewPin[] = [];

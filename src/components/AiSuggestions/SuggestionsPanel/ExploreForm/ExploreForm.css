@@ -1,0 +1,6 @@
+.explore-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: var(--space-2);
+}

@@ -5,7 +5,8 @@ import { fetchSuggestionCategories } from '../../services/suggestionCategories.t
 import type { MapArea } from '../../types/mapArea.ts';
 import type { SuggestionCategory } from '../../types/suggestionCategory.ts';
 import { isAreaTooLarge } from '../../utils/isAreaTooLarge.ts';
-import { roundMapArea } from '../../utils/roundMapArea.ts';
+import { isSameArea } from '../../utils/isSameArea.ts';
+import { snapMapArea } from '../../utils/snapMapArea.ts';
 
 export type SuggestionsStatus = 'idle' | 'loading' | 'error' | 'ready';
 
@@ -30,9 +31,7 @@ export const useAiSuggestions = (area: MapArea | null) => {
   const [searchedArea, setSearchedArea] = useState<MapArea | null>(null);
 
   const { data, isError, refetch } = useQuery({
-    queryKey: queryKeys.suggestionCategories(
-      searchedArea ? roundMapArea(searchedArea) : null,
-    ),
+    queryKey: queryKeys.suggestionCategories(searchedArea),
     queryFn: searchedArea
       ? () => fetchSuggestionCategories(searchedArea)
       : skipToken,
@@ -40,12 +39,13 @@ export const useAiSuggestions = (area: MapArea | null) => {
     staleTime: Infinity,
   });
 
-  const isTooLarge = area ? isAreaTooLarge(area) : false;
-  const canSearch = area !== null && !isTooLarge;
+  const canSearch = area !== null && !isAreaTooLarge(snapMapArea(area));
+  const hasMoved =
+    area !== null && searchedArea !== null && !isSameArea(area, searchedArea);
 
   const search = () => {
     if (area && canSearch) {
-      setSearchedArea(area);
+      setSearchedArea(snapMapArea(area));
     }
   };
 
@@ -57,6 +57,7 @@ export const useAiSuggestions = (area: MapArea | null) => {
     categories: data ?? NO_CATEGORIES,
     status: getStatus(searchedArea !== null, isError, data !== undefined),
     canSearch,
+    hasMoved,
     search,
     retry,
   };

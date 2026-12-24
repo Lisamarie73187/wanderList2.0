@@ -1,0 +1,25 @@
+.explore-result-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--space-16) + var(--space-4)) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.explore-result-row__photo {
+  align-self: stretch;
+  min-height: var(--space-16);
+}
+
+.explore-result-row__details {
+  min-width: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+}
+
+.explore-result-row[data-selected='true'] {
+  border-color: var(--color-text-muted);
+}

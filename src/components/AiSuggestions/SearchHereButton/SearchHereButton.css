@@ -1,0 +1,8 @@
+.search-here-button {
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  filter: drop-shadow(var(--shadow-md));
+}

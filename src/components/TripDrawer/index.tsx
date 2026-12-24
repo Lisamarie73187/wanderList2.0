@@ -3,6 +3,7 @@
 import { useDisclosure } from '../../hooks/useDisclosure.ts';
 import { useSession } from '../../hooks/useSession.ts';
 import { useTrip } from '../../hooks/useTrip.ts';
+import { AddPlace } from '../AddPlace/index.tsx';
 import { SaveAccountModal } from '../SaveAccountModal/index.tsx';
 import { SaveTripBanner } from '../SaveTripBanner/index.tsx';
 import { ErrorMessage, Skeleton } from '../ui/index.ts';
@@ -33,6 +34,7 @@ export const TripDrawer = ({ tripId }: TripDrawerProps) => {
     <>
       <TripHeader trip={trip} isGuest={isGuest} onSaveTrip={open} />
       {isGuest && <SaveTripBanner onSave={open} />}
+      <AddPlace />
       <PlacesList startDate={trip.startDate} />
       <PlaceDetailsSheet startDate={trip.startDate} />
       <SaveAccountModal isOpen={isOpen} onClose={close} />

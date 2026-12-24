@@ -89,4 +89,21 @@ describe('useAiSuggestions', () => {
 
     expect(fetchSuggestionCategories).toHaveBeenCalledTimes(1);
   });
+
+  it('notices when the map has moved since the last search', async () => {
+    vi.mocked(fetchSuggestionCategories).mockResolvedValue(categories);
+    const panned: MapArea = { ...cityArea, east: -116.5, west: -116.9 };
+    const { result, rerender } = renderHook(
+      ({ area }) => useAiSuggestions(area),
+      { wrapper: createQueryWrapper(), initialProps: { area: cityArea } },
+    );
+
+    act(() => result.current.search());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.hasMoved).toBe(false);
+
+    rerender({ area: panned });
+
+    expect(result.current.hasMoved).toBe(true);
+  });
 });
