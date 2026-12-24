@@ -3,19 +3,12 @@ import { generateSuggestionCategories } from '../../../../services/aiCategories.
 import { getAreaCenter, getAreaSizeMiles } from '../../../../utils/mapArea.ts';
 import { parseMapArea } from '../../../../utils/parseMapArea.ts';
 import { guardAi } from '../../_lib/guard.ts';
+import { readBody } from '../../_lib/readBody.ts';
 import {
   badRequest,
   errorResponse,
   jsonNoStore,
 } from '../../_lib/responses.ts';
-
-const readBody = async (request: Request): Promise<unknown> => {
-  try {
-    return await request.json();
-  } catch {
-    return null;
-  }
-};
 
 export const POST = async (request: Request) => {
   const blocked = await guardAi(request);
