@@ -10,7 +10,8 @@ export type IconName =
   | 'route'
   | 'more'
   | 'eye'
-  | 'eye-off';
+  | 'eye-off'
+  | 'search';
 
 export interface IconProps {
   name: IconName;
@@ -30,6 +31,7 @@ const ICON_PATHS: Record<IconName, string> = {
   'eye-off':
     'M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.1 3.9M6.6 6.7A17 17 0 0 0 2 12s3.5 6 10 6a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
   more: 'M4.5 10.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM10.5 10.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM16.5 10.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
   route:
     'M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M9 19a3 3 0 1 0-6 0 3 3 0 0 0 6 0M21 5a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
 };

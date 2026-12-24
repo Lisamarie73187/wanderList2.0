@@ -22,6 +22,7 @@ export interface InputProps {
   isLabelHidden?: boolean;
   size?: InputSize;
   autoComplete?: string;
+  maxLength?: number;
 }
 
 const revealIcon: Record<'true' | 'false', IconName> = {
@@ -45,6 +46,7 @@ export const Input = ({
   isLabelHidden = false,
   size = 'md',
   autoComplete,
+  maxLength,
 }: InputProps) => {
   const [isRevealed, setIsRevealed] = useState(false);
   const revealKey = String(isRevealed) as 'true' | 'false';
@@ -70,6 +72,7 @@ export const Input = ({
         className="input__control"
         type={isPassword && isRevealed ? 'text' : type}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}

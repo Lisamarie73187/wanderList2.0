@@ -16,3 +16,7 @@ export const Default: Story = {};
 export const Trash: Story = {
   args: { name: 'trash' },
 };
+
+export const Search: Story = {
+  args: { name: 'search' },
+};

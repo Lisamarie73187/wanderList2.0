@@ -75,6 +75,10 @@ export {
   type ActionButtonProps,
 } from './buttons/ActionButton/index.tsx';
 export {
+  IconButton,
+  type IconButtonProps,
+} from './buttons/IconButton/index.tsx';
+export {
   ToggleButton,
   type ToggleButtonProps,
 } from './buttons/ToggleButton/index.tsx';

@@ -1,0 +1,39 @@
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--space-8);
+  height: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-button-secondary);
+  color: var(--color-on-secondary);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  transition: background-color var(--transition-fast);
+}
+
+.icon-button:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-hover);
+}
+
+.icon-button:active:not(:disabled) {
+  background-color: var(--color-button-secondary-active);
+}
+
+.icon-button:focus-visible {
+  outline: var(--border-width-md) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-md);
+}
+
+.icon-button:disabled {
+  background-color: var(--color-disabled-background);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.icon-button[data-fit='fill'] {
+  width: var(--space-12);
+  height: auto;
+}
