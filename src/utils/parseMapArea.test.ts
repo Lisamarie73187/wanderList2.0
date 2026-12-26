@@ -37,4 +37,11 @@ describe('parseMapArea', () => {
       parseMapArea({ north: 45, south: 30, east: -100, west: -120 }),
     ).toBeNull();
   });
+
+  it('accepts up to 500 miles and rejects anything bigger', () => {
+    expect(
+      parseMapArea({ north: 7.2, south: 0, east: 1, west: 0 }),
+    ).not.toBeNull();
+    expect(parseMapArea({ north: 7.3, south: 0, east: 1, west: 0 })).toBeNull();
+  });
 });

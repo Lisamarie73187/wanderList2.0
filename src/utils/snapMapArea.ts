@@ -6,8 +6,7 @@ const FLOAT_PRECISION = 6;
 const MAX_LATITUDE = 90;
 const MAX_LONGITUDE = 180;
 
-const pickStep = ({ north, south, east, west }: MapArea): number => {
-  const span = Math.max(north - south, east - west);
+const pickStep = (span: number): number => {
   const fitting = STEP_LADDER.filter((step) => step * STEPS_PER_VIEW <= span);
 
   return fitting.at(-1) ?? STEP_LADDER[0];
@@ -26,12 +25,13 @@ const snap = (
 };
 
 export const snapMapArea = (area: MapArea): MapArea => {
-  const step = pickStep(area);
+  const latitudeStep = pickStep(area.north - area.south);
+  const longitudeStep = pickStep(area.east - area.west);
 
   return {
-    north: snap(area.north, step, Math.ceil, MAX_LATITUDE),
-    south: snap(area.south, step, Math.floor, MAX_LATITUDE),
-    east: snap(area.east, step, Math.ceil, MAX_LONGITUDE),
-    west: snap(area.west, step, Math.floor, MAX_LONGITUDE),
+    north: snap(area.north, latitudeStep, Math.ceil, MAX_LATITUDE),
+    south: snap(area.south, latitudeStep, Math.floor, MAX_LATITUDE),
+    east: snap(area.east, longitudeStep, Math.ceil, MAX_LONGITUDE),
+    west: snap(area.west, longitudeStep, Math.floor, MAX_LONGITUDE),
   };
 };

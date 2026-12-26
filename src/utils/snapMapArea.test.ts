@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest';
+import { getAreaSizeMiles } from './mapArea.ts';
+import { MAX_VIEW_MILES, parseMapArea } from './parseMapArea.ts';
 import { snapMapArea } from './snapMapArea.ts';
+
+const MILES_PER_DEGREE = 69;
+
+const buildView = (lat: number, miles: number, lng = -120) => {
+  const halfHeight = miles / MILES_PER_DEGREE / 2;
+  const halfWidth =
+    miles / (MILES_PER_DEGREE * Math.cos((lat * Math.PI) / 180)) / 2;
+
+  return {
+    north: lat + halfHeight,
+    south: lat - halfHeight,
+    east: lng + halfWidth,
+    west: lng - halfWidth,
+  };
+};
 
 describe('snapMapArea', () => {
   it('grows each edge outward to the next hundredth of a degree on a small view', () => {
@@ -71,5 +88,31 @@ describe('snapMapArea', () => {
         west: -179.999,
       }),
     ).toEqual({ north: 90, south: -90, east: 180, west: -180 });
+  });
+
+  it.each([0, 20, 38, 55, 70])(
+    'keeps the biggest allowed view inside what the server accepts at latitude %i',
+    (lat) => {
+      const view = buildView(lat, MAX_VIEW_MILES);
+
+      expect(getAreaSizeMiles(view).heightMiles).toBeLessThanOrEqual(
+        MAX_VIEW_MILES,
+      );
+      expect(parseMapArea(snapMapArea(view))).not.toBeNull();
+    },
+  );
+
+  it('sizes the grid for each side on its own', () => {
+    const snapped = snapMapArea({
+      north: 60.1,
+      south: 59.9,
+      east: -100,
+      west: -110,
+    });
+
+    expect(snapped.north).toBe(60.1);
+    expect(snapped.south).toBe(59.9);
+    expect(snapped.east).toBe(-100);
+    expect(snapped.west).toBe(-110);
   });
 });

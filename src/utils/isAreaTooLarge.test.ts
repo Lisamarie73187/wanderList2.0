@@ -13,4 +13,13 @@ describe('isAreaTooLarge', () => {
       isAreaTooLarge({ north: 40, south: 30, east: -110, west: -120 }),
     ).toBe(true);
   });
+
+  it('allows a view of exactly 300 miles and rejects anything bigger', () => {
+    expect(isAreaTooLarge({ north: 4.3, south: 0, east: 1, west: 0 })).toBe(
+      false,
+    );
+    expect(isAreaTooLarge({ north: 4.4, south: 0, east: 1, west: 0 })).toBe(
+      true,
+    );
+  });
 });
