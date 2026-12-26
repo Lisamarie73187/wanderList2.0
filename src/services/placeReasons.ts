@@ -1,0 +1,36 @@
+import type { ExploreResult } from '../types/exploreResult.ts';
+import type { PlaceReason } from '../types/placeFacts.ts';
+import { authorizedFetch } from './authorizedFetch.ts';
+
+const REASONS_URL = '/api/suggestions/reasons';
+
+interface ReasonsResponse {
+  reasons: PlaceReason[];
+}
+
+export const fetchPlaceReasons = async (
+  category: string,
+  places: ExploreResult[],
+): Promise<PlaceReason[]> => {
+  const response = await authorizedFetch(REASONS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      category,
+      places: places.map(({ googlePlaceId, name, rating, address }) => ({
+        id: googlePlaceId,
+        name,
+        rating,
+        address,
+      })),
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Place reasons failed with ${response.status}.`);
+  }
+
+  const body: ReasonsResponse = await response.json();
+
+  return body.reasons;
+};
