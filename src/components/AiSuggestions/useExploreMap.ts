@@ -26,6 +26,10 @@ export const useExploreMap = (area: MapArea | null) => {
     explore.clearSelection();
   };
 
+  if (panel.isOpen && !suggestions.canSearch) {
+    closePanel();
+  }
+
   const openPanel = () => {
     panel.open();
     suggestions.search();
