@@ -141,6 +141,12 @@ export const useExplorePlaces = (area: MapArea | null) => {
     search !== null &&
     !isSameArea(snapMapArea(area), search.area);
 
+  const refreshIfMoved = () => {
+    if (hasMoved) {
+      searchHere();
+    }
+  };
+
   const retry = () => {
     void refetch();
   };
@@ -159,6 +165,7 @@ export const useExplorePlaces = (area: MapArea | null) => {
     reasonById: reasons,
     submit,
     searchHere,
+    refreshIfMoved,
     searchCategory,
     back,
     retry,

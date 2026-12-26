@@ -26,6 +26,12 @@ export const useExploreMap = (area: MapArea | null) => {
     explore.clearSelection();
   };
 
+  const openPanel = () => {
+    panel.open();
+    suggestions.search();
+    explore.refreshIfMoved();
+  };
+
   const arePinsShown =
     panel.isOpen && suggestions.canSearch && explore.status === 'ready';
   const { places } = explore;
@@ -36,7 +42,7 @@ export const useExploreMap = (area: MapArea | null) => {
   );
 
   return {
-    panel: { ...panel, close: closePanel },
+    panel: { ...panel, open: openPanel, close: closePanel },
     suggestions,
     explore,
     searchHere,

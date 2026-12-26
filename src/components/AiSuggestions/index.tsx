@@ -17,7 +17,7 @@ interface AiSuggestionsProps {
 export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
   const { panel, suggestions, explore, searchHere } = exploreMap;
   const { isOpen, open, close } = panel;
-  const { categories, status, canSearch, search, retry } = suggestions;
+  const { categories, status, canSearch, retry } = suggestions;
   const add = useExploreAdd();
 
   const handleToggle = () => {
@@ -27,7 +27,6 @@ export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
     }
 
     open();
-    search();
   };
 
   if (!canSearch) {
