@@ -36,6 +36,10 @@ export {
   type SelectProps,
   type SelectOption,
 } from './inputs/Select/index.tsx';
+export {
+  BackButton,
+  type BackButtonProps,
+} from './buttons/BackButton/index.tsx';
 export { Rating, type RatingProps } from './Rating/index.tsx';
 export { StarIcon, type StarIconProps } from './icons/StarIcon/index.tsx';
 export { NumberBadge, type NumberBadgeProps } from './NumberBadge/index.tsx';
@@ -51,6 +55,10 @@ export {
 export { Modal, type ModalProps } from './Modal/index.tsx';
 export { CloseIcon } from './icons/CloseIcon/index.tsx';
 export { PinIcon } from './icons/PinIcon/index.tsx';
+export {
+  CategoryIcon,
+  type CategoryIconProps,
+} from './icons/CategoryIcon/index.tsx';
 export { GripIcon } from './icons/GripIcon/index.tsx';
 export {
   DragHandle,

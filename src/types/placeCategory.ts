@@ -1,0 +1,17 @@
+export type PlaceCategory =
+  | 'hiking'
+  | 'camping'
+  | 'sightseeing'
+  | 'waterfalls'
+  | 'restaurants'
+  | 'coffee'
+  | 'wineries'
+  | 'breweries'
+  | 'museums'
+  | 'scenic'
+  | 'beaches'
+  | 'parks'
+  | 'hotels'
+  | 'shopping'
+  | 'mountains'
+  | 'other';

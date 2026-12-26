@@ -4,6 +4,11 @@
   gap: var(--space-3);
 }
 
+.skeleton-rows[data-columns='2'] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .skeleton {
   border-radius: var(--radius-md);
   background-color: var(--color-border);
@@ -13,6 +18,11 @@
 .skeleton--title {
   width: 50%;
   height: var(--space-8);
+}
+
+.skeleton--line {
+  width: 80%;
+  height: var(--space-3);
 }
 
 .skeleton--card {

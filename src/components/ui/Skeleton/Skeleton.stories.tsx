@@ -21,6 +21,14 @@ export const Title: Story = {
   args: { size: 'title' },
 };
 
+export const Line: Story = {
+  args: { size: 'line' },
+};
+
+export const TwoColumns: Story = {
+  args: { rows: 4, columns: 2 },
+};
+
 export const MultipleRows: Story = {
   args: { rows: 3 },
 };
