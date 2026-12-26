@@ -21,6 +21,7 @@ interface ExploreViewProps {
   selectedId: string | null;
   addedIds: Set<string>;
   reasonById: Record<string, string>;
+  areReasonsLoading: boolean;
   onSelect: (id: string) => void;
   onAdd: (place: ExploreResult) => void;
   onRetry: () => void;
@@ -51,6 +52,7 @@ const ReadyView = ({
   selectedId,
   addedIds,
   reasonById,
+  areReasonsLoading,
   onSelect,
   onAdd,
 }: ExploreViewProps) => (
@@ -62,6 +64,7 @@ const ReadyView = ({
         isSelected={place.googlePlaceId === selectedId}
         isAdded={addedIds.has(place.googlePlaceId)}
         reason={reasonById[place.googlePlaceId] ?? null}
+        isReasonLoading={areReasonsLoading}
         onSelect={() => onSelect(place.googlePlaceId)}
         onAdd={() => onAdd(place)}
       />
@@ -84,6 +87,7 @@ export const ExploreResults = ({
   selectedId,
   addedIds,
   reasonById,
+  areReasonsLoading,
   onSelect,
   onAdd,
   status,
@@ -97,6 +101,7 @@ export const ExploreResults = ({
       selectedId={selectedId}
       addedIds={addedIds}
       reasonById={reasonById}
+      areReasonsLoading={areReasonsLoading}
       onSelect={onSelect}
       onAdd={onAdd}
       onRetry={onRetry}

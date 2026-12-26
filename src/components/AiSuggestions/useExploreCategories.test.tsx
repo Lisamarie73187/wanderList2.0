@@ -20,6 +20,7 @@ const place: ExploreResult = {
   name: 'Bean There',
   address: '1 Main St',
   rating: 4.6,
+  primaryType: 'coffee_shop',
   placeType: 'Coffee shop',
   summary: null,
   lat: 32.7,
@@ -58,6 +59,31 @@ describe('useExplorePlaces categories', () => {
       }),
     );
     expect(fetchPlaceReasons).toHaveBeenCalledWith('Coffee shops', [place]);
+  });
+
+  it('reports that reasons are loading until they arrive', async () => {
+    vi.mocked(fetchExplorePlaces).mockResolvedValue([place]);
+    let resolveReasons: (
+      value: { id: string; reason: string }[],
+    ) => void = () => undefined;
+    vi.mocked(fetchPlaceReasons).mockReturnValue(
+      new Promise((resolve) => {
+        resolveReasons = resolve;
+      }),
+    );
+    const { result } = renderExplore();
+
+    act(() =>
+      result.current.searchCategory({ label: 'Coffee', query: 'coffee' }),
+    );
+
+    await waitFor(() => expect(result.current.areReasonsLoading).toBe(true));
+
+    act(() =>
+      resolveReasons([{ id: 'abc', reason: 'Coffee roaster on Main.' }]),
+    );
+
+    await waitFor(() => expect(result.current.areReasonsLoading).toBe(false));
   });
 
   it('does not ask for reasons on a typed search', async () => {

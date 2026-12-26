@@ -6,12 +6,7 @@ import type { DayRoute } from '../../types/dayRoute.ts';
 import type { MapPin } from '../../types/mapPin.ts';
 import type { PreviewPin } from '../../types/previewPin.ts';
 import { ErrorMessage } from '../ui/index.ts';
-import {
-  NO_PINS,
-  NO_PREVIEW_PINS,
-  NO_ROUTES,
-  PREVIEW_POPUP_OFFSET,
-} from './constants.ts';
+import { NO_PINS, NO_PREVIEW_PINS, NO_ROUTES } from './constants.ts';
 import './Map.css';
 import { useMap } from './useMap.ts';
 import { useMapArea } from './useMapArea.ts';
@@ -52,12 +47,6 @@ export const Map = ({
     pins: previewPins,
     selectedId: selectedPreviewId,
     onSelect: onSelectPreview,
-  });
-  usePinPopup({
-    mapRef,
-    pins: previewPins,
-    selectedPlaceId: selectedPreviewId,
-    offset: PREVIEW_POPUP_OFFSET,
   });
   useRouteLines({ mapRef, routes });
   useMapArea({ mapRef, onAreaChange });

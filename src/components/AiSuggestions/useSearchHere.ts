@@ -1,16 +1,17 @@
 import type { useAiSuggestions } from './useAiSuggestions.ts';
 import type { useExplorePlaces } from './useExplorePlaces.ts';
 
-type Suggestions = ReturnType<typeof useAiSuggestions>;
 type Explore = ReturnType<typeof useExplorePlaces>;
+type Suggestions = ReturnType<typeof useAiSuggestions>;
 
-export const useSearchHere = (suggestions: Suggestions, explore: Explore) => {
+export const useSearchHere = (explore: Explore, suggestions: Suggestions) => {
   const isExploring = explore.isActive;
-  const hasMoved = isExploring ? explore.hasMoved : suggestions.hasMoved;
-  const searchHere = isExploring ? explore.searchHere : suggestions.search;
-  const isLoading = isExploring
-    ? explore.status === 'loading'
-    : suggestions.status === 'loading';
 
-  return { hasMoved, searchHere, isLoading };
+  return {
+    hasMoved: isExploring ? explore.hasMoved : suggestions.hasMoved,
+    searchHere: isExploring ? explore.searchHere : suggestions.search,
+    isLoading: isExploring
+      ? explore.status === 'loading'
+      : suggestions.status === 'loading',
+  };
 };

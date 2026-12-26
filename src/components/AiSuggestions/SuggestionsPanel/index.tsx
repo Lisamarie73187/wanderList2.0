@@ -16,6 +16,7 @@ interface SuggestionsPanelProps {
   onAdd: (place: ExploreResult) => void;
   categories: CategoryTile[];
   status: SuggestionsStatus;
+  onSearch: () => void;
   onRetry: () => void;
 }
 
@@ -28,6 +29,7 @@ export const SuggestionsPanel = ({
   onAdd,
   categories,
   status,
+  onSearch,
   onRetry,
 }: SuggestionsPanelProps) => (
   <div className="suggestions-panel" id={id}>
@@ -39,6 +41,7 @@ export const SuggestionsPanel = ({
         onSelect={onSelectPreview}
         onAdd={onAdd}
         reasonById={explore.reasonById}
+        areReasonsLoading={explore.areReasonsLoading}
         status={explore.status}
         onRetry={explore.retry}
       />
@@ -47,6 +50,7 @@ export const SuggestionsPanel = ({
         categories={categories}
         status={status}
         onSelectCategory={explore.searchCategory}
+        onSearch={onSearch}
         onRetry={onRetry}
       />
     )}

@@ -55,9 +55,11 @@ export const useAiSuggestions = (area: MapArea | null) => {
     void refetch();
   };
 
+  const status = getStatus(searchedArea !== null, isError, data !== undefined);
+
   return {
     categories: data ?? NO_CATEGORIES,
-    status: getStatus(searchedArea !== null, isError, data !== undefined),
+    status,
     canSearch,
     hasMoved,
     search,

@@ -1,7 +1,7 @@
 .explore-result-row {
   position: relative;
   display: grid;
-  grid-template-columns: calc(var(--space-16) + var(--space-4)) 1fr;
+  grid-template-columns: calc(var(--space-16) + var(--space-4)) 1fr auto;
   align-items: center;
   gap: var(--space-3);
   overflow: hidden;
@@ -17,7 +17,7 @@
 
 .explore-result-row__details {
   min-width: 0;
-  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  padding: var(--space-2) 0;
 }
 
 .explore-result-row[data-selected='true'] {
@@ -27,5 +27,13 @@
 .explore-result-row__action {
   position: relative;
   z-index: 1;
-  margin-top: var(--space-1);
+  padding-right: var(--space-3);
+}
+
+.explore-result-row__type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }

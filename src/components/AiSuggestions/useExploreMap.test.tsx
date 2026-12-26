@@ -32,30 +32,34 @@ beforeEach(() => {
 });
 
 describe('useExploreMap', () => {
-  it('stays open while the map is zoomed in', () => {
+  it('starts open', () => {
     const { result } = renderExploreMap();
-
-    act(() => result.current.panel.open());
 
     expect(result.current.panel.isOpen).toBe(true);
   });
 
-  it('closes the panel when the map is zoomed out too far', () => {
-    const { result, rerender } = renderExploreMap();
+  it('closes when the user closes it', () => {
+    const { result } = renderExploreMap();
 
-    act(() => result.current.panel.open());
-    rerender({ area: hugeArea });
+    act(() => result.current.panel.close());
 
     expect(result.current.panel.isOpen).toBe(false);
   });
 
-  it('stays closed after zooming back in', () => {
+  it('stays open when the map is zoomed out too far', () => {
     const { result, rerender } = renderExploreMap();
 
-    act(() => result.current.panel.open());
     rerender({ area: hugeArea });
-    rerender({ area: cityArea });
 
-    expect(result.current.panel.isOpen).toBe(false);
+    expect(result.current.panel.isOpen).toBe(true);
+    expect(result.current.suggestions.canSearch).toBe(false);
+  });
+
+  it('shows no pins while the map is zoomed out too far', () => {
+    const { result, rerender } = renderExploreMap();
+
+    rerender({ area: hugeArea });
+
+    expect(result.current.previewPins).toEqual([]);
   });
 });

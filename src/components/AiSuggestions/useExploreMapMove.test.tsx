@@ -16,6 +16,7 @@ const place: ExploreResult = {
   name: 'Bean There',
   address: '1 Main St',
   rating: 4.6,
+  primaryType: 'coffee_shop',
   placeType: 'Coffee shop',
   summary: null,
   lat: 32.7,
@@ -52,7 +53,7 @@ describe('useExplorePlaces when the map moves', () => {
     expect(result.current.hasMoved).toBe(false);
   });
 
-  it('refreshes the active search only when the map has moved', async () => {
+  it('keeps the same places when the map moves until searching here', async () => {
     vi.mocked(fetchExplorePlaces).mockResolvedValue([place]);
     const panned: MapArea = { ...AREA, east: -116.5, west: -116.9 };
     const { result, rerender } = renderHook(
@@ -64,14 +65,10 @@ describe('useExplorePlaces when the map moves', () => {
     act(() => result.current.submit());
     await waitFor(() => expect(result.current.status).toBe('ready'));
 
-    act(() => result.current.refreshIfMoved());
-    expect(fetchExplorePlaces).toHaveBeenCalledTimes(1);
-
     rerender({ area: panned });
-    act(() => result.current.refreshIfMoved());
 
-    await waitFor(() =>
-      expect(fetchExplorePlaces).toHaveBeenLastCalledWith('coffee', panned),
-    );
+    expect(result.current.places).toEqual([place]);
+    expect(result.current.status).toBe('ready');
+    expect(fetchExplorePlaces).toHaveBeenCalledTimes(1);
   });
 });

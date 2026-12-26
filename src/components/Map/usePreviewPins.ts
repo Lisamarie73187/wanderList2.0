@@ -2,6 +2,8 @@ import mapboxgl from 'mapbox-gl';
 import { useEffect, useRef, type RefObject } from 'react';
 import type { PreviewPin } from '../../types/previewPin.ts';
 import {
+  LABELS_VISIBLE_CLASS,
+  LABEL_MIN_ZOOM,
   PREVIEW_PIN_BUTTON_CLASS,
   SELECTED_PREVIEW_PIN_CLASS,
 } from './constants.ts';
@@ -45,6 +47,30 @@ export const usePreviewPins = ({
       elements.clear();
     };
   }, [mapRef, pins, onSelect]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+
+    if (!map) {
+      return;
+    }
+
+    const container = map.getContainer();
+    const updateLabels = () => {
+      container.classList.toggle(
+        LABELS_VISIBLE_CLASS,
+        map.getZoom() >= LABEL_MIN_ZOOM,
+      );
+    };
+
+    updateLabels();
+    map.on('zoom', updateLabels);
+
+    return () => {
+      map.off('zoom', updateLabels);
+      container.classList.remove(LABELS_VISIBLE_CLASS);
+    };
+  }, [mapRef]);
 
   useEffect(() => {
     elementsRef.current.forEach((element, id) => {

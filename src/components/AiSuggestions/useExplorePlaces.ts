@@ -61,7 +61,7 @@ export const useExplorePlaces = (area: MapArea | null) => {
 
   const places = data ?? NO_PLACES;
   const categoryLabel = search?.categoryLabel ?? null;
-  const { data: reasonList } = useQuery({
+  const { data: reasonList, isFetching: areReasonsLoading } = useQuery({
     queryKey: queryKeys.placeReasons(
       categoryLabel,
       places.map(({ googlePlaceId }) => googlePlaceId),
@@ -141,12 +141,6 @@ export const useExplorePlaces = (area: MapArea | null) => {
     search !== null &&
     !isSameArea(snapMapArea(area), search.area);
 
-  const refreshIfMoved = () => {
-    if (hasMoved) {
-      searchHere();
-    }
-  };
-
   const retry = () => {
     void refetch();
   };
@@ -163,9 +157,9 @@ export const useExplorePlaces = (area: MapArea | null) => {
     clearSelection,
     hasMoved,
     reasonById: reasons,
+    areReasonsLoading,
     submit,
     searchHere,
-    refreshIfMoved,
     searchCategory,
     back,
     retry,

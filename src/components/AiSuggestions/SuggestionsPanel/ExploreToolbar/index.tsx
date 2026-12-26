@@ -1,4 +1,4 @@
-import { SecondaryButton } from '../../../ui/index.ts';
+import { BackButton } from '../../../ui/index.ts';
 import { ExploreForm } from '../ExploreForm/index.tsx';
 import './ExploreToolbar.css';
 
@@ -38,8 +38,6 @@ export const ExploreToolbar = ({
       onChange={onChange}
       onSubmit={onSubmit}
     />
-    {isExploring && (
-      <SecondaryButton text={BACK_LABEL} size="sm" onClick={onBack} />
-    )}
+    {isExploring && <BackButton text={BACK_LABEL} onClick={onBack} />}
   </div>
 );

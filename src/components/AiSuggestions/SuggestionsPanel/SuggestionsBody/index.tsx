@@ -6,6 +6,7 @@ import type {
 import {
   Body,
   ErrorMessage,
+  PrimaryButton,
   SecondaryButton,
   Skeleton,
 } from '../../../ui/index.ts';
@@ -13,6 +14,7 @@ import type { SuggestionsStatus } from '../../useAiSuggestions.ts';
 import { CategoryList } from '../CategoryList/index.tsx';
 import {
   ERROR_MESSAGE,
+  IDEAS_BUTTON_LABEL,
   IDLE_HINT,
   LOADING_HINT,
   SKELETON_ROWS,
@@ -21,6 +23,7 @@ import {
 interface SuggestionsViewProps {
   categories: CategoryTile[];
   onSelectCategory: (category: SuggestionCategory) => void;
+  onSearch: () => void;
   onRetry: () => void;
 }
 
@@ -28,12 +31,17 @@ interface SuggestionsBodyProps extends SuggestionsViewProps {
   status: SuggestionsStatus;
 }
 
-const IdleView = () => <Body text={IDLE_HINT} size="sm" isMuted />;
+const IdleView = ({ onSearch }: SuggestionsViewProps) => (
+  <>
+    <Body text={IDLE_HINT} size="sm" isMuted />
+    <PrimaryButton text={IDEAS_BUTTON_LABEL} size="sm" onClick={onSearch} />
+  </>
+);
 
 const LoadingView = () => (
   <>
     <Body text={LOADING_HINT} size="sm" isMuted />
-    <Skeleton size="card" rows={SKELETON_ROWS} />
+    <Skeleton size="card" rows={SKELETON_ROWS} columns={2} />
   </>
 );
 
@@ -62,6 +70,7 @@ export const SuggestionsBody = ({
   categories,
   status,
   onSelectCategory,
+  onSearch,
   onRetry,
 }: SuggestionsBodyProps) => {
   const SuggestionsView = SUGGESTIONS_VIEWS[status];
@@ -70,6 +79,7 @@ export const SuggestionsBody = ({
     <SuggestionsView
       categories={categories}
       onSelectCategory={onSelectCategory}
+      onSearch={onSearch}
       onRetry={onRetry}
     />
   );

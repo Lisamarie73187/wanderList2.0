@@ -4,6 +4,8 @@ import type {
   CategoryWithPlace,
 } from '../types/suggestionCategory.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
+import { getMockCategories } from './mocks/exploreMocks.ts';
+import { IS_MOCK_EXPLORE } from './mocks/isMockExplore.ts';
 
 const CATEGORIES_URL = '/api/suggestions/categories';
 
@@ -17,6 +19,10 @@ const getPhotoSrc = (googlePlaceId: string): string =>
 export const fetchSuggestionCategories = async (
   area: MapArea,
 ): Promise<CategoryTile[]> => {
+  if (IS_MOCK_EXPLORE) {
+    return getMockCategories();
+  }
+
   const response = await authorizedFetch(CATEGORIES_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -108,4 +108,40 @@ describe('useAiSuggestions', () => {
 
     expect(result.current.hasMoved).toBe(true);
   });
+
+  it('keeps the categories when the map moves', async () => {
+    vi.mocked(fetchSuggestionCategories).mockResolvedValue(categories);
+    const panned: MapArea = { ...cityArea, east: -116.5, west: -116.9 };
+    const { result, rerender } = renderHook(
+      ({ area }) => useAiSuggestions(area),
+      { wrapper: createQueryWrapper(), initialProps: { area: cityArea } },
+    );
+
+    act(() => result.current.search());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+
+    rerender({ area: panned });
+
+    expect(result.current.status).toBe('ready');
+    expect(result.current.categories).toEqual(categories);
+    expect(fetchSuggestionCategories).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks again for the new area after the map moves', async () => {
+    vi.mocked(fetchSuggestionCategories).mockResolvedValue(categories);
+    const panned: MapArea = { ...cityArea, east: -116.5, west: -116.9 };
+    const { result, rerender } = renderHook(
+      ({ area }) => useAiSuggestions(area),
+      { wrapper: createQueryWrapper(), initialProps: { area: cityArea } },
+    );
+
+    act(() => result.current.search());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    rerender({ area: panned });
+    act(() => result.current.search());
+
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(fetchSuggestionCategories).toHaveBeenCalledTimes(2);
+    expect(result.current.hasMoved).toBe(false);
+  });
 });

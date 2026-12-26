@@ -16,6 +16,7 @@ const place: ExploreResult = {
   name: 'Bean There',
   address: '1 Main St',
   rating: 4.6,
+  primaryType: 'coffee_shop',
   placeType: 'Coffee shop',
   summary: null,
   lat: 32.7,

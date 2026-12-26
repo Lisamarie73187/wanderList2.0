@@ -3,6 +3,7 @@ import { useDisclosure } from '../../hooks/useDisclosure.ts';
 import type { ExploreResult } from '../../types/exploreResult.ts';
 import type { MapArea } from '../../types/mapArea.ts';
 import type { PreviewPin } from '../../types/previewPin.ts';
+import { getPlaceCategory } from '../../utils/getPlaceCategory.ts';
 import { NO_PREVIEW_PINS } from '../Map/constants.ts';
 import { useAiSuggestions } from './useAiSuggestions.ts';
 import { useExplorePlaces } from './useExplorePlaces.ts';
@@ -11,29 +12,20 @@ import { useSearchHere } from './useSearchHere.ts';
 const toPreviewPin = (place: ExploreResult): PreviewPin => ({
   id: place.googlePlaceId,
   name: place.name,
+  category: getPlaceCategory(place.primaryType),
   lng: place.lng,
   lat: place.lat,
 });
 
 export const useExploreMap = (area: MapArea | null) => {
-  const panel = useDisclosure();
+  const panel = useDisclosure(true);
   const suggestions = useAiSuggestions(area);
   const explore = useExplorePlaces(area);
-  const searchHere = useSearchHere(suggestions, explore);
+  const searchHere = useSearchHere(explore, suggestions);
 
   const closePanel = () => {
     panel.close();
     explore.clearSelection();
-  };
-
-  if (panel.isOpen && !suggestions.canSearch) {
-    closePanel();
-  }
-
-  const openPanel = () => {
-    panel.open();
-    suggestions.search();
-    explore.refreshIfMoved();
   };
 
   const arePinsShown =
@@ -46,7 +38,7 @@ export const useExploreMap = (area: MapArea | null) => {
   );
 
   return {
-    panel: { ...panel, open: openPanel, close: closePanel },
+    panel: { ...panel, close: closePanel },
     suggestions,
     explore,
     searchHere,

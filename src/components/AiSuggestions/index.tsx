@@ -1,7 +1,7 @@
 'use client';
 
 import { AddPlaceModal } from '../AddPlace/AddPlaceModal/index.tsx';
-import { ChevronIcon } from '../ui/index.ts';
+import { Body, ChevronIcon } from '../ui/index.ts';
 import './AiSuggestions.css';
 import { SearchHereButton } from './SearchHereButton/index.tsx';
 import { SuggestionsPanel } from './SuggestionsPanel/index.tsx';
@@ -9,6 +9,7 @@ import { useExploreAdd } from './useExploreAdd.ts';
 import type { ExploreMap } from './useExploreMap.ts';
 
 const PANEL_ID = 'explore-places-panel';
+const ZOOM_IN_MESSAGE = 'Zoom in to explore places and get suggestions.';
 
 interface AiSuggestionsProps {
   exploreMap: ExploreMap;
@@ -17,7 +18,7 @@ interface AiSuggestionsProps {
 export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
   const { panel, suggestions, explore, searchHere } = exploreMap;
   const { isOpen, open, close } = panel;
-  const { categories, status, canSearch, retry } = suggestions;
+  const { categories, status, canSearch, search, retry } = suggestions;
   const add = useExploreAdd();
 
   const handleToggle = () => {
@@ -28,10 +29,6 @@ export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
 
     open();
   };
-
-  if (!canSearch) {
-    return null;
-  }
 
   return (
     <>
@@ -48,7 +45,12 @@ export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
             <ChevronIcon />
           </button>
         </h2>
-        {isOpen && (
+        {isOpen && !canSearch && (
+          <div className="ai-suggestions__hint" id={PANEL_ID}>
+            <Body text={ZOOM_IN_MESSAGE} size="sm" isMuted />
+          </div>
+        )}
+        {isOpen && canSearch && (
           <SuggestionsPanel
             id={PANEL_ID}
             explore={explore}
@@ -58,11 +60,12 @@ export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
             onAdd={add.pick}
             categories={categories}
             status={status}
+            onSearch={search}
             onRetry={retry}
           />
         )}
       </section>
-      {isOpen && searchHere.hasMoved && (
+      {isOpen && canSearch && searchHere.hasMoved && (
         <SearchHereButton
           isLoading={searchHere.isLoading}
           onClick={searchHere.searchHere}

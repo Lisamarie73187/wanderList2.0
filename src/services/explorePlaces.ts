@@ -2,6 +2,8 @@ import type { ExplorePlace } from '../types/explorePlace.ts';
 import type { ExploreResult } from '../types/exploreResult.ts';
 import type { MapArea } from '../types/mapArea.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
+import { getMockPlaces } from './mocks/exploreMocks.ts';
+import { IS_MOCK_EXPLORE } from './mocks/isMockExplore.ts';
 
 const EXPLORE_URL = '/api/places/explore';
 
@@ -16,6 +18,10 @@ export const fetchExplorePlaces = async (
   query: string,
   area: MapArea,
 ): Promise<ExploreResult[]> => {
+  if (IS_MOCK_EXPLORE) {
+    return getMockPlaces(area);
+  }
+
   const response = await authorizedFetch(EXPLORE_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

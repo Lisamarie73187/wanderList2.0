@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-export const useDisclosure = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export const useDisclosure = (startsOpen = false) => {
+  const [isOpen, setIsOpen] = useState(startsOpen);
 
   const open = () => setIsOpen(true);
   const close = () => setIsOpen(false);
