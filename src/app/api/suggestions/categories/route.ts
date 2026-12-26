@@ -1,5 +1,6 @@
 import { getAreaName } from '../../../../services/areaName.ts';
 import { generateSuggestionCategories } from '../../../../services/aiCategories.ts';
+import { attachTopPlaces } from '../../../../services/categoryPlaces.ts';
 import { getAreaCenter, getAreaSizeMiles } from '../../../../utils/mapArea.ts';
 import { parseMapArea } from '../../../../utils/parseMapArea.ts';
 import { guardAi } from '../../_lib/guard.ts';
@@ -32,7 +33,9 @@ export const POST = async (request: Request) => {
       ...getAreaSizeMiles(area),
     });
 
-    return jsonNoStore({ categories });
+    return jsonNoStore({
+      categories: await attachTopPlaces(categories, area),
+    });
   } catch (error) {
     return errorResponse(error);
   }

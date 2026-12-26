@@ -1,5 +1,8 @@
 import type { ComponentType } from 'react';
-import type { SuggestionCategory } from '../../../../types/suggestionCategory.ts';
+import type {
+  CategoryTile,
+  SuggestionCategory,
+} from '../../../../types/suggestionCategory.ts';
 import {
   Body,
   ErrorMessage,
@@ -16,7 +19,8 @@ import {
 } from './constants.ts';
 
 interface SuggestionsViewProps {
-  categories: SuggestionCategory[];
+  categories: CategoryTile[];
+  onSelectCategory: (category: SuggestionCategory) => void;
   onRetry: () => void;
 }
 
@@ -40,8 +44,8 @@ const ErrorView = ({ onRetry }: SuggestionsViewProps) => (
   </>
 );
 
-const ReadyView = ({ categories }: SuggestionsViewProps) => (
-  <CategoryList categories={categories} />
+const ReadyView = ({ categories, onSelectCategory }: SuggestionsViewProps) => (
+  <CategoryList categories={categories} onSelect={onSelectCategory} />
 );
 
 const SUGGESTIONS_VIEWS: Record<
@@ -57,9 +61,16 @@ const SUGGESTIONS_VIEWS: Record<
 export const SuggestionsBody = ({
   categories,
   status,
+  onSelectCategory,
   onRetry,
 }: SuggestionsBodyProps) => {
   const SuggestionsView = SUGGESTIONS_VIEWS[status];
 
-  return <SuggestionsView categories={categories} onRetry={onRetry} />;
+  return (
+    <SuggestionsView
+      categories={categories}
+      onSelectCategory={onSelectCategory}
+      onRetry={onRetry}
+    />
+  );
 };

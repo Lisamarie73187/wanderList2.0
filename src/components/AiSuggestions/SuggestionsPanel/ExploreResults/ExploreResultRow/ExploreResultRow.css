@@ -23,3 +23,9 @@
 .explore-result-row[data-selected='true'] {
   border-color: var(--color-text-muted);
 }
+
+.explore-result-row__action {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-1);
+}

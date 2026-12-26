@@ -1,16 +1,22 @@
 import type { MapArea } from '../types/mapArea.ts';
-import type { SuggestionCategory } from '../types/suggestionCategory.ts';
+import type {
+  CategoryTile,
+  CategoryWithPlace,
+} from '../types/suggestionCategory.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
 
 const CATEGORIES_URL = '/api/suggestions/categories';
 
 interface CategoriesResponse {
-  categories: SuggestionCategory[];
+  categories: CategoryWithPlace[];
 }
+
+const getPhotoSrc = (googlePlaceId: string): string =>
+  `/api/places/${googlePlaceId}/photo`;
 
 export const fetchSuggestionCategories = async (
   area: MapArea,
-): Promise<SuggestionCategory[]> => {
+): Promise<CategoryTile[]> => {
   const response = await authorizedFetch(CATEGORIES_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -23,5 +29,9 @@ export const fetchSuggestionCategories = async (
 
   const body: CategoriesResponse = await response.json();
 
-  return body.categories;
+  return body.categories.map(({ label, query, topPlaceId }) => ({
+    label,
+    query,
+    photoSrc: topPlaceId ? getPhotoSrc(topPlaceId) : null,
+  }));
 };

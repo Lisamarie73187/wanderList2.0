@@ -2,19 +2,23 @@ import { skipToken, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { queryKeys } from '../../hooks/queryKeys.ts';
 import { fetchExplorePlaces } from '../../services/explorePlaces.ts';
+import { fetchPlaceReasons } from '../../services/placeReasons.ts';
 import type { ExploreResult } from '../../types/exploreResult.ts';
 import type { MapArea } from '../../types/mapArea.ts';
+import type { SuggestionCategory } from '../../types/suggestionCategory.ts';
 import { isSameArea } from '../../utils/isSameArea.ts';
 import { MIN_QUERY_LENGTH } from '../../utils/parseExploreRequest.ts';
 import { snapMapArea } from '../../utils/snapMapArea.ts';
 
 const NO_PLACES: ExploreResult[] = [];
+const NO_REASONS: Record<string, string> = {};
 
 export type ExploreStatus = 'idle' | 'loading' | 'error' | 'empty' | 'ready';
 
 interface ExploreSearch {
   query: string;
   area: MapArea;
+  categoryLabel: string | null;
 }
 
 const getStatus = (
@@ -55,6 +59,24 @@ export const useExplorePlaces = (area: MapArea | null) => {
     staleTime: Infinity,
   });
 
+  const places = data ?? NO_PLACES;
+  const categoryLabel = search?.categoryLabel ?? null;
+  const { data: reasonList } = useQuery({
+    queryKey: queryKeys.placeReasons(
+      categoryLabel,
+      places.map(({ googlePlaceId }) => googlePlaceId),
+    ),
+    queryFn:
+      categoryLabel && places.length > 0
+        ? () => fetchPlaceReasons(categoryLabel, places)
+        : skipToken,
+    retry: false,
+    staleTime: Infinity,
+  });
+  const reasons = reasonList
+    ? Object.fromEntries(reasonList.map(({ id, reason }) => [id, reason]))
+    : NO_REASONS;
+
   const handleChange = (value: string) => {
     setDraft(value);
   };
@@ -77,13 +99,32 @@ export const useExplorePlaces = (area: MapArea | null) => {
 
   const submit = () => {
     if (area && canSubmit) {
-      startSearch({ query: trimmedDraft, area: snapMapArea(area) });
+      startSearch({
+        query: trimmedDraft,
+        area: snapMapArea(area),
+        categoryLabel: null,
+      });
     }
   };
 
   const searchHere = () => {
     if (area && search) {
-      startSearch({ query: search.query, area: snapMapArea(area) });
+      startSearch({
+        query: search.query,
+        area: snapMapArea(area),
+        categoryLabel: search.categoryLabel,
+      });
+    }
+  };
+
+  const searchCategory = (category: SuggestionCategory) => {
+    if (area) {
+      setDraft(category.label);
+      startSearch({
+        query: category.query,
+        area: snapMapArea(area),
+        categoryLabel: category.label,
+      });
     }
   };
 
@@ -96,7 +137,9 @@ export const useExplorePlaces = (area: MapArea | null) => {
   const clearSelection = () => setSelectedId(null);
 
   const hasMoved =
-    area !== null && search !== null && !isSameArea(area, search.area);
+    area !== null &&
+    search !== null &&
+    !isSameArea(snapMapArea(area), search.area);
 
   const retry = () => {
     void refetch();
@@ -105,7 +148,7 @@ export const useExplorePlaces = (area: MapArea | null) => {
   return {
     draft,
     canSubmit,
-    places: data ?? NO_PLACES,
+    places,
     status: getStatus(search !== null, isError, data),
     handleChange,
     isActive: search !== null,
@@ -113,8 +156,10 @@ export const useExplorePlaces = (area: MapArea | null) => {
     select: setSelectedId,
     clearSelection,
     hasMoved,
+    reasonById: reasons,
     submit,
     searchHere,
+    searchCategory,
     back,
     retry,
   };

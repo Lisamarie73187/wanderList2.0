@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateSuggestionCategories } from '../../../../services/aiCategories.ts';
 import { getAreaName } from '../../../../services/areaName.ts';
+import { attachTopPlaces } from '../../../../services/categoryPlaces.ts';
 import { guardAi } from '../../_lib/guard.ts';
 import { POST } from './route.ts';
 
 vi.mock('../../_lib/guard.ts', () => ({ guardAi: vi.fn() }));
+vi.mock('../../../../services/categoryPlaces.ts', () => ({
+  attachTopPlaces: vi.fn(),
+}));
 vi.mock('../../../../services/areaName.ts', () => ({ getAreaName: vi.fn() }));
 vi.mock('../../../../services/aiCategories.ts', async (importOriginal) => ({
   ...(await importOriginal<
@@ -15,6 +19,7 @@ vi.mock('../../../../services/aiCategories.ts', async (importOriginal) => ({
 
 const SAN_DIEGO = { north: 32.85, south: 32.6, east: -117.0, west: -117.3 };
 const categories = [{ label: 'Beaches', query: 'beaches' }];
+const withPlaces = [{ ...categories[0], topPlaceId: 'place-1' }];
 
 const post = (body: unknown) =>
   POST(
@@ -30,13 +35,15 @@ describe('POST /api/suggestions/categories', () => {
     vi.mocked(guardAi).mockResolvedValue(null);
     vi.mocked(getAreaName).mockResolvedValue('San Diego, California');
     vi.mocked(generateSuggestionCategories).mockResolvedValue(categories);
+    vi.mocked(attachTopPlaces).mockResolvedValue(withPlaces);
   });
 
   it('returns categories for the map area, using the area’s name', async () => {
     const response = await post(SAN_DIEGO);
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ categories });
+    expect(await response.json()).toEqual({ categories: withPlaces });
+    expect(attachTopPlaces).toHaveBeenCalledWith(categories, SAN_DIEGO);
     expect(getAreaName).toHaveBeenCalledWith({
       lat: expect.closeTo(32.725, 3),
       lng: expect.closeTo(-117.15, 3),

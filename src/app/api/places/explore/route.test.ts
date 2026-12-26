@@ -13,6 +13,7 @@ const places = [
   {
     googlePlaceId: 'abc',
     name: 'Bean There',
+    address: '1 Main St',
     rating: 4.6,
     lat: 32.7,
     lng: -117.2,

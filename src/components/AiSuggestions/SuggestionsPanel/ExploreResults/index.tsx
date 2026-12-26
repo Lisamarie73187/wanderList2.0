@@ -19,7 +19,10 @@ import './ExploreResults.css';
 interface ExploreViewProps {
   places: ExploreResult[];
   selectedId: string | null;
+  addedIds: Set<string>;
+  reasonById: Record<string, string>;
   onSelect: (id: string) => void;
+  onAdd: (place: ExploreResult) => void;
   onRetry: () => void;
 }
 
@@ -43,14 +46,24 @@ const ErrorView = ({ onRetry }: ExploreViewProps) => (
 
 const EmptyView = () => <Body text={EMPTY_MESSAGE} size="sm" isMuted />;
 
-const ReadyView = ({ places, selectedId, onSelect }: ExploreViewProps) => (
+const ReadyView = ({
+  places,
+  selectedId,
+  addedIds,
+  reasonById,
+  onSelect,
+  onAdd,
+}: ExploreViewProps) => (
   <ul className="explore-results">
     {places.map((place) => (
       <ExploreResultRow
         key={place.googlePlaceId}
         place={place}
         isSelected={place.googlePlaceId === selectedId}
+        isAdded={addedIds.has(place.googlePlaceId)}
+        reason={reasonById[place.googlePlaceId] ?? null}
         onSelect={() => onSelect(place.googlePlaceId)}
+        onAdd={() => onAdd(place)}
       />
     ))}
   </ul>
@@ -69,7 +82,10 @@ const EXPLORE_VIEWS: Record<ExploreStatus, ComponentType<ExploreViewProps>> = {
 export const ExploreResults = ({
   places,
   selectedId,
+  addedIds,
+  reasonById,
   onSelect,
+  onAdd,
   status,
   onRetry,
 }: ExploreResultsProps) => {
@@ -79,7 +95,10 @@ export const ExploreResults = ({
     <ExploreView
       places={places}
       selectedId={selectedId}
+      addedIds={addedIds}
+      reasonById={reasonById}
       onSelect={onSelect}
+      onAdd={onAdd}
       onRetry={onRetry}
     />
   );

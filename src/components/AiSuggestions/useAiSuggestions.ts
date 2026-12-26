@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { queryKeys } from '../../hooks/queryKeys.ts';
 import { fetchSuggestionCategories } from '../../services/suggestionCategories.ts';
 import type { MapArea } from '../../types/mapArea.ts';
-import type { SuggestionCategory } from '../../types/suggestionCategory.ts';
+import type { CategoryTile } from '../../types/suggestionCategory.ts';
 import { isAreaTooLarge } from '../../utils/isAreaTooLarge.ts';
 import { isSameArea } from '../../utils/isSameArea.ts';
 import { snapMapArea } from '../../utils/snapMapArea.ts';
 
 export type SuggestionsStatus = 'idle' | 'loading' | 'error' | 'ready';
 
-const NO_CATEGORIES: SuggestionCategory[] = [];
+const NO_CATEGORIES: CategoryTile[] = [];
 
 const getStatus = (
   hasSearched: boolean,
@@ -39,9 +39,11 @@ export const useAiSuggestions = (area: MapArea | null) => {
     staleTime: Infinity,
   });
 
-  const canSearch = area !== null && !isAreaTooLarge(snapMapArea(area));
+  const canSearch = area !== null && !isAreaTooLarge(area);
   const hasMoved =
-    area !== null && searchedArea !== null && !isSameArea(area, searchedArea);
+    area !== null &&
+    searchedArea !== null &&
+    !isSameArea(snapMapArea(area), searchedArea);
 
   const search = () => {
     if (area && canSearch) {

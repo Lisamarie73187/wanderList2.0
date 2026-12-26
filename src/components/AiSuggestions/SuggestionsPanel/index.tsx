@@ -1,4 +1,5 @@
-import type { SuggestionCategory } from '../../../types/suggestionCategory.ts';
+import type { ExploreResult } from '../../../types/exploreResult.ts';
+import type { CategoryTile } from '../../../types/suggestionCategory.ts';
 import type { SuggestionsStatus } from '../useAiSuggestions.ts';
 import type { useExplorePlaces } from '../useExplorePlaces.ts';
 import { ExploreResults } from './ExploreResults/index.tsx';
@@ -11,7 +12,9 @@ interface SuggestionsPanelProps {
   explore: ReturnType<typeof useExplorePlaces>;
   selectedPreviewId: string | null;
   onSelectPreview: (id: string) => void;
-  categories: SuggestionCategory[];
+  addedIds: Set<string>;
+  onAdd: (place: ExploreResult) => void;
+  categories: CategoryTile[];
   status: SuggestionsStatus;
   onRetry: () => void;
 }
@@ -21,6 +24,8 @@ export const SuggestionsPanel = ({
   explore,
   selectedPreviewId,
   onSelectPreview,
+  addedIds,
+  onAdd,
   categories,
   status,
   onRetry,
@@ -30,7 +35,10 @@ export const SuggestionsPanel = ({
       <ExploreResults
         places={explore.places}
         selectedId={selectedPreviewId}
+        addedIds={addedIds}
         onSelect={onSelectPreview}
+        onAdd={onAdd}
+        reasonById={explore.reasonById}
         status={explore.status}
         onRetry={explore.retry}
       />
@@ -38,6 +46,7 @@ export const SuggestionsPanel = ({
       <SuggestionsBody
         categories={categories}
         status={status}
+        onSelectCategory={explore.searchCategory}
         onRetry={onRetry}
       />
     )}

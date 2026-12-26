@@ -3,7 +3,8 @@ import { getAreaSizeMiles } from './mapArea.ts';
 
 const MAX_LATITUDE = 90;
 const MAX_LONGITUDE = 180;
-export const MAX_AREA_MILES = 300;
+export const MAX_VIEW_MILES = 300;
+export const MAX_AREA_MILES = 500;
 
 const readNumber = (source: object, key: string): number | null => {
   const value: unknown = (source as Record<string, unknown>)[key];

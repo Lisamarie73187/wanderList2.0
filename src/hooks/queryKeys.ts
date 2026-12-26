@@ -11,5 +11,7 @@ export const queryKeys = {
     ['suggestion-categories', area] as const,
   explorePlaces: (query: string | null, area: MapArea | null) =>
     ['explore-places', query, area] as const,
+  placeReasons: (category: string | null, placeIds: string[]) =>
+    ['place-reasons', category, placeIds] as const,
   route: (path: string) => ['route', path] as const,
 };

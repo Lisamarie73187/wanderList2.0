@@ -16,7 +16,9 @@ const cityArea: MapArea = {
   west: -117.4,
 };
 const hugeArea: MapArea = { north: 40, south: 30, east: -110, west: -120 };
-const categories = [{ label: 'Beaches', query: 'beaches in San Diego' }];
+const categories = [
+  { label: 'Beaches', query: 'beaches in San Diego', photoSrc: null },
+];
 
 const renderSuggestions = (area: MapArea | null) =>
   renderHook(() => useAiSuggestions(area), {

@@ -8,6 +8,7 @@
 }
 
 .category-list__item {
+  position: relative;
   overflow: hidden;
   border: var(--border-width-md) solid var(--color-border);
   border-radius: var(--radius-md);
