@@ -4,7 +4,8 @@ import { parseReasonsRequest } from './parseReasonsRequest.ts';
 const place = {
   id: 'a',
   name: 'Bean There',
-  rating: 4.6,
+  placeType: 'Coffee shop',
+  summary: 'Local roaster with pastries.',
   address: '1 Main St',
 };
 
@@ -13,11 +14,11 @@ describe('parseReasonsRequest', () => {
     expect(
       parseReasonsRequest({
         category: ' Coffee shops ',
-        places: [place, { ...place, id: 'b', rating: null }],
+        places: [place, { ...place, id: 'b', placeType: null, summary: null }],
       }),
     ).toEqual({
       category: 'Coffee shops',
-      places: [place, { ...place, id: 'b', rating: null }],
+      places: [place, { ...place, id: 'b', placeType: null, summary: null }],
     });
   });
 
@@ -39,7 +40,7 @@ describe('parseReasonsRequest', () => {
     expect(
       parseReasonsRequest({
         category: 'Coffee',
-        places: [{ ...place, rating: 9 }],
+        places: [{ ...place, summary: 'x'.repeat(401) }],
       }),
     ).toBeNull();
     expect(

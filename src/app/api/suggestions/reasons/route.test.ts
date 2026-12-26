@@ -11,10 +11,13 @@ vi.mock('../../../../services/aiReasons.ts', () => ({
 const place = {
   id: 'a',
   name: 'Bean There',
-  rating: 4.6,
+  placeType: 'Coffee shop',
+  summary: null,
   address: '1 Main St',
 };
-const reasons = [{ id: 'a', reason: 'Rated 4.6, a good stop on Main St.' }];
+const reasons = [
+  { id: 'a', reason: 'Coffee shop on Main St with a local feel.' },
+];
 
 const post = (body: unknown) =>
   POST(

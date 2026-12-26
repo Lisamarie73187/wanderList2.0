@@ -3,8 +3,20 @@ import type { PlaceFacts } from '../types/placeFacts.ts';
 import { parseReasons } from './parseReasons.ts';
 
 const places: PlaceFacts[] = [
-  { id: 'a', name: 'Bean There', rating: 4.6, address: '1 Main St, Davis, CA' },
-  { id: 'b', name: 'Cafe 21', rating: null, address: '21 Oak Ave' },
+  {
+    id: 'a',
+    name: 'Bean There',
+    placeType: 'Coffee shop',
+    summary: 'Roaster open since 2010 with 3 patios.',
+    address: '1 Main St, Davis, CA',
+  },
+  {
+    id: 'b',
+    name: 'Cafe 21',
+    placeType: null,
+    summary: null,
+    address: '21 Oak Ave',
+  },
 ];
 
 const reply = (items: unknown) => JSON.stringify(items);
@@ -13,10 +25,14 @@ describe('parseReasons', () => {
   it('keeps a reason that only uses the given facts', () => {
     expect(
       parseReasons(
-        reply([{ id: 'a', reason: 'Rated 4.6, a well liked spot in Davis.' }]),
+        reply([
+          { id: 'a', reason: 'Coffee shop roaster on Main St in Davis.' },
+        ]),
         places,
       ),
-    ).toEqual([{ id: 'a', reason: 'Rated 4.6, a well liked spot in Davis.' }]);
+    ).toEqual([
+      { id: 'a', reason: 'Coffee shop roaster on Main St in Davis.' },
+    ]);
   });
 
   it('allows numbers that appear in the name or address', () => {
@@ -40,7 +56,7 @@ describe('parseReasons', () => {
   it('drops a reason with a number that was not given', () => {
     expect(
       parseReasons(
-        reply([{ id: 'a', reason: 'Rated 4.9 by locals in town.' }]),
+        reply([{ id: 'a', reason: 'Roaster with 9 patios in town.' }]),
         places,
       ),
     ).toEqual([]);
@@ -52,13 +68,29 @@ describe('parseReasons', () => {
     ).toEqual([]);
   });
 
-  it('drops a rating claim for a place with no rating', () => {
+  it('drops any mention of a rating or stars', () => {
+    const claims = [
+      'Top-rated coffee shop on Main St in Davis.',
+      'A 4.6 rating makes this Davis roaster a pick.',
+      'Five stars for this roaster on Main St.',
+      'Highly rated roaster with pastries in Davis.',
+    ];
+
     expect(
       parseReasons(
-        reply([{ id: 'b', reason: 'A top rated stop with a 4.5 rating.' }]),
+        reply(claims.map((reason) => ({ id: 'a', reason }))),
         places,
       ),
     ).toEqual([]);
+  });
+
+  it('allows numbers that appear in the description', () => {
+    expect(
+      parseReasons(
+        reply([{ id: 'a', reason: 'Roaster with 3 patios on Main St.' }]),
+        places,
+      ),
+    ).toHaveLength(1);
   });
 
   it('drops claims about hours, prices, menus and reviews', () => {

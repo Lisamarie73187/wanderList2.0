@@ -14,7 +14,13 @@ vi.mock('@anthropic-ai/sdk', () => ({
 const request: ReasonsRequest = {
   category: 'Coffee shops',
   places: [
-    { id: 'a', name: 'Bean There', rating: 4.6, address: '1 Main St, Davis' },
+    {
+      id: 'a',
+      name: 'Bean There',
+      placeType: 'Coffee shop',
+      summary: 'Local roaster with pastries.',
+      address: '1 Main St, Davis',
+    },
   ],
 };
 
@@ -34,13 +40,13 @@ describe('generatePlaceReasons', () => {
     create.mockResolvedValue(
       replyWith(
         JSON.stringify([
-          { id: 'a', reason: 'Rated 4.6, a good stop in Davis.' },
+          { id: 'a', reason: 'Local roaster with pastries in Davis.' },
         ]),
       ),
     );
 
     expect(await generatePlaceReasons(request)).toEqual([
-      { id: 'a', reason: 'Rated 4.6, a good stop in Davis.' },
+      { id: 'a', reason: 'Local roaster with pastries in Davis.' },
     ]);
   });
 

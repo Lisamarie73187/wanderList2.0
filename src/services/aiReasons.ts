@@ -9,7 +9,7 @@ const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 1;
 const MAX_WORDS = 15;
 const SYSTEM_PROMPT =
-  'You write short reasons a traveler might pick a place. You may only use the facts you are given: the place name, its rating, its address, and the kind of place the traveler searched for. Never state opening hours, prices, menu items, awards, history, what reviewers say, or anything else you were not given. Never invent details. If you cannot give a reason from the given facts, leave that place out. Reply with JSON only.';
+  'You write short reasons a traveler might pick a place. You may only use the facts you are given: the place name, the kind of place it is, a short description from Google if there is one, its address, and what the traveler searched for. Never mention ratings or stars, because the traveler already sees them. Never state opening hours, prices, menu items, awards, history, what reviewers say, or anything else you were not given. Never invent details. If you cannot give a reason from the given facts, leave that place out. Reply with JSON only.';
 
 const buildPrompt = ({ category, places }: ReasonsRequest): string =>
   [
@@ -17,7 +17,7 @@ const buildPrompt = ({ category, places }: ReasonsRequest): string =>
     'Here are the places Google found, as JSON:',
     JSON.stringify(places),
     '',
-    `For each place, write one reason to pick it, at most ${MAX_WORDS} words, using only the facts above. A rating of null means there is no rating, so do not mention one.`,
+    `For each place, write one line that says what the place is or offers, at most ${MAX_WORDS} words, using only the facts above. Build it from "placeType" and "summary", and mention the street or neighborhood from the address only if it helps. A null value means that fact is unknown, so do not guess it.`,
     'Return a JSON array of objects, each with "id" (copied exactly from the place) and "reason".',
   ].join('\n');
 

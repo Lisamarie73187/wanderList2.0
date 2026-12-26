@@ -3,7 +3,7 @@ import type { PlaceFacts, ReasonsRequest } from '../types/placeFacts.ts';
 export const MAX_REASON_PLACES = 10;
 const MAX_CATEGORY_LENGTH = 60;
 const MAX_TEXT_LENGTH = 200;
-const MAX_RATING = 5;
+const MAX_SUMMARY_LENGTH = 400;
 
 const readText = (source: Record<string, unknown>, key: string) => {
   const value = source[key];
@@ -13,18 +13,19 @@ const readText = (source: Record<string, unknown>, key: string) => {
     : null;
 };
 
-const readRating = (source: Record<string, unknown>): number | null | false => {
-  const value = source.rating;
+const readOptionalText = (
+  source: Record<string, unknown>,
+  key: string,
+  maxLength: number,
+): string | null | false => {
+  const value = source[key];
 
   if (value === null || value === undefined) {
     return null;
   }
 
-  return typeof value === 'number' &&
-    Number.isFinite(value) &&
-    value >= 0 &&
-    value <= MAX_RATING
-    ? value
+  return typeof value === 'string' && value.length <= maxLength
+    ? value.trim() || null
     : false;
 };
 
@@ -37,13 +38,20 @@ const parsePlace = (value: unknown): PlaceFacts | null => {
   const id = readText(source, 'id');
   const name = readText(source, 'name');
   const address = readText(source, 'address');
-  const rating = readRating(source);
+  const placeType = readOptionalText(source, 'placeType', MAX_TEXT_LENGTH);
+  const summary = readOptionalText(source, 'summary', MAX_SUMMARY_LENGTH);
 
-  if (!id || !name || address === null || rating === false) {
+  if (
+    !id ||
+    !name ||
+    address === null ||
+    placeType === false ||
+    summary === false
+  ) {
     return null;
   }
 
-  return { id, name, rating, address };
+  return { id, name, placeType, summary, address };
 };
 
 export const parseReasonsRequest = (body: unknown): ReasonsRequest | null => {

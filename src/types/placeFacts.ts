@@ -1,7 +1,8 @@
 export interface PlaceFacts {
   id: string;
   name: string;
-  rating: number | null;
+  placeType: string | null;
+  summary: string | null;
   address: string;
 }
 

@@ -17,12 +17,15 @@ export const fetchPlaceReasons = async (
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       category,
-      places: places.map(({ googlePlaceId, name, rating, address }) => ({
-        id: googlePlaceId,
-        name,
-        rating,
-        address,
-      })),
+      places: places.map(
+        ({ googlePlaceId, name, placeType, summary, address }) => ({
+          id: googlePlaceId,
+          name,
+          placeType,
+          summary,
+          address,
+        }),
+      ),
     }),
   });
 

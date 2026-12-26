@@ -39,6 +39,9 @@ describe('searchExplorePlaces', () => {
     expect(new Headers(init.headers).get('X-Goog-FieldMask')).toContain(
       'places.rating',
     );
+    expect(new Headers(init.headers).get('X-Goog-FieldMask')).toContain(
+      'places.editorialSummary',
+    );
   });
 
   it('answers a repeat search from the cache without asking Google again', async () => {
@@ -62,7 +65,7 @@ describe('searchExplorePlaces', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('returns each place with its name, rating, and position', async () => {
+  it('returns each place with its name, type, description, rating, and position', async () => {
     fetchMock.mockResolvedValue(
       Response.json({
         places: [
@@ -72,6 +75,8 @@ describe('searchExplorePlaces', () => {
             formattedAddress: '1 Main St, Sacramento, CA',
             location: { latitude: 32.7, longitude: -117.2 },
             rating: 4.6,
+            primaryTypeDisplayName: { text: 'Coffee shop' },
+            editorialSummary: { text: 'Local roaster with pastries.' },
           },
           {
             id: 'def',
@@ -90,6 +95,8 @@ describe('searchExplorePlaces', () => {
         name: 'Bean There',
         address: '1 Main St, Sacramento, CA',
         rating: 4.6,
+        placeType: 'Coffee shop',
+        summary: 'Local roaster with pastries.',
         lat: 32.7,
         lng: -117.2,
       },
@@ -98,6 +105,8 @@ describe('searchExplorePlaces', () => {
         name: 'New Cafe',
         address: '',
         rating: null,
+        placeType: null,
+        summary: null,
         lat: 32.71,
         lng: -117.19,
       },

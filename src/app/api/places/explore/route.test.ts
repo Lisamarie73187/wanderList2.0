@@ -15,6 +15,8 @@ const places = [
     name: 'Bean There',
     address: '1 Main St',
     rating: 4.6,
+    placeType: 'Coffee shop',
+    summary: null,
     lat: 32.7,
     lng: -117.2,
   },

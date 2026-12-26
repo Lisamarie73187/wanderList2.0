@@ -4,7 +4,7 @@ const MIN_REASON_LENGTH = 8;
 const MAX_REASON_LENGTH = 140;
 const NUMBER_PATTERN = /\d+(?:\.\d+)?/g;
 const UNSUPPORTED_CLAIMS =
-  /\b(open|opens|closed|closes|hours|price|prices|priced|cheap|expensive|affordable|menu|famous|award|awards|winning|since|founded|locals|reviewers?|reviews?)\b|\$/i;
+  /\b(rated|rating|ratings|stars?|top-rated|best-rated|open|opens|closed|closes|hours|price|prices|priced|cheap|expensive|affordable|menu|famous|award|awards|winning|since|founded|locals|reviewers?|reviews?)\b|\$/i;
 
 const extractArray = (text: string): unknown[] => {
   const start = text.indexOf('[');
@@ -24,15 +24,11 @@ const extractArray = (text: string): unknown[] => {
 };
 
 const getAllowedNumbers = (place: PlaceFacts): Set<string> => {
-  const factsText = `${place.name} ${place.address}`;
-  const numbers = new Set(factsText.match(NUMBER_PATTERN) ?? []);
+  const factsText = [place.name, place.address, place.placeType, place.summary]
+    .filter(Boolean)
+    .join(' ');
 
-  if (place.rating !== null) {
-    numbers.add(String(place.rating));
-    numbers.add(place.rating.toFixed(1));
-  }
-
-  return numbers;
+  return new Set(factsText.match(NUMBER_PATTERN) ?? []);
 };
 
 const isGrounded = (reason: string, place: PlaceFacts): boolean => {
