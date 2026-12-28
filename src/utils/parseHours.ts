@@ -5,7 +5,7 @@ export interface HoursRow {
 
 const HOURS_SEPARATOR_PATTERN = /\s*\|\s*|\n/;
 const HOURS_LINE_PATTERN = /^([A-Za-z]+):\s*(.+)$/;
-const WEEKDAYS = [
+export const WEEKDAYS = [
   'Monday',
   'Tuesday',
   'Wednesday',

@@ -1,4 +1,5 @@
 import type { DayPlanRequest, DayPlanStop } from '../types/dayPlan.ts';
+import { WEEKDAYS } from './parseHours.ts';
 import {
   MAX_TEXT_LENGTH,
   readOptionalText,
@@ -59,6 +60,7 @@ export const parseDayPlanRequest = (body: unknown): DayPlanRequest | null => {
 
   if (
     weekday === false ||
+    (weekday !== null && !WEEKDAYS.includes(weekday)) ||
     !Array.isArray(rawStops) ||
     rawStops.length < MIN_PLAN_STOPS ||
     rawStops.length > MAX_PLAN_STOPS

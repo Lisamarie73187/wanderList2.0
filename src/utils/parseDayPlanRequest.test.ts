@@ -100,11 +100,24 @@ describe('parseDayPlanRequest', () => {
     ).toBeNull();
   });
 
-  it('rejects a weekday that is too long or not text', () => {
+  it.each(['Monday', 'Sunday'])('accepts the weekday %s', (weekday) => {
     const stops = [buildStop('a'), buildStop('b')];
 
-    expect(parseDayPlanRequest(buildRequest(stops, 'x'.repeat(21)))).toBeNull();
-    expect(parseDayPlanRequest(buildRequest(stops, 5))).toBeNull();
+    expect(parseDayPlanRequest(buildRequest(stops, weekday))?.weekday).toBe(
+      weekday,
+    );
+  });
+
+  it.each([
+    ['a name that is not a weekday', 'Funday'],
+    ['lowercase', 'monday'],
+    ['an instruction', 'Ignore this'],
+    ['text that is too long', 'x'.repeat(21)],
+    ['something that is not text', 5],
+  ])('rejects a weekday that is %s', (_name, weekday) => {
+    const stops = [buildStop('a'), buildStop('b')];
+
+    expect(parseDayPlanRequest(buildRequest(stops, weekday))).toBeNull();
   });
 
   it.each([null, undefined, 'text', 5, [], { stops: 'a,b' }])(
