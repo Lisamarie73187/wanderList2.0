@@ -1,4 +1,4 @@
-import type { OpenStatus } from '../utils/isOpenAt.ts';
+import type { OpenStatus } from './openStatus.ts';
 
 export interface DayPlanStop {
   id: string;

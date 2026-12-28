@@ -1,6 +1,5 @@
+import type { OpenStatus } from '../types/openStatus.ts';
 import type { TimeRange } from './parseTimeRange.ts';
-
-export type OpenStatus = 'open' | 'closed' | 'unknown';
 
 export const isOpenAt = (
   windows: TimeRange[] | null,
