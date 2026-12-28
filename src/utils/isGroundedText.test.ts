@@ -38,6 +38,34 @@ describe('isGroundedText', () => {
     expect(isGroundedText('Roaster with 3 patios.', [null])).toBe(false);
   });
 
+  it.each([
+    ['Open Air Market', 'Start at Open Air Market, then walk to the pier.'],
+    ['Five Star Pizza', 'End the day at Five Star Pizza near the pier.'],
+    ['The Menu Room', 'Lunch at the menu room before the museum.'],
+  ])('ignores banned words inside the stop name %s', (name, text) => {
+    expect(isGroundedText(text, [name], [name])).toBe(true);
+  });
+
+  it('still rejects a banned word outside the stop name', () => {
+    expect(
+      isGroundedText(
+        'Open Air Market is open late.',
+        ['Open Air Market'],
+        ['Open Air Market'],
+      ),
+    ).toBe(false);
+  });
+
+  it('removes the longest name first', () => {
+    expect(
+      isGroundedText(
+        'Start at Star Diner, end at Five Star Pizza.',
+        [],
+        ['Star Diner', 'Five Star Pizza'],
+      ),
+    ).toBe(true);
+  });
+
   it('uses the facts from every stop together', () => {
     expect(
       isGroundedText('From the 2 trailheads to the 4 vineyards.', [

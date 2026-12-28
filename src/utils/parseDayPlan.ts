@@ -110,7 +110,13 @@ export const parseDayPlan = (
     );
   }
 
-  if (!isGroundedText(trimmedReason, getReasonFacts(stops))) {
+  if (
+    !isGroundedText(
+      trimmedReason,
+      getReasonFacts(stops),
+      stops.map(({ name }) => name),
+    )
+  ) {
     return fail(
       'The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses.',
     );

@@ -42,12 +42,11 @@ export const parseReasons = (
       seen.has(place.id) ||
       trimmed.length < MIN_REASON_LENGTH ||
       trimmed.length > MAX_REASON_LENGTH ||
-      !isGroundedText(trimmed, [
-        place.name,
-        place.address,
-        place.placeType,
-        place.summary,
-      ])
+      !isGroundedText(
+        trimmed,
+        [place.name, place.address, place.placeType, place.summary],
+        [place.name],
+      )
     ) {
       return [];
     }
