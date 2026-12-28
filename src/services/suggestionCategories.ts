@@ -5,7 +5,7 @@ import type {
 } from '../types/suggestionCategory.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
 import { getMockCategories } from './mocks/exploreMocks.ts';
-import { IS_MOCK_EXPLORE } from './mocks/isMockExplore.ts';
+import { IS_MOCK_APIS } from './mocks/isMockApis.ts';
 
 const CATEGORIES_URL = '/api/suggestions/categories';
 
@@ -19,7 +19,7 @@ const getPhotoSrc = (googlePlaceId: string): string =>
 export const fetchSuggestionCategories = async (
   area: MapArea,
 ): Promise<CategoryTile[]> => {
-  if (IS_MOCK_EXPLORE) {
+  if (IS_MOCK_APIS) {
     return getMockCategories();
   }
 

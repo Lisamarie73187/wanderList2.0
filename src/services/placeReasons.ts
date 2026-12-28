@@ -2,7 +2,7 @@ import type { ExploreResult } from '../types/exploreResult.ts';
 import type { PlaceReason } from '../types/placeFacts.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
 import { getMockReasons } from './mocks/exploreMocks.ts';
-import { IS_MOCK_EXPLORE } from './mocks/isMockExplore.ts';
+import { IS_MOCK_APIS } from './mocks/isMockApis.ts';
 
 const REASONS_URL = '/api/suggestions/reasons';
 
@@ -14,7 +14,7 @@ export const fetchPlaceReasons = async (
   category: string,
   places: ExploreResult[],
 ): Promise<PlaceReason[]> => {
-  if (IS_MOCK_EXPLORE) {
+  if (IS_MOCK_APIS) {
     return getMockReasons();
   }
 

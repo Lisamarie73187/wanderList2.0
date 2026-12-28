@@ -1,5 +1,5 @@
 import { useAddPlace } from '../AddPlace/useAddPlace.ts';
-import { IS_MOCK_EXPLORE } from '../../services/mocks/isMockExplore.ts';
+import { IS_MOCK_APIS } from '../../services/mocks/isMockApis.ts';
 import { useTripPlaces } from '../../hooks/useTripPlaces.ts';
 import type { ExploreResult } from '../../types/exploreResult.ts';
 
@@ -14,7 +14,7 @@ export const useExploreAdd = () => {
   );
 
   const pick = (place: ExploreResult) => {
-    if (IS_MOCK_EXPLORE) {
+    if (IS_MOCK_APIS) {
       return;
     }
 

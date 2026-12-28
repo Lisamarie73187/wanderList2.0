@@ -22,8 +22,8 @@ vi.mock('../../hooks/useTripPlaces.ts', () => ({
     ],
   }),
 }));
-vi.mock('../../services/mocks/isMockExplore.ts', () => ({
-  get IS_MOCK_EXPLORE() {
+vi.mock('../../services/mocks/isMockApis.ts', () => ({
+  get IS_MOCK_APIS() {
     return mockState.isMock;
   },
 }));
