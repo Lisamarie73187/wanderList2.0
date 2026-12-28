@@ -4,8 +4,8 @@ import type {
   DayPlanStop,
 } from '../types/dayPlan.ts';
 import { isGroundedText } from './isGroundedText.ts';
+import { parseHhmm } from './parseHhmm.ts';
 
-const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MIN_REASON_LENGTH = 8;
 const MAX_REASON_LENGTH = 200;
 const MAX_ECHOED_ID_LENGTH = 40;
@@ -21,7 +21,7 @@ const parseEntry = (value: unknown): DayPlanEntry | null => {
 
   return typeof id === 'string' &&
     typeof time === 'string' &&
-    TIME_PATTERN.test(time)
+    parseHhmm(time) !== null
     ? { id, time }
     : null;
 };
