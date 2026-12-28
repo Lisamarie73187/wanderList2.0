@@ -1,3 +1,5 @@
+import type { OpenStatus } from '../utils/isOpenAt.ts';
+
 export interface DayPlanStop {
   id: string;
   name: string;
@@ -26,3 +28,13 @@ export interface DayPlan {
 
 export type DayPlanCheck =
   { isValid: true; plan: DayPlan } | { isValid: false; problem: string };
+
+export interface OpenHoursAnswer {
+  stop_id: string;
+  status: OpenStatus;
+  open_periods: string[] | null;
+}
+
+export type OpenHoursInputCheck =
+  | { isValid: true; stop: DayPlanStop; minutes: number }
+  | { isValid: false; problem: string };
