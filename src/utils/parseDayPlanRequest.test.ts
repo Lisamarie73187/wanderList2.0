@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import { MAX_PLAN_STOPS, parseDayPlanRequest } from './parseDayPlanRequest.ts';
+
+const buildStop = (id: string, overrides: Record<string, unknown> = {}) => ({
+  id,
+  name: `Place ${id}`,
+  placeType: 'Winery',
+  summary: 'Tasting room with a patio.',
+  hours: 'Monday: 9:00 AM – 5:00 PM',
+  address: '1 Main St',
+  lat: 45.3,
+  lng: -123,
+  ...overrides,
+});
+
+const buildRequest = (stops: unknown[], weekday: unknown = 'Monday') => ({
+  weekday,
+  stops,
+});
+
+describe('parseDayPlanRequest', () => {
+  it('accepts a valid request', () => {
+    const request = buildRequest([buildStop('a'), buildStop('b')]);
+
+    expect(parseDayPlanRequest(request)).toEqual(request);
+  });
+
+  it('turns missing optional facts into null', () => {
+    const stop = {
+      id: 'a',
+      name: 'Place a',
+      address: '1 Main St',
+      lat: 1,
+      lng: 2,
+    };
+    const result = parseDayPlanRequest({
+      stops: [stop, buildStop('b')],
+    });
+
+    expect(result?.weekday).toBeNull();
+    expect(result?.stops[0]).toEqual({
+      ...stop,
+      placeType: null,
+      summary: null,
+      hours: null,
+    });
+  });
+
+  it('drops fields it does not know about', () => {
+    const result = parseDayPlanRequest(
+      buildRequest([
+        buildStop('a', { rating: 4.8, notes: 'x' }),
+        buildStop('b'),
+      ]),
+    );
+
+    expect(result?.stops[0]).not.toHaveProperty('rating');
+    expect(result?.stops[0]).not.toHaveProperty('notes');
+  });
+
+  it('accepts the most stops allowed and rejects one more', () => {
+    const stops = Array.from({ length: MAX_PLAN_STOPS + 1 }, (_value, index) =>
+      buildStop(`s${index}`),
+    );
+
+    expect(
+      parseDayPlanRequest(buildRequest(stops.slice(0, MAX_PLAN_STOPS))),
+    ).not.toBeNull();
+    expect(parseDayPlanRequest(buildRequest(stops))).toBeNull();
+  });
+
+  it('needs at least two stops', () => {
+    expect(parseDayPlanRequest(buildRequest([buildStop('a')]))).toBeNull();
+    expect(parseDayPlanRequest(buildRequest([]))).toBeNull();
+  });
+
+  it('rejects repeated ids', () => {
+    expect(
+      parseDayPlanRequest(buildRequest([buildStop('a'), buildStop('a')])),
+    ).toBeNull();
+  });
+
+  it.each([
+    ['a missing id', { id: undefined }],
+    ['a blank name', { name: '   ' }],
+    ['a missing address', { address: undefined }],
+    ['a latitude that is not a number', { lat: '45.3' }],
+    ['a latitude that is too large', { lat: 91 }],
+    ['a longitude that is too large', { lng: -181 }],
+    ['a coordinate that is not finite', { lng: Number.NaN }],
+    ['a name that is too long', { name: 'x'.repeat(201) }],
+    ['a summary that is too long', { summary: 'x'.repeat(401) }],
+    ['hours that are too long', { hours: 'x'.repeat(1001) }],
+    ['hours that are not text', { hours: 12 }],
+  ])('rejects a stop with %s', (_name, overrides) => {
+    expect(
+      parseDayPlanRequest(
+        buildRequest([buildStop('a', overrides), buildStop('b')]),
+      ),
+    ).toBeNull();
+  });
+
+  it('rejects a weekday that is too long or not text', () => {
+    const stops = [buildStop('a'), buildStop('b')];
+
+    expect(parseDayPlanRequest(buildRequest(stops, 'x'.repeat(21)))).toBeNull();
+    expect(parseDayPlanRequest(buildRequest(stops, 5))).toBeNull();
+  });
+
+  it.each([null, undefined, 'text', 5, [], { stops: 'a,b' }])(
+    'rejects a body that is not a request: %j',
+    (body) => {
+      expect(parseDayPlanRequest(body)).toBeNull();
+    },
+  );
+});

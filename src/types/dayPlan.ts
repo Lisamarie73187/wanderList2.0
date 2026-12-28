@@ -3,12 +3,14 @@ export interface DayPlanStop {
   name: string;
   placeType: string | null;
   summary: string | null;
+  hours: string | null;
   address: string;
   lat: number;
   lng: number;
 }
 
 export interface DayPlanRequest {
+  weekday: string | null;
   stops: DayPlanStop[];
 }
 
@@ -21,3 +23,6 @@ export interface DayPlan {
   order: DayPlanEntry[];
   reason: string;
 }
+
+export type DayPlanCheck =
+  { isValid: true; plan: DayPlan } | { isValid: false; problem: string };
