@@ -77,10 +77,31 @@ describe('planDay', () => {
   it('throws at once when Claude makes no tool call', async () => {
     create.mockResolvedValue({
       content: [{ type: 'text', text: 'I would start with the trail.' }],
+      stop_reason: 'end_turn',
     });
 
     await expect(planDay(request)).rejects.toThrow(AiError);
     expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it('says so when the reply was cut off before it finished', async () => {
+    create.mockResolvedValue({
+      ...submit(goodPlan),
+      stop_reason: 'max_tokens',
+    });
+
+    await expect(planDay(request)).rejects.toThrow(
+      'Claude ran out of room before it finished.',
+    );
+    expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends the plan turns with room for thinking and the tool call', async () => {
+    create.mockResolvedValue(submit(goodPlan));
+
+    await planDay(request);
+
+    expect(create.mock.calls[0][0].max_tokens).toBe(4000);
   });
 
   it('throws a config error when the API key is missing', async () => {

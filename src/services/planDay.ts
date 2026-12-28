@@ -19,6 +19,14 @@ export const planDay = async (request: DayPlanRequest): Promise<DayPlan> => {
 
   for (let turn = 1; turn <= MAX_AGENT_TURNS; turn += 1) {
     const reply = await sendPlanTurn(system, messages);
+
+    if (reply.stop_reason === 'max_tokens') {
+      throw new AiError(
+        'Claude ran out of room before it finished.',
+        'upstream',
+      );
+    }
+
     const calls = reply.content.filter(isToolUse);
 
     if (calls.length === 0) {

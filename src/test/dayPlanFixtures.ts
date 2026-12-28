@@ -45,7 +45,10 @@ export const callTool = (name: string, input: unknown, id = 't1') => ({
   input,
 });
 
-export const reply = (...calls: unknown[]) => ({ content: calls });
+export const reply = (...calls: unknown[]) => ({
+  content: calls,
+  stop_reason: 'tool_use',
+});
 
 export const submit = (input: unknown, id = 't1') =>
   reply(callTool('submit_plan', input, id));

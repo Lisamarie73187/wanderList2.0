@@ -4,6 +4,7 @@ import { getOpenHoursTool, submitPlanTool } from './dayPlanTools.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_TOKENS = 1000;
+const PLAN_TURN_MAX_TOKENS = 4000;
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RETRIES = 1;
 
@@ -43,7 +44,7 @@ export const sendPlanTurn = (
 ): Promise<Anthropic.Message> =>
   createClient().messages.create({
     model: MODEL,
-    max_tokens: MAX_TOKENS,
+    max_tokens: PLAN_TURN_MAX_TOKENS,
     system,
     tools: [getOpenHoursTool, submitPlanTool],
     messages,
