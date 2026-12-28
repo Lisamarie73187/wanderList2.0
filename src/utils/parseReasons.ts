@@ -1,10 +1,8 @@
 import type { PlaceFacts, PlaceReason } from '../types/placeFacts.ts';
+import { isGroundedText } from './isGroundedText.ts';
 
 const MIN_REASON_LENGTH = 8;
 const MAX_REASON_LENGTH = 140;
-const NUMBER_PATTERN = /\d+(?:\.\d+)?/g;
-const UNSUPPORTED_CLAIMS =
-  /\b(rated|rating|ratings|stars?|top-rated|best-rated|open|opens|closed|closes|hours|price|prices|priced|cheap|expensive|affordable|menu|famous|award|awards|winning|since|founded|locals|reviewers?|reviews?)\b|\$/i;
 
 const extractArray = (text: string): unknown[] => {
   const start = text.indexOf('[');
@@ -21,26 +19,6 @@ const extractArray = (text: string): unknown[] => {
   }
 
   return parsed;
-};
-
-const getAllowedNumbers = (place: PlaceFacts): Set<string> => {
-  const factsText = [place.name, place.address, place.placeType, place.summary]
-    .filter(Boolean)
-    .join(' ');
-
-  return new Set(factsText.match(NUMBER_PATTERN) ?? []);
-};
-
-const isGrounded = (reason: string, place: PlaceFacts): boolean => {
-  if (UNSUPPORTED_CLAIMS.test(reason)) {
-    return false;
-  }
-
-  const allowed = getAllowedNumbers(place);
-
-  return (reason.match(NUMBER_PATTERN) ?? []).every((number) =>
-    allowed.has(number),
-  );
 };
 
 export const parseReasons = (
@@ -64,7 +42,12 @@ export const parseReasons = (
       seen.has(place.id) ||
       trimmed.length < MIN_REASON_LENGTH ||
       trimmed.length > MAX_REASON_LENGTH ||
-      !isGrounded(trimmed, place)
+      !isGroundedText(trimmed, [
+        place.name,
+        place.address,
+        place.placeType,
+        place.summary,
+      ])
     ) {
       return [];
     }
