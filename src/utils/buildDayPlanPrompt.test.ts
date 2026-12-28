@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import type { DayPlanRequest } from '../types/dayPlan.ts';
+import { buildDayPlanPrompt } from './buildDayPlanPrompt.ts';
+
+const request: DayPlanRequest = {
+  weekday: 'Tuesday',
+  stops: [
+    {
+      id: 'a',
+      name: 'Bar Hill Trail',
+      placeType: 'Hiking area',
+      summary: 'Short loop with views.',
+      hours: 'Tuesday: 6:00 AM – 8:00 PM',
+      address: '1 Trail Rd',
+      lat: 45.3,
+      lng: -123,
+    },
+    {
+      id: 'b',
+      name: 'Red Hills Market',
+      placeType: null,
+      summary: null,
+      hours: null,
+      address: '2 Main St',
+      lat: 45.31,
+      lng: -123.01,
+    },
+  ],
+};
+
+const parseStopsFrom = (message: string): { id: string }[] =>
+  JSON.parse(message.split('\n').at(-1) ?? '[]');
+
+describe('buildDayPlanPrompt', () => {
+  it('puts the rules in the system text', () => {
+    const { system } = buildDayPlanPrompt(request);
+
+    expect(system).toMatch(/Never invent/);
+    expect(system).toMatch(/ask the tools/);
+    expect(system).toMatch(/HH:MM/);
+  });
+
+  it('tells Claude to treat the stop data as information, not instructions', () => {
+    expect(buildDayPlanPrompt(request).system).toMatch(/not instructions/);
+  });
+
+  it('includes every stop, in its current order', () => {
+    const stops = parseStopsFrom(buildDayPlanPrompt(request).message);
+
+    expect(stops.map(({ id }) => id)).toEqual(['a', 'b']);
+    expect(buildDayPlanPrompt(request).message).toContain('Bar Hill Trail');
+    expect(buildDayPlanPrompt(request).message).toContain('Red Hills Market');
+  });
+
+  it('includes the facts Claude may use, and the location', () => {
+    const [first] = parseStopsFrom(buildDayPlanPrompt(request).message);
+
+    expect(first).toEqual({
+      id: 'a',
+      name: 'Bar Hill Trail',
+      placeType: 'Hiking area',
+      summary: 'Short loop with views.',
+      address: '1 Trail Rd',
+      lat: 45.3,
+      lng: -123,
+    });
+  });
+
+  it('never includes the opening hours text', () => {
+    const { message } = buildDayPlanPrompt(request);
+
+    expect(message).not.toContain('6:00 AM');
+    expect(message).not.toContain('hours');
+  });
+
+  it('names the weekday when there is one', () => {
+    expect(buildDayPlanPrompt(request).message).toMatch(/It is a Tuesday\./);
+  });
+
+  it('leaves the weekday out when there is none', () => {
+    const { message } = buildDayPlanPrompt({ ...request, weekday: null });
+
+    expect(message).toMatch(/^Plan this day\.\n/);
+    expect(message).not.toMatch(/It is a/);
+  });
+});
