@@ -1,3 +1,4 @@
+import { AI_ALLOWANCE_SPENT } from '../../../types/aiAllowance.ts';
 import { AiError } from '../../../services/aiCategories.ts';
 import { GoogleApiError } from '../../../services/googleApi.ts';
 
@@ -20,6 +21,15 @@ export const tooManyRequests = (retryAfterSeconds: number) =>
     status: STATUS_TOO_MANY_REQUESTS,
     headers: { 'Retry-After': String(retryAfterSeconds) },
   });
+
+export const allowanceSpent = (retryAfterSeconds: number) =>
+  Response.json(
+    { error: AI_ALLOWANCE_SPENT },
+    {
+      status: STATUS_TOO_MANY_REQUESTS,
+      headers: { 'Retry-After': String(retryAfterSeconds) },
+    },
+  );
 
 export const notFound = () => new Response(null, { status: STATUS_NOT_FOUND });
 

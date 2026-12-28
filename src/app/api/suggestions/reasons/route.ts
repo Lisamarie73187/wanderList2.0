@@ -9,7 +9,7 @@ import {
 } from '../../_lib/responses.ts';
 
 export const POST = async (request: Request) => {
-  const blocked = await guardAi(request);
+  const blocked = await guardAi(request, 'reasons');
 
   if (blocked) {
     return blocked;

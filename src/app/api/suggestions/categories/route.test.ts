@@ -38,6 +38,12 @@ describe('POST /api/suggestions/categories', () => {
     vi.mocked(attachTopPlaces).mockResolvedValue(withPlaces);
   });
 
+  it('charges the categories against the AI allowance', async () => {
+    await post(SAN_DIEGO);
+
+    expect(guardAi).toHaveBeenCalledWith(expect.any(Request), 'categories');
+  });
+
   it('returns categories for the map area, using the area’s name', async () => {
     const response = await post(SAN_DIEGO);
 

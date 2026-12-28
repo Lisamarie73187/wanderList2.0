@@ -34,6 +34,12 @@ describe('POST /api/suggestions/reasons', () => {
     vi.mocked(generatePlaceReasons).mockResolvedValue(reasons);
   });
 
+  it('charges the reasons against the AI allowance', async () => {
+    await post({ category: 'Coffee', places: [place] });
+
+    expect(guardAi).toHaveBeenCalledWith(expect.any(Request), 'reasons');
+  });
+
   it('returns reasons for the places', async () => {
     const response = await post({ category: 'Coffee', places: [place] });
 

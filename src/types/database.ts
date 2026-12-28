@@ -14,6 +14,25 @@ export type Database = {
   };
   public: {
     Tables: {
+      ai_usage: {
+        Row: {
+          points: number;
+          usage_date: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          points: number;
+          usage_date: string;
+          user_id: string;
+        };
+        Update: {
+          points?: number;
+          usage_date?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       place_comments: {
         Row: {
           author_id: string | null;
@@ -294,6 +313,10 @@ export type Database = {
     Functions: {
       crypt_password: { Args: { password: string }; Returns: string };
       is_trip_member: { Args: { p_trip_id: string }; Returns: boolean };
+      spend_ai_points: {
+        Args: { cost: number; daily_limit: number };
+        Returns: boolean;
+      };
       verify_trip_password: {
         Args: { p_password: string; p_slug: string };
         Returns: string;

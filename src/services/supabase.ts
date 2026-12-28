@@ -15,3 +15,16 @@ export const getSupabase = (): SupabaseClient<Database> => {
 
   return client;
 };
+
+export const getSupabaseForUser = (
+  accessToken: string,
+): SupabaseClient<Database> => {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error('Supabase environment variables are not set.');
+  }
+
+  return createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    global: { headers: { Authorization: `Bearer ${accessToken}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+};

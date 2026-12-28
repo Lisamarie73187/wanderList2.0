@@ -1,6 +1,14 @@
+import { spendAiPoints } from '../../../services/aiAllowance.ts';
+import type { AccountKind, AiFeature } from '../../../types/aiAllowance.ts';
 import { createRateLimiter } from '../../../services/rateLimiter.ts';
 import { getSupabase } from '../../../services/supabase.ts';
-import { tooManyRequests, unauthorized } from './responses.ts';
+import { getSecondsUntilUtcMidnight } from '../../../utils/getSecondsUntilUtcMidnight.ts';
+import {
+  allowanceSpent,
+  errorResponse,
+  tooManyRequests,
+  unauthorized,
+} from './responses.ts';
 
 const WINDOW_MS = 60_000;
 const LOOKUP_LIMIT_PER_USER = 25;
@@ -14,6 +22,15 @@ const BEARER_PREFIX = 'Bearer ';
 const UNKNOWN_CLIENT = 'unknown';
 
 type RateCheck = ReturnType<typeof createRateLimiter>;
+
+interface Session {
+  userId: string;
+  accessToken: string;
+  accountKind: AccountKind;
+}
+
+type SessionCheck =
+  { blocked: Response; session: null } | { blocked: null; session: Session };
 
 interface SessionLimits {
   checkAddress: RateCheck;
@@ -41,17 +58,30 @@ const getBearerToken = (request: Request): string | null => {
     : null;
 };
 
-const getUserId = async (request: Request): Promise<string | null> => {
-  const token = getBearerToken(request);
+const getSession = async (request: Request): Promise<Session | null> => {
+  const accessToken = getBearerToken(request);
 
-  if (!token) {
+  if (!accessToken) {
     return null;
   }
 
-  const { data, error } = await getSupabase().auth.getClaims(token);
+  const { data, error } = await getSupabase().auth.getClaims(accessToken);
 
-  return error || !data ? null : data.claims.sub;
+  if (error || !data) {
+    return null;
+  }
+
+  return {
+    userId: data.claims.sub,
+    accessToken,
+    accountKind: data.claims.is_anonymous === false ? 'account' : 'guest',
+  };
 };
+
+const block = (response: Response): SessionCheck => ({
+  blocked: response,
+  session: null,
+});
 
 const getClientAddress = (request: Request): string =>
   request.headers.get(FORWARDED_FOR_HEADER)?.split(',')[0]?.trim() ||
@@ -60,29 +90,52 @@ const getClientAddress = (request: Request): string =>
 const guardSession = async (
   request: Request,
   { checkAddress, checkUser }: SessionLimits,
-): Promise<Response | null> => {
+): Promise<SessionCheck> => {
   const byAddress = checkAddress(getClientAddress(request));
 
   if (!byAddress.isAllowed) {
-    return tooManyRequests(byAddress.retryAfterSeconds);
+    return block(tooManyRequests(byAddress.retryAfterSeconds));
   }
 
-  const userId = await getUserId(request);
+  const session = await getSession(request);
 
-  if (!userId) {
-    return unauthorized();
+  if (!session) {
+    return block(unauthorized());
   }
 
-  const byUser = checkUser(userId);
+  const byUser = checkUser(session.userId);
 
-  return byUser.isAllowed ? null : tooManyRequests(byUser.retryAfterSeconds);
+  return byUser.isAllowed
+    ? { blocked: null, session }
+    : block(tooManyRequests(byUser.retryAfterSeconds));
 };
 
-export const guardLookup = (request: Request): Promise<Response | null> =>
-  guardSession(request, lookupLimits);
+export const guardLookup = async (request: Request): Promise<Response | null> =>
+  (await guardSession(request, lookupLimits)).blocked;
 
-export const guardAi = (request: Request): Promise<Response | null> =>
-  guardSession(request, aiLimits);
+const spendAllowance = async (
+  { accessToken, accountKind }: Session,
+  feature: AiFeature,
+): Promise<Response | null> => {
+  try {
+    const isAllowed = await spendAiPoints(accessToken, feature, accountKind);
+
+    return isAllowed
+      ? null
+      : allowanceSpent(getSecondsUntilUtcMidnight(new Date()));
+  } catch (error) {
+    return errorResponse(error);
+  }
+};
+
+export const guardAi = async (
+  request: Request,
+  feature: AiFeature,
+): Promise<Response | null> => {
+  const { blocked, session } = await guardSession(request, aiLimits);
+
+  return blocked ?? spendAllowance(session, feature);
+};
 
 export const guardPhoto = (request: Request): Response | null => {
   const { isAllowed, retryAfterSeconds } = checkPhotoByAddress(
