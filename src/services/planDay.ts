@@ -6,19 +6,23 @@ import { sendPlanTurn } from './aiDayPlan.ts';
 import { runTool } from './dayPlanToolHandlers.ts';
 
 export const MAX_AGENT_TURNS = 10;
+export const MAX_RUN_MS = 45_000;
 
 const isToolUse = (
   block: Anthropic.ContentBlock,
 ): block is Anthropic.ToolUseBlock => block.type === 'tool_use';
 
-export const planDay = async (request: DayPlanRequest): Promise<DayPlan> => {
+const runAgent = async (
+  request: DayPlanRequest,
+  signal: AbortSignal,
+): Promise<DayPlan> => {
   const { system, message } = buildDayPlanPrompt(request);
   const messages: Anthropic.MessageParam[] = [
     { role: 'user', content: message },
   ];
 
   for (let turn = 1; turn <= MAX_AGENT_TURNS; turn += 1) {
-    const reply = await sendPlanTurn(system, messages);
+    const reply = await sendPlanTurn(system, messages, signal);
 
     if (reply.stop_reason === 'max_tokens') {
       throw new AiError(
@@ -49,4 +53,21 @@ export const planDay = async (request: DayPlanRequest): Promise<DayPlan> => {
   }
 
   throw new AiError('Claude could not produce a valid plan.', 'upstream');
+};
+
+export const planDay = async (request: DayPlanRequest): Promise<DayPlan> => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), MAX_RUN_MS);
+
+  try {
+    return await runAgent(request, controller.signal);
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new AiError('The plan took too long.', 'upstream');
+    }
+
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 };

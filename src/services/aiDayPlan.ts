@@ -41,11 +41,15 @@ export const callClaude = async (
 export const sendPlanTurn = (
   system: string,
   messages: Anthropic.MessageParam[],
+  signal: AbortSignal,
 ): Promise<Anthropic.Message> =>
-  createClient().messages.create({
-    model: MODEL,
-    max_tokens: PLAN_TURN_MAX_TOKENS,
-    system,
-    tools: [getOpenHoursTool, submitPlanTool],
-    messages,
-  });
+  createClient().messages.create(
+    {
+      model: MODEL,
+      max_tokens: PLAN_TURN_MAX_TOKENS,
+      system,
+      tools: [getOpenHoursTool, submitPlanTool],
+      messages,
+    },
+    { signal },
+  );

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { badPlan, goodPlan, request, submit } from '../test/dayPlanFixtures.ts';
 import { AiError } from './aiCategories.ts';
-import { MAX_AGENT_TURNS, planDay } from './planDay.ts';
+import { MAX_AGENT_TURNS, MAX_RUN_MS, planDay } from './planDay.ts';
 
 const { create } = vi.hoisted(() => ({ create: vi.fn() }));
 
@@ -19,6 +19,7 @@ describe('planDay', () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.useRealTimers();
   });
 
   it('returns a valid plan after one call', async () => {
@@ -102,6 +103,42 @@ describe('planDay', () => {
     await planDay(request);
 
     expect(create.mock.calls[0][0].max_tokens).toBe(4000);
+  });
+
+  it("gives every call to Claude the run's stop switch", async () => {
+    create.mockResolvedValue(submit(goodPlan));
+
+    await planDay(request);
+
+    expect(create.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('cancels the call and says it took too long when the time is up', async () => {
+    vi.useFakeTimers();
+    create.mockImplementation(
+      (_body, options: { signal: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          options.signal.addEventListener('abort', () =>
+            reject(new Error('aborted')),
+          );
+        }),
+    );
+
+    const outcome = expect(planDay(request)).rejects.toThrow(
+      'The plan took too long.',
+    );
+
+    await vi.advanceTimersByTimeAsync(MAX_RUN_MS);
+    await outcome;
+  });
+
+  it('leaves no timer running after a plan is returned', async () => {
+    vi.useFakeTimers();
+    create.mockResolvedValue(submit(goodPlan));
+
+    await planDay(request);
+
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('throws a config error when the API key is missing', async () => {
