@@ -1,33 +1,13 @@
 import type { PlaceFacts, ReasonsRequest } from '../types/placeFacts.ts';
+import {
+  MAX_TEXT_LENGTH,
+  readOptionalText,
+  readText,
+} from './readRequestText.ts';
 
 export const MAX_REASON_PLACES = 10;
 const MAX_CATEGORY_LENGTH = 60;
-const MAX_TEXT_LENGTH = 200;
 const MAX_SUMMARY_LENGTH = 400;
-
-const readText = (source: Record<string, unknown>, key: string) => {
-  const value = source[key];
-
-  return typeof value === 'string' && value.length <= MAX_TEXT_LENGTH
-    ? value.trim()
-    : null;
-};
-
-const readOptionalText = (
-  source: Record<string, unknown>,
-  key: string,
-  maxLength: number,
-): string | null | false => {
-  const value = source[key];
-
-  if (value === null || value === undefined) {
-    return null;
-  }
-
-  return typeof value === 'string' && value.length <= maxLength
-    ? value.trim() || null
-    : false;
-};
 
 const parsePlace = (value: unknown): PlaceFacts | null => {
   if (typeof value !== 'object' || value === null) {
