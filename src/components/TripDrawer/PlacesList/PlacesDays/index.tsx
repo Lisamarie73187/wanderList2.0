@@ -6,6 +6,7 @@ import { Section } from '../../../ui/index.ts';
 import { DayDragArea } from './DayDragArea/index.tsx';
 import { DayHeader } from './DayHeader/index.tsx';
 import { DayPlaces } from './DayPlaces/index.tsx';
+import { DayPlanner } from './DayPlanner/index.tsx';
 import { DriveLegsNotice } from './DriveLegsNotice/index.tsx';
 
 const NO_LEGS: (DriveLeg | null)[] = [];
@@ -40,6 +41,7 @@ export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
             stopCount={day.places.length}
           />
           <DayPlaces day={day} legs={legs} />
+          <DayPlanner day={day} startDate={startDate} />
         </Section>
       ))}
     </DayDragArea>
