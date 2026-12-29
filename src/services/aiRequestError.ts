@@ -34,3 +34,11 @@ export const toAiRequestError = async (
   response: Response,
 ): Promise<AiRequestError> =>
   new AiRequestError(await getFailure(response), response.status);
+
+export const getAiFailure = (error: unknown): AiFailure | null => {
+  if (!error) {
+    return null;
+  }
+
+  return error instanceof AiRequestError ? error.failure : 'failed';
+};

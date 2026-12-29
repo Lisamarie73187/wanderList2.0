@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { toAiRequestError } from './aiRequestError.ts';
+import {
+  AiRequestError,
+  getAiFailure,
+  toAiRequestError,
+} from './aiRequestError.ts';
 
 describe('toAiRequestError', () => {
   it('spots a spent daily allowance', async () => {
@@ -40,5 +44,21 @@ describe('toAiRequestError', () => {
 
     expect(error.failure).toBe('failed');
     expect(error.message).toContain('502');
+  });
+});
+
+describe('getAiFailure', () => {
+  it('has no failure when there is no error', () => {
+    expect(getAiFailure(null)).toBeNull();
+  });
+
+  it('reads the kind from an AI request error', () => {
+    expect(getAiFailure(new AiRequestError('allowance_spent', 429))).toBe(
+      'allowance_spent',
+    );
+  });
+
+  it('treats any other error as a plain failure', () => {
+    expect(getAiFailure(new TypeError('Failed to fetch'))).toBe('failed');
   });
 });

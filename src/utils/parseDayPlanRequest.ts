@@ -6,7 +6,7 @@ import {
   readText,
 } from './readRequestText.ts';
 
-const MIN_PLAN_STOPS = 2;
+export const MIN_PLAN_STOPS = 2;
 export const MAX_PLAN_STOPS = 12;
 const MAX_SUMMARY_LENGTH = 400;
 const MAX_HOURS_LENGTH = 1000;
