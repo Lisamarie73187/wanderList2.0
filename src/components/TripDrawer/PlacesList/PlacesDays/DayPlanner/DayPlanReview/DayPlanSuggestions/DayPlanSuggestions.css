@@ -1,0 +1,40 @@
+.day-plan-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.day-plan-suggestions__title,
+.day-plan-suggestions__gap-title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+}
+
+.day-plan-suggestions__title {
+  font-size: var(--font-size-md);
+}
+
+.day-plan-suggestions__gap {
+  margin-top: var(--space-2);
+}
+
+.day-plan-suggestions__gap-title {
+  font-size: var(--font-size-sm);
+}
+
+.day-plan-suggestions__places {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(calc(var(--space-16) * 3.5), 1fr)
+  );
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}

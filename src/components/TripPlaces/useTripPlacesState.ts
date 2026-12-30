@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { useApplyDayPlan } from '../../hooks/useApplyDayPlan.ts';
 import { usePlaceEdits } from '../../hooks/usePlaceEdits.ts';
 import { usePlaceReorder } from '../../hooks/usePlaceReorder.ts';
 import { usePlaces } from '../../hooks/usePlaces.ts';
@@ -17,6 +18,7 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     usePlaces(tripId);
   const { draftPlaces, ...reorder } = usePlaceReorder(places, setPlaces);
   const edits = usePlaceEdits(places, setPlaces);
+  const dayPlan = useApplyDayPlan(tripId, places, setPlaces);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [detailsPlaceId, setDetailsPlaceId] = useState<string | null>(null);
 
@@ -90,12 +92,13 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     selectPlace,
     addPlace,
     isDragging: draftPlaces !== null,
-    isSaving: reorder.isSaving,
+    isSaving: reorder.isSaving || dayPlan.isApplyingPlan,
     moveError: reorder.moveError,
     previewMove: reorder.previewMove,
     commitMove: reorder.commitMove,
     cancelMove: reorder.cancelMove,
     reorderDay: reorder.reorderDay,
+    applyDayPlan: dayPlan.applyDayPlan,
     detailsPlace,
     isEditing: edits.isWorking,
     editError: edits.editError,

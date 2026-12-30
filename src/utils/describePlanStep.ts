@@ -1,12 +1,14 @@
 import type { PlanStep, PlanStepKind } from '../types/dayPlan.ts';
 
-const STEP_TEXT: Record<PlanStepKind, (stopName: string | null) => string> = {
+const STEP_TEXT: Record<PlanStepKind, (subject: string | null) => string> = {
   reading: () => 'Reading your stops…',
-  hours: (stopName) =>
-    stopName ? `Checking hours at ${stopName}…` : 'Checking opening hours…',
+  hours: (subject) =>
+    subject ? `Checking hours at ${subject}…` : 'Checking opening hours…',
+  searching: (subject) =>
+    subject ? `Searching for ${subject}…` : 'Searching for places…',
   checking: () => 'Checking the plan…',
   fixing: () => 'Fixing the order…',
 };
 
-export const describePlanStep = ({ kind, stopName }: PlanStep): string =>
-  STEP_TEXT[kind](stopName);
+export const describePlanStep = ({ kind, subject }: PlanStep): string =>
+  STEP_TEXT[kind](subject);

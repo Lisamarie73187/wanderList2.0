@@ -9,13 +9,13 @@ import { buildDayPlanPrompt } from '../utils/buildDayPlanPrompt.ts';
 import { AiError } from './aiCategories.ts';
 import { sendPlanTurn } from './aiDayPlan.ts';
 import { getPlanStep } from './dayPlanSteps.ts';
-import { runTool } from './dayPlanToolHandlers.ts';
+import { runToolsInOrder, startPlanRun } from './dayPlanToolHandlers.ts';
 
 export const MAX_AGENT_TURNS = 10;
 export const MAX_RUN_MS = 45_000;
 
 const ignoreStep: PlanStepListener = () => {};
-const FIXING_STEP: PlanStep = { kind: 'fixing', stopName: null };
+const FIXING_STEP: PlanStep = { kind: 'fixing', subject: null };
 
 const isToolUse = (
   block: Anthropic.ContentBlock,
@@ -27,11 +27,12 @@ const runAgent = async (
   onStep: PlanStepListener,
 ): Promise<DayPlan> => {
   const { system, message } = buildDayPlanPrompt(request);
+  const run = startPlanRun(request);
   const messages: Anthropic.MessageParam[] = [
     { role: 'user', content: message },
   ];
 
-  onStep({ kind: 'reading', stopName: null });
+  onStep({ kind: 'reading', subject: null });
 
   for (let turn = 1; turn <= MAX_AGENT_TURNS; turn += 1) {
     const reply = await sendPlanTurn(system, messages, signal);
@@ -53,7 +54,7 @@ const runAgent = async (
 
     steps.forEach(onStep);
 
-    const outcomes = calls.map((call) => runTool(call, request));
+    const outcomes = await runToolsInOrder(calls, run);
     const acceptedPlan = outcomes
       .map(({ plan }) => plan)
       .find((plan) => plan !== null);

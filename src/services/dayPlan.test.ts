@@ -45,12 +45,12 @@ describe('fetchDayPlan', () => {
     const onStep = vi.fn();
     const steps = line({
       type: 'step',
-      step: { kind: 'hours', stopName: 'Red Hills Market' },
+      step: { kind: 'hours', subject: 'Red Hills Market' },
     });
 
     vi.mocked(authorizedFetch).mockResolvedValue(
       streamOf(
-        line({ type: 'step', step: { kind: 'reading', stopName: null } }),
+        line({ type: 'step', step: { kind: 'reading', subject: null } }),
         steps.slice(0, 10),
         steps.slice(10),
         JSON.stringify({ type: 'plan', plan: goodPlan }),
@@ -59,8 +59,8 @@ describe('fetchDayPlan', () => {
 
     expect(await fetchDayPlan(request, onStep)).toEqual(goodPlan);
     expect(onStep.mock.calls.map(([step]) => step)).toEqual([
-      { kind: 'reading', stopName: null },
-      { kind: 'hours', stopName: 'Red Hills Market' },
+      { kind: 'reading', subject: null },
+      { kind: 'hours', subject: 'Red Hills Market' },
     ]);
   });
 
@@ -70,7 +70,7 @@ describe('fetchDayPlan', () => {
       'no plan line',
       () =>
         streamOf(
-          line({ type: 'step', step: { kind: 'reading', stopName: null } }),
+          line({ type: 'step', step: { kind: 'reading', subject: null } }),
         ),
     ],
   ])(

@@ -1,0 +1,57 @@
+.suggestion-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--border-width-md) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.suggestion-card[data-chosen='true'] {
+  border-color: var(--color-button-primary);
+}
+
+.suggestion-card__photo {
+  position: relative;
+}
+
+.suggestion-card__photo .photo {
+  border-radius: 0;
+}
+
+.suggestion-card__add {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.suggestion-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+.suggestion-card__reason {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.suggestion-card__link {
+  display: flex;
+  margin-top: auto;
+  padding-top: var(--space-1);
+}

@@ -13,6 +13,7 @@ const MAX_HOURS_LENGTH = 1000;
 const MAX_WEEKDAY_LENGTH = 20;
 const MAX_LATITUDE = 90;
 const MAX_LONGITUDE = 180;
+export const MAX_KNOWN_PLACES = 500;
 
 const isCoordinate = (value: unknown, limit: number): value is number =>
   typeof value === 'number' &&
@@ -65,6 +66,21 @@ const parseFixedIds = (value: unknown, stopIds: string[]): string[] | null => {
   return value;
 };
 
+const parseKnownPlaceIds = (value: unknown): string[] | null => {
+  if (value === undefined) {
+    return [];
+  }
+
+  return Array.isArray(value) &&
+    value.length <= MAX_KNOWN_PLACES &&
+    value.every(
+      (id) =>
+        typeof id === 'string' && id.length > 0 && id.length <= MAX_TEXT_LENGTH,
+    )
+    ? value
+    : null;
+};
+
 export const parseDayPlanRequest = (body: unknown): DayPlanRequest | null => {
   if (typeof body !== 'object' || body === null) {
     return null;
@@ -93,6 +109,9 @@ export const parseDayPlanRequest = (body: unknown): DayPlanRequest | null => {
   const stopIds = stops.map(({ id }) => id);
   const hasUniqueIds = new Set(stopIds).size === stops.length;
   const fixedIds = parseFixedIds(source.fixedIds, stopIds);
+  const knownPlaceIds = parseKnownPlaceIds(source.knownPlaceIds);
 
-  return hasUniqueIds && fixedIds ? { weekday, stops, fixedIds } : null;
+  return hasUniqueIds && fixedIds && knownPlaceIds
+    ? { weekday, stops, fixedIds, knownPlaceIds }
+    : null;
 };

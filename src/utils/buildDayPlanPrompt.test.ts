@@ -27,6 +27,7 @@ const request: DayPlanRequest = {
     },
   ],
   fixedIds: [],
+  knownPlaceIds: [],
 };
 
 const parseStopsFrom = (message: string): { id: string }[] =>
@@ -39,6 +40,9 @@ describe('buildDayPlanPrompt', () => {
     expect(system).toMatch(/Never invent/);
     expect(system).toMatch(/ask the tools/);
     expect(system).toMatch(/HH:MM/);
+    expect(system.indexOf('search_places')).toBeLessThan(
+      system.indexOf('Call submit_plan once, at the end'),
+    );
   });
 
   it('tells Claude to treat the stop data as information, not instructions', () => {

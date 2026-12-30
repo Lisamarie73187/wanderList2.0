@@ -3,8 +3,10 @@ import type {
   DayPlanEntry,
   DayPlanStop,
 } from '../types/dayPlan.ts';
+import type { ExplorePlace } from '../types/explorePlace.ts';
 import { isGroundedText } from './isGroundedText.ts';
 import { parseHhmm } from './parseHhmm.ts';
+import { parseSuggestions } from './parseSuggestions.ts';
 
 const MIN_REASON_LENGTH = 8;
 const MAX_REASON_LENGTH = 200;
@@ -85,12 +87,13 @@ export const parseDayPlan = (
   input: unknown,
   stops: DayPlanStop[],
   fixedIds: string[] = [],
+  found: ReadonlyMap<string, ExplorePlace> = new Map(),
 ): DayPlanCheck => {
   if (typeof input !== 'object' || input === null) {
     return fail('The plan must be an object with "order" and "reason".');
   }
 
-  const { order, reason } = input as Record<string, unknown>;
+  const { order, reason, suggestions } = input as Record<string, unknown>;
 
   if (!Array.isArray(order) || typeof reason !== 'string') {
     return fail('The plan needs an "order" list and a "reason" sentence.');
@@ -143,5 +146,18 @@ export const parseDayPlan = (
     );
   }
 
-  return { isValid: true, plan: { order: entries, reason: trimmedReason } };
+  const suggestionCheck = parseSuggestions(suggestions, stops, found);
+
+  if (!suggestionCheck.isValid) {
+    return fail(suggestionCheck.problem);
+  }
+
+  return {
+    isValid: true,
+    plan: {
+      order: entries,
+      reason: trimmedReason,
+      suggestions: suggestionCheck.suggestions,
+    },
+  };
 };

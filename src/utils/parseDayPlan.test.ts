@@ -30,6 +30,7 @@ const validPlan = {
   ],
   reason:
     'Starts with the trail, then lunch at Red Hills Market and the winery.',
+  suggestions: [],
 };
 
 const problemOf = (input: unknown) => {

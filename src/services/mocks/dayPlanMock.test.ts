@@ -29,15 +29,16 @@ describe('getMockDayPlan', () => {
     expect(isDone).toBe(false);
   });
 
-  it('reports reading, an hours check and checking along the way', async () => {
+  it('reports reading, an hours check, a search and checking along the way', async () => {
     const onStep = vi.fn();
 
     await settle(getMockDayPlan(request, onStep));
 
     expect(onStep.mock.calls.map(([step]) => step)).toEqual([
-      { kind: 'reading', stopName: null },
-      { kind: 'hours', stopName: 'Bar Hill Trail' },
-      { kind: 'checking', stopName: null },
+      { kind: 'reading', subject: null },
+      { kind: 'hours', subject: 'Bar Hill Trail' },
+      { kind: 'searching', subject: 'lunch' },
+      { kind: 'checking', subject: null },
     ]);
   });
 
@@ -54,7 +55,24 @@ describe('getMockDayPlan', () => {
   it('passes the same check a real plan must pass', async () => {
     const plan = await settle(getMockDayPlan(request));
 
-    expect(parseDayPlan(plan, request.stops)).toEqual({
+    const found = new Map(
+      plan.suggestions.map(({ place }) => [place.googlePlaceId, place]),
+    );
+    const input = {
+      order: plan.order,
+      reason: plan.reason,
+      suggestions: plan.suggestions.map(
+        ({ place, gap, afterStopId, reason }) => ({
+          place_id: place.googlePlaceId,
+          gap,
+          after_stop_id: afterStopId,
+          reason,
+        }),
+      ),
+    };
+
+    expect(plan.suggestions.length).toBeGreaterThan(0);
+    expect(parseDayPlan(input, request.stops, [], found)).toEqual({
       isValid: true,
       plan,
     });

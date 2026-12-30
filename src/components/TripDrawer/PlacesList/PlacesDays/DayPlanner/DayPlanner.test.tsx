@@ -14,7 +14,11 @@ const { reorderDay, tripState } = vi.hoisted(() => ({
 }));
 
 vi.mock('../../../../../hooks/useTripPlaces.ts', () => ({
-  useTripPlaces: () => ({ reorderDay, isSaving: tripState.isSaving }),
+  useTripPlaces: () => ({
+    reorderDay,
+    isSaving: tripState.isSaving,
+    settledDays: [],
+  }),
 }));
 vi.mock('../../../../../services/dayPlan.ts', () => ({
   fetchDayPlan: vi.fn(),
@@ -39,6 +43,7 @@ const plan = {
     { id: 'place-0', time: '13:00' },
   ],
   reason: 'Starts at place-1 and ends at place-0.',
+  suggestions: [],
 };
 
 const listOf = (name: string) =>
@@ -88,7 +93,7 @@ describe('DayPlanner', () => {
 
   it('shows each planning step as it is reported', async () => {
     vi.mocked(fetchDayPlan).mockImplementation((_request, onStep) => {
-      onStep?.({ kind: 'hours', stopName: 'place-1' });
+      onStep?.({ kind: 'hours', subject: 'place-1' });
 
       return new Promise(() => {});
     });

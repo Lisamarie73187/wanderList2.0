@@ -1,4 +1,7 @@
-import type { DayPlanRow } from '../../../../../../types/dayPlan.ts';
+import type {
+  DayPlanRow,
+  SuggestionGroup,
+} from '../../../../../../types/dayPlan.ts';
 import {
   Body,
   ErrorMessage,
@@ -8,7 +11,6 @@ import {
 } from '../../../../../ui/index.ts';
 import {
   APPLY_ERROR_TEXT,
-  APPLY_TEXT,
   CANCEL_TEXT,
   CURRENT_ORDER_TITLE,
   STALE_PLAN_TEXT,
@@ -16,29 +18,36 @@ import {
   TIMES_NOTE,
 } from '../constants.ts';
 import { DayPlanColumn } from './DayPlanColumn/index.tsx';
+import { DayPlanSuggestions } from './DayPlanSuggestions/index.tsx';
 import './DayPlanReview.css';
 
 interface DayPlanReviewProps {
   currentRows: DayPlanRow[];
   suggestedRows: DayPlanRow[];
+  suggestionGroups: SuggestionGroup[];
   reason: string;
+  applyText: string;
   colorIndex: number;
   isStale: boolean;
   isApplying: boolean;
   hasApplyError: boolean;
   onApply: () => void;
+  onToggleSuggestion: (id: string) => void;
   onCancel: () => void;
 }
 
 export const DayPlanReview = ({
   currentRows,
   suggestedRows,
+  suggestionGroups,
   reason,
+  applyText,
   colorIndex,
   isStale,
   isApplying,
   hasApplyError,
   onApply,
+  onToggleSuggestion,
   onCancel,
 }: DayPlanReviewProps) => (
   <div className="day-plan-review">
@@ -56,11 +65,15 @@ export const DayPlanReview = ({
       />
     </div>
     <Body text={TIMES_NOTE} size="sm" isMuted />
+    <DayPlanSuggestions
+      groups={suggestionGroups}
+      onToggle={onToggleSuggestion}
+    />
     {hasApplyError && <ErrorMessage type="error" message={APPLY_ERROR_TEXT} />}
     {isStale && <ErrorMessage type="warning" message={STALE_PLAN_TEXT} />}
     <HorizontalContainer>
       <PrimaryButton
-        text={APPLY_TEXT}
+        text={applyText}
         onClick={onApply}
         disabled={isStale}
         isLoading={isApplying}

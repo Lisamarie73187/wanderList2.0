@@ -17,6 +17,7 @@ const buildRequest = (stops: unknown[], weekday: unknown = 'Monday') => ({
   weekday,
   stops,
   fixedIds: [] as unknown,
+  knownPlaceIds: ['g-1'] as unknown,
 });
 
 describe('parseDayPlanRequest', () => {
@@ -158,5 +159,18 @@ describe('parseDayPlanRequest', () => {
     };
 
     expect(parseDayPlanRequest(request)).toBeNull();
+  });
+
+  it.each([
+    ['not a list', 'g-1'],
+    ['holding something that is not text', [4]],
+    ['too long', Array.from({ length: 501 }, (_, index) => `g-${index}`)],
+  ])('rejects known place ids that are %s', (_name, knownPlaceIds) => {
+    expect(
+      parseDayPlanRequest({
+        ...buildRequest([buildStop('a'), buildStop('b')]),
+        knownPlaceIds,
+      }),
+    ).toBeNull();
   });
 });

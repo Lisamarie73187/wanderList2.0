@@ -4,15 +4,13 @@ import type { MapArea } from '../types/mapArea.ts';
 import { authorizedFetch } from './authorizedFetch.ts';
 import { getMockPlaces } from './mocks/exploreMocks.ts';
 import { IS_MOCK_APIS } from './mocks/isMockApis.ts';
+import { getGooglePhotoSrc } from '../utils/getGooglePhotoSrc.ts';
 
 const EXPLORE_URL = '/api/places/explore';
 
 interface ExploreResponse {
   places: ExplorePlace[];
 }
-
-const getPhotoSrc = (googlePlaceId: string): string =>
-  `/api/places/${googlePlaceId}/photo`;
 
 export const fetchExplorePlaces = async (
   query: string,
@@ -36,6 +34,6 @@ export const fetchExplorePlaces = async (
 
   return body.places.map((place) => ({
     ...place,
-    photoSrc: getPhotoSrc(place.googlePlaceId),
+    photoSrc: getGooglePhotoSrc(place.googlePlaceId),
   }));
 };

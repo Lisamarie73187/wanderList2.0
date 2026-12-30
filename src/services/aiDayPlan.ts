@@ -1,6 +1,10 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { AiError } from './aiCategories.ts';
-import { getOpenHoursTool, submitPlanTool } from './dayPlanTools.ts';
+import {
+  getOpenHoursTool,
+  searchPlacesTool,
+  submitPlanTool,
+} from './dayPlanTools.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_TOKENS = 1000;
@@ -48,7 +52,7 @@ export const sendPlanTurn = (
       model: MODEL,
       max_tokens: PLAN_TURN_MAX_TOKENS,
       system,
-      tools: [getOpenHoursTool, submitPlanTool],
+      tools: [getOpenHoursTool, searchPlacesTool, submitPlanTool],
       messages,
     },
     { signal },

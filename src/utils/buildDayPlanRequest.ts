@@ -7,6 +7,7 @@ export const buildDayPlanRequest = (
   day: number,
   startDate: string | null,
   fixedIds: string[],
+  tripPlaces: Place[],
 ): DayPlanRequest => ({
   weekday: (startDate && getTripDayWeekday(startDate, day)) || null,
   stops: places
@@ -23,4 +24,7 @@ export const buildDayPlanRequest = (
       lng,
     })),
   fixedIds,
+  knownPlaceIds: tripPlaces.flatMap(({ google_place_id }) =>
+    google_place_id ? [google_place_id] : [],
+  ),
 });

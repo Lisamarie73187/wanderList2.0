@@ -37,12 +37,15 @@ const ReviewStep = ({ planner, colorIndex }: DayPlanStepsProps) => (
   <DayPlanReview
     currentRows={planner.currentRows}
     suggestedRows={planner.planRows}
+    suggestionGroups={planner.suggestionGroups}
     reason={planner.reason}
+    applyText={planner.applyText}
     colorIndex={colorIndex}
     isStale={planner.isPlanStale}
     isApplying={planner.isApplying}
     hasApplyError={planner.hasApplyError}
     onApply={planner.apply}
+    onToggleSuggestion={planner.toggleSuggestion}
     onCancel={planner.close}
   />
 );

@@ -22,7 +22,7 @@ export const clearTextSearchCaches = () => {
   topPlaceCache.clear();
 };
 const FIELD_MASK =
-  'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.primaryType,places.primaryTypeDisplayName,places.editorialSummary';
+  'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.websiteUri,places.primaryType,places.primaryTypeDisplayName,places.editorialSummary';
 
 interface TextSearchResponse {
   places?: {
@@ -31,6 +31,8 @@ interface TextSearchResponse {
     formattedAddress?: string;
     location?: { latitude: number; longitude: number };
     rating?: number;
+    userRatingCount?: number;
+    websiteUri?: string;
     primaryType?: string;
     primaryTypeDisplayName?: { text: string };
     editorialSummary?: { text: string };
@@ -90,6 +92,8 @@ export const searchExplorePlaces = async ({
             name: place.displayName.text,
             address: place.formattedAddress ?? '',
             rating: place.rating ?? null,
+            reviewCount: place.userRatingCount ?? null,
+            website: place.websiteUri ?? null,
             primaryType: place.primaryType ?? null,
             placeType: place.primaryTypeDisplayName?.text ?? null,
             summary: place.editorialSummary?.text ?? null,

@@ -1,3 +1,4 @@
+import type { ExplorePlace } from './explorePlace.ts';
 import type { OpenStatus } from './openStatus.ts';
 
 export interface DayPlanStop {
@@ -15,6 +16,7 @@ export interface DayPlanRequest {
   weekday: string | null;
   stops: DayPlanStop[];
   fixedIds: string[];
+  knownPlaceIds: string[];
 }
 
 export interface DayPlanEntry {
@@ -22,10 +24,39 @@ export interface DayPlanEntry {
   time: string;
 }
 
+export interface PlanSuggestion {
+  place: ExplorePlace;
+  gap: string;
+  afterStopId: string;
+  reason: string;
+}
+
 export interface DayPlan {
   order: DayPlanEntry[];
   reason: string;
+  suggestions: PlanSuggestion[];
 }
+
+export interface SuggestionRow {
+  id: string;
+  name: string;
+  placeType: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  reason: string;
+  photoSrc: string;
+  website: string | null;
+  isChosen: boolean;
+}
+
+export interface SuggestionGroup {
+  gap: string;
+  rows: SuggestionRow[];
+}
+
+export type SuggestionsCheck =
+  | { isValid: true; suggestions: PlanSuggestion[] }
+  | { isValid: false; problem: string };
 
 export type DayPlanCheck =
   { isValid: true; plan: DayPlan } | { isValid: false; problem: string };
@@ -48,11 +79,12 @@ export interface DayPlanRow {
   timeLabel: string | null;
 }
 
-export type PlanStepKind = 'reading' | 'hours' | 'checking' | 'fixing';
+export type PlanStepKind =
+  'reading' | 'hours' | 'searching' | 'checking' | 'fixing';
 
 export interface PlanStep {
   kind: PlanStepKind;
-  stopName: string | null;
+  subject: string | null;
 }
 
 export type PlanStepListener = (step: PlanStep) => void;

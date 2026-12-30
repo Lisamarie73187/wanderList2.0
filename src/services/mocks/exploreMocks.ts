@@ -6,6 +6,7 @@ import type { CategoryTile } from '../../types/suggestionCategory.ts';
 const CATEGORIES_DELAY_MS = 1500;
 const PLACES_DELAY_MS = 1000;
 const REASONS_DELAY_MS = 3000;
+const MOCK_REVIEW_COUNT = 320;
 
 interface MockPlace {
   id: string;
@@ -138,6 +139,8 @@ const toResult = (place: MockPlace, area: MapArea): ExploreResult => ({
   name: place.name,
   address: '123 Main St, Sacramento, CA',
   rating: place.rating,
+  reviewCount: MOCK_REVIEW_COUNT,
+  website: null,
   primaryType: place.primaryType,
   placeType: place.placeType,
   summary: null,

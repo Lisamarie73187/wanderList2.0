@@ -1,4 +1,5 @@
 import type { DayGroup } from '../utils/groupPlacesByDay.ts';
+import type { DayPlanApplication } from './dayPlanAddition.ts';
 import type { MapPin } from './mapPin.ts';
 import type { NumberedPlace } from './place.ts';
 import type { PlaceUserFields } from './placeUserFields.ts';
@@ -24,6 +25,7 @@ export interface TripPlacesValue {
   commitMove: (move: PlaceMove | null) => void;
   cancelMove: () => void;
   reorderDay: (day: number, orderedIds: string[]) => Promise<boolean>;
+  applyDayPlan: (application: DayPlanApplication) => Promise<boolean>;
   detailsPlace: NumberedPlace | null;
   isEditing: boolean;
   editError: unknown;

@@ -10,6 +10,8 @@ const place = (id: string, name: string): ExploreResult => ({
   name,
   address: '1 Main St',
   rating: 4.5,
+  reviewCount: 320,
+  website: null,
   primaryType: 'restaurant',
   placeType: 'Restaurant',
   summary: null,

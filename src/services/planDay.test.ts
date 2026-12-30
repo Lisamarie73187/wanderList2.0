@@ -29,7 +29,7 @@ describe('planDay', () => {
     expect(create).toHaveBeenCalledTimes(1);
   });
 
-  it('sends the day prompt and both tools', async () => {
+  it('sends the day prompt and every tool', async () => {
     create.mockResolvedValue(submit(goodPlan));
 
     await planDay(request);
@@ -38,6 +38,7 @@ describe('planDay', () => {
 
     expect(sent.tools.map(({ name }: { name: string }) => name)).toEqual([
       'get_open_hours',
+      'search_places',
       'submit_plan',
     ]);
     expect(sent.system).toMatch(/Never invent/);

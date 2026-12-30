@@ -39,8 +39,8 @@ describe('planDay progress steps', () => {
     create.mockResolvedValue(submit(goodPlan));
 
     expect(await runWithSteps()).toEqual([
-      { kind: 'reading', stopName: null },
-      { kind: 'checking', stopName: null },
+      { kind: 'reading', subject: null },
+      { kind: 'checking', subject: null },
     ]);
   });
 
@@ -52,9 +52,9 @@ describe('planDay progress steps', () => {
       .mockResolvedValueOnce(submit(goodPlan, 't2'));
 
     expect(await runWithSteps()).toEqual([
-      { kind: 'reading', stopName: null },
-      { kind: 'hours', stopName: 'Red Hills Market' },
-      { kind: 'checking', stopName: null },
+      { kind: 'reading', subject: null },
+      { kind: 'hours', subject: 'Red Hills Market' },
+      { kind: 'checking', subject: null },
     ]);
   });
 
@@ -64,10 +64,10 @@ describe('planDay progress steps', () => {
       .mockResolvedValueOnce(submit(goodPlan, 't2'));
 
     expect(await runWithSteps()).toEqual([
-      { kind: 'reading', stopName: null },
-      { kind: 'checking', stopName: null },
-      { kind: 'fixing', stopName: null },
-      { kind: 'checking', stopName: null },
+      { kind: 'reading', subject: null },
+      { kind: 'checking', subject: null },
+      { kind: 'fixing', subject: null },
+      { kind: 'checking', subject: null },
     ]);
   });
 });

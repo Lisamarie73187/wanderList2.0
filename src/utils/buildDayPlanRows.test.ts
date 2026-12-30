@@ -13,6 +13,7 @@ describe('buildDayPlanRows', () => {
           { id: 'a', time: '13:00' },
         ],
         reason: 'Reason.',
+        suggestions: [],
       },
       places,
     );
@@ -37,7 +38,11 @@ describe('buildDayPlanRows', () => {
 
   it('skips a stop that is no longer on the day', () => {
     const rows = buildDayPlanRows(
-      { order: [{ id: 'gone', time: '09:00' }], reason: 'Reason.' },
+      {
+        order: [{ id: 'gone', time: '09:00' }],
+        reason: 'Reason.',
+        suggestions: [],
+      },
       places,
     );
 

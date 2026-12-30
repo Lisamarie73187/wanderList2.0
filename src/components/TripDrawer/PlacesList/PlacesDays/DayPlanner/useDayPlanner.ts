@@ -1,7 +1,10 @@
 import type { Place } from '../../../../../types/place.ts';
 import { buildCurrentDayRows } from '../../../../../utils/buildCurrentDayRows.ts';
+import { buildSuggestionGroups } from '../../../../../utils/buildSuggestionGroups.ts';
+import { formatApplyText } from '../../../../../utils/formatApplyText.ts';
 import { useDayPlanSetup } from './useDayPlanSetup.ts';
 import { usePlanDay } from './usePlanDay.ts';
+import { useSuggestionChoices } from './useSuggestionChoices.ts';
 
 export type DayPlanStep = 'setup' | 'planning' | 'error' | 'review';
 
@@ -12,6 +15,7 @@ export const useDayPlanner = (
 ) => {
   const planner = usePlanDay(places, day, startDate);
   const setup = useDayPlanSetup(places, day);
+  const choices = useSuggestionChoices();
   const stepChecks: [DayPlanStep, boolean][] = [
     ['setup', setup.isOpen],
     ['planning', planner.isPlanning],
@@ -22,6 +26,7 @@ export const useDayPlanner = (
 
   const start = () => {
     planner.dismiss();
+    choices.reset();
     setup.open();
   };
 
@@ -33,6 +38,7 @@ export const useDayPlanner = (
   const close = () => {
     setup.close();
     planner.dismiss();
+    choices.reset();
   };
 
   return {
@@ -47,12 +53,18 @@ export const useDayPlanner = (
     toggleFixed: setup.toggle,
     currentRows: buildCurrentDayRows(places, day),
     planRows: planner.planRows,
+    suggestionGroups: buildSuggestionGroups(
+      planner.plan?.suggestions ?? [],
+      choices.chosenIds,
+    ),
+    toggleSuggestion: choices.toggle,
     reason: planner.plan?.reason ?? '',
     failure: planner.failure,
     isPlanStale: planner.isPlanStale,
     isApplying: planner.isApplying,
     hasApplyError: planner.hasApplyError,
-    apply: planner.apply,
+    applyText: formatApplyText(choices.chosenIds.length),
+    apply: () => planner.apply(choices.chosenIds),
   };
 };
 

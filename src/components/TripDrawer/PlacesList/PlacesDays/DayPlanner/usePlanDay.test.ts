@@ -12,7 +12,11 @@ const { reorderDay, tripState } = vi.hoisted(() => ({
 }));
 
 vi.mock('../../../../../hooks/useTripPlaces.ts', () => ({
-  useTripPlaces: () => ({ reorderDay, isSaving: tripState.isSaving }),
+  useTripPlaces: () => ({
+    reorderDay,
+    isSaving: tripState.isSaving,
+    settledDays: [],
+  }),
 }));
 vi.mock('../../../../../services/dayPlan.ts', () => ({
   fetchDayPlan: vi.fn(),
@@ -29,6 +33,7 @@ const plan = {
     { id: 'a', time: '11:00' },
   ],
   reason: 'Starts at b and ends at a.',
+  suggestions: [],
 };
 
 const render = (day = 1) =>

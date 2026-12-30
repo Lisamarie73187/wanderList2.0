@@ -31,8 +31,8 @@ describe('POST /api/suggestions/plan', () => {
 
   it('streams the steps, then the plan', async () => {
     vi.mocked(planDay).mockImplementation(async (_request, onStep) => {
-      onStep?.({ kind: 'reading', stopName: null });
-      onStep?.({ kind: 'hours', stopName: 'Red Hills Market' });
+      onStep?.({ kind: 'reading', subject: null });
+      onStep?.({ kind: 'hours', subject: 'Red Hills Market' });
 
       return goodPlan;
     });
@@ -42,8 +42,8 @@ describe('POST /api/suggestions/plan', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toBe('application/x-ndjson');
     expect(await readLines(response)).toEqual([
-      { type: 'step', step: { kind: 'reading', stopName: null } },
-      { type: 'step', step: { kind: 'hours', stopName: 'Red Hills Market' } },
+      { type: 'step', step: { kind: 'reading', subject: null } },
+      { type: 'step', step: { kind: 'hours', subject: 'Red Hills Market' } },
       { type: 'plan', plan: goodPlan },
     ]);
     expect(planDay).toHaveBeenCalledWith(

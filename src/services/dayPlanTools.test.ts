@@ -16,12 +16,17 @@ describe('submitPlanTool', () => {
     expect(SUBMIT_PLAN_TOOL_NAME).toBe('submit_plan');
   });
 
-  it('asks for an order and a reason, and nothing else', () => {
-    expect(submitPlanTool.input_schema.required).toEqual(['order', 'reason']);
+  it('asks for an order, a reason and suggestions, and nothing else', () => {
+    expect(submitPlanTool.input_schema.required).toEqual([
+      'order',
+      'reason',
+      'suggestions',
+    ]);
     expect(submitPlanTool.input_schema.additionalProperties).toBe(false);
     expect(Object.keys(submitPlanTool.input_schema.properties ?? {})).toEqual([
       'order',
       'reason',
+      'suggestions',
     ]);
   });
 

@@ -19,6 +19,7 @@ export const request: DayPlanRequest = {
   weekday: 'Tuesday',
   stops: [buildStop('a', 'Bar Hill Trail'), buildStop('b', 'Red Hills Market')],
   fixedIds: [],
+  knownPlaceIds: [],
 };
 
 export const requestWithHours: DayPlanRequest = {
@@ -28,6 +29,7 @@ export const requestWithHours: DayPlanRequest = {
     buildStop('b', 'Red Hills Market', 'Tuesday: 11:00 AM – 2:00 PM'),
   ],
   fixedIds: [],
+  knownPlaceIds: [],
 };
 
 export const goodPlan = {
@@ -36,6 +38,7 @@ export const goodPlan = {
     { id: 'b', time: '12:30' },
   ],
   reason: 'Starts with the trail, then lunch at the market.',
+  suggestions: [],
 };
 
 export const badPlan = { ...goodPlan, order: [goodPlan.order[0]] };

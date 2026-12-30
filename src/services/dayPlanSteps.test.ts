@@ -18,19 +18,31 @@ describe('getPlanStep', () => {
         call('get_open_hours', { stop_id: 'b', time: '11:30' }),
         request,
       ),
-    ).toEqual({ kind: 'hours', stopName: 'Red Hills Market' });
+    ).toEqual({ kind: 'hours', subject: 'Red Hills Market' });
   });
 
   it('leaves the stop out when the hours input is not valid', () => {
     expect(
       getPlanStep(call('get_open_hours', { stop_id: 'zzz' }), request),
-    ).toEqual({ kind: 'hours', stopName: null });
+    ).toEqual({ kind: 'hours', subject: null });
+  });
+
+  it('shows the phrase Claude searches for', () => {
+    expect(
+      getPlanStep(call('search_places', { query: ' lunch ' }), request),
+    ).toEqual({ kind: 'searching', subject: 'lunch' });
+  });
+
+  it('leaves the phrase out when it is not a valid search', () => {
+    expect(
+      getPlanStep(call('search_places', { query: 'x'.repeat(61) }), request),
+    ).toEqual({ kind: 'searching', subject: null });
   });
 
   it('reports checking when Claude submits a plan', () => {
     expect(getPlanStep(call('submit_plan', {}), request)).toEqual({
       kind: 'checking',
-      stopName: null,
+      subject: null,
     });
   });
 
