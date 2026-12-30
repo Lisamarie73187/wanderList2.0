@@ -6,6 +6,14 @@ import { createPlace } from '../../../../../test/createPlace.ts';
 import { createQueryWrapper } from '../../../../../test/createQueryWrapper.tsx';
 import { usePlanDay } from './usePlanDay.ts';
 
+const { reorderDay, tripState } = vi.hoisted(() => ({
+  reorderDay: vi.fn(),
+  tripState: { isSaving: false },
+}));
+
+vi.mock('../../../../../hooks/useTripPlaces.ts', () => ({
+  useTripPlaces: () => ({ reorderDay, isSaving: tripState.isSaving }),
+}));
 vi.mock('../../../../../services/dayPlan.ts', () => ({
   fetchDayPlan: vi.fn(),
 }));
@@ -30,6 +38,8 @@ const render = (day = 1) =>
 
 beforeEach(() => {
   vi.resetAllMocks();
+  reorderDay.mockResolvedValue(true);
+  tripState.isSaving = false;
 });
 
 describe('usePlanDay', () => {
@@ -97,5 +107,76 @@ describe('usePlanDay', () => {
   it('can only plan a day with at least two stops', () => {
     expect(render(1).result.current.canPlan).toBe(true);
     expect(render(2).result.current.canPlan).toBe(false);
+  });
+
+  it('saves the plan’s order for that day and closes the preview', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
+    const { result } = render();
+
+    act(() => result.current.planDay());
+    await waitFor(() => expect(result.current.plan).toEqual(plan));
+    await act(() => result.current.apply());
+
+    expect(reorderDay).toHaveBeenCalledWith(1, ['b', 'a']);
+    await waitFor(() => expect(result.current.plan).toBeNull());
+  });
+
+  it('keeps the plan and flags the error when saving fails', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
+    reorderDay.mockResolvedValue(false);
+    const { result } = render();
+
+    act(() => result.current.planDay());
+    await waitFor(() => expect(result.current.plan).toEqual(plan));
+    await act(() => result.current.apply());
+
+    expect(result.current.plan).toEqual(plan);
+    expect(result.current.hasApplyError).toBe(true);
+
+    act(() => result.current.dismiss());
+
+    expect(result.current.hasApplyError).toBe(false);
+  });
+
+  it('does not apply while another save is running', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
+    tripState.isSaving = true;
+    const { result } = render();
+
+    act(() => result.current.planDay());
+    await waitFor(() => expect(result.current.plan).toEqual(plan));
+    await act(() => result.current.apply());
+
+    expect(result.current.isApplying).toBe(true);
+    expect(reorderDay).not.toHaveBeenCalled();
+  });
+
+  it('saves nothing when there is no plan to apply', async () => {
+    const { result } = render();
+
+    await act(() => result.current.apply());
+
+    expect(reorderDay).not.toHaveBeenCalled();
+  });
+
+  it('marks the plan stale and will not apply it once the day changes', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
+    const { result, rerender } = renderHook(
+      ({ dayPlaces }) => usePlanDay(dayPlaces, 1, '2026-12-28'),
+      {
+        initialProps: { dayPlaces: places },
+        wrapper: createQueryWrapper(),
+      },
+    );
+
+    act(() => result.current.planDay());
+    await waitFor(() => expect(result.current.plan).toEqual(plan));
+    expect(result.current.isPlanStale).toBe(false);
+
+    rerender({ dayPlaces: [...places, createPlace('d', 1, 2)] });
+    await act(() => result.current.apply());
+
+    expect(result.current.isPlanStale).toBe(true);
+    expect(reorderDay).not.toHaveBeenCalled();
   });
 });

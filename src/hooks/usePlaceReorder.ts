@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { updatePlacePositions } from '../services/places.ts';
 import type { Place } from '../types/place.ts';
 import type { PlaceMove } from '../types/placeMove.ts';
+import { applyDayOrder } from '../utils/applyDayOrder.ts';
 import { compactDays } from '../utils/compactDays.ts';
 import { getChangedPlaces } from '../utils/getChangedPlaces.ts';
 import { movePlace } from '../utils/movePlace.ts';
@@ -38,22 +39,32 @@ export const usePlaceReorder = (
 
   const cancelMove = () => setDraftPlaces(null);
 
+  const saveOrder = async (reordered: Place[]): Promise<boolean> => {
+    const changedPlaces = getChangedPlaces(places, reordered);
+
+    if (changedPlaces.length === 0) {
+      return true;
+    }
+
+    saveMutation.reset();
+
+    return saveMutation
+      .mutateAsync({ reordered, changedPlaces })
+      .then(() => true)
+      .catch(() => false);
+  };
+
   const commitMove = (move: PlaceMove | null) => {
     const moved = move
       ? movePlace(draftPlaces ?? places, move)
       : (draftPlaces ?? places);
-    const reordered = compactDays(moved);
-    const changedPlaces = getChangedPlaces(places, reordered);
 
     setDraftPlaces(null);
-
-    if (changedPlaces.length === 0) {
-      return;
-    }
-
-    saveMutation.reset();
-    saveMutation.mutate({ reordered, changedPlaces });
+    void saveOrder(compactDays(moved));
   };
+
+  const reorderDay = (day: number, orderedIds: string[]) =>
+    saveOrder(applyDayOrder(places, day, orderedIds));
 
   return {
     draftPlaces,
@@ -62,5 +73,6 @@ export const usePlaceReorder = (
     previewMove,
     commitMove,
     cancelMove,
+    reorderDay,
   };
 };

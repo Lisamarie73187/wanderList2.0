@@ -23,6 +23,7 @@ export interface TripPlacesValue {
   previewMove: (move: PlaceMove) => void;
   commitMove: (move: PlaceMove | null) => void;
   cancelMove: () => void;
+  reorderDay: (day: number, orderedIds: string[]) => Promise<boolean>;
   detailsPlace: NumberedPlace | null;
   isEditing: boolean;
   editError: unknown;

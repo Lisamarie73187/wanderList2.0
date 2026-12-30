@@ -60,6 +60,41 @@ describe('usePlaceReorder', () => {
     expect(setPlaces).toHaveBeenLastCalledWith(places);
   });
 
+  it('saves a whole day in a new order', async () => {
+    const setPlaces = vi.fn();
+
+    vi.mocked(updatePlacePositions).mockResolvedValue();
+
+    const { result } = renderHook(() => usePlaceReorder(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
+
+    await act(() => result.current.reorderDay(1, ['b', 'a']));
+
+    await waitFor(() => expect(updatePlacePositions).toHaveBeenCalledTimes(1));
+
+    const saved = vi.mocked(updatePlacePositions).mock.calls[0][0];
+
+    expect(
+      saved.map(({ id, order_index }) => [id, order_index]).toSorted(),
+    ).toEqual([
+      ['a', 1],
+      ['b', 0],
+    ]);
+  });
+
+  it('saves nothing when the day order does not match the day’s stops', async () => {
+    const setPlaces = vi.fn();
+    const { result } = renderHook(() => usePlaceReorder(places, setPlaces), {
+      wrapper: createQueryWrapper(),
+    });
+
+    await act(() => result.current.reorderDay(1, ['b', 'c']));
+
+    expect(updatePlacePositions).not.toHaveBeenCalled();
+    expect(setPlaces).not.toHaveBeenCalled();
+  });
+
   it('does nothing when the card is dropped where it started', () => {
     const setPlaces = vi.fn();
     const { result } = renderHook(() => usePlaceReorder(places, setPlaces), {

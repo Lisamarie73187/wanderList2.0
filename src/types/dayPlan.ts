@@ -38,3 +38,10 @@ export interface OpenHoursAnswer {
 export type OpenHoursInputCheck =
   | { isValid: true; stop: DayPlanStop; minutes: number }
   | { isValid: false; problem: string };
+
+export interface DayPlanRow {
+  id: string;
+  number: number;
+  name: string;
+  timeLabel: string;
+}

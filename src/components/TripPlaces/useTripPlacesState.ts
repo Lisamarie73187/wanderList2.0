@@ -95,6 +95,7 @@ export const useTripPlacesState = (tripId: string): TripPlacesValue => {
     previewMove: reorder.previewMove,
     commitMove: reorder.commitMove,
     cancelMove: reorder.cancelMove,
+    reorderDay: reorder.reorderDay,
     detailsPlace,
     isEditing: edits.isWorking,
     editError: edits.editError,

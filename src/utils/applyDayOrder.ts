@@ -1,9 +1,5 @@
 import type { Place } from '../types/place.ts';
-
-const hasSameIds = (dayIds: string[], orderedIds: string[]): boolean =>
-  dayIds.length === orderedIds.length &&
-  new Set(orderedIds).size === orderedIds.length &&
-  dayIds.every((id) => orderedIds.includes(id));
+import { hasSameIds } from './hasSameIds.ts';
 
 export const applyDayOrder = (
   places: Place[],
