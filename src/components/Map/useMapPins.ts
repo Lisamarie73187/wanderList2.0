@@ -1,6 +1,7 @@
 import mapboxgl from 'mapbox-gl';
 import { useEffect, useRef, type RefObject } from 'react';
 import type { MapPin } from '../../types/mapPin.ts';
+import { isNewPinSet } from '../../utils/isNewPinSet.ts';
 import {
   FIT_MAX_ZOOM,
   FIT_PADDING,
@@ -24,6 +25,7 @@ export const useMapPins = ({
   onSelectPin,
 }: UseMapPinsOptions) => {
   const elementsRef = useRef(new globalThis.Map<string, HTMLElement>());
+  const fittedIdsRef = useRef<ReadonlySet<string>>(new Set());
   const selectedPin = pins.find((pin) => pin.id === selectedPlaceId);
   const selectedLng = selectedPin?.lng;
   const selectedLat = selectedPin?.lat;
@@ -48,9 +50,13 @@ export const useMapPins = ({
         .addTo(map);
     });
 
-    if (pins.length) {
+    const pinIds = pins.map(({ id }) => id);
+
+    if (isNewPinSet(fittedIdsRef.current, pinIds)) {
       map.fitBounds(bounds, { padding: FIT_PADDING, maxZoom: FIT_MAX_ZOOM });
     }
+
+    fittedIdsRef.current = new Set(pinIds);
 
     return () => {
       markers.forEach((marker) => marker.remove());

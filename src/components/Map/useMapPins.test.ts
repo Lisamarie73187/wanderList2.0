@@ -96,4 +96,22 @@ describe('useMapPins selection', () => {
 
     expect(map.fitBounds).toHaveBeenCalled();
   });
+
+  it('keeps the view when a place is added to the trip', () => {
+    const map = createMap(true, 6);
+    const { rerender } = renderHook(
+      ({ pins }) =>
+        useMapPins({
+          mapRef: { current: map as unknown as MapboxMap },
+          pins,
+          selectedPlaceId: null,
+          onSelectPin: vi.fn(),
+        }),
+      { initialProps: { pins: [pin] } },
+    );
+
+    rerender({ pins: [pin, { ...pin, id: 'p2', number: 2 }] });
+
+    expect(map.fitBounds).toHaveBeenCalledTimes(1);
+  });
 });
