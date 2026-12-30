@@ -1,5 +1,7 @@
-import { PrimaryButton } from '../../ui/index.ts';
+import { PrimaryButton } from '../../../ui/index.ts';
 import './SearchHereButton.css';
+
+const SEARCH_AREA_TEXT = 'Search this area';
 
 interface SearchHereButtonProps {
   isLoading: boolean;
@@ -12,7 +14,7 @@ export const SearchHereButton = ({
 }: SearchHereButtonProps) => (
   <div className="search-here-button">
     <PrimaryButton
-      text="Explore here"
+      text={SEARCH_AREA_TEXT}
       size="sm"
       onClick={onClick}
       isLoading={isLoading}

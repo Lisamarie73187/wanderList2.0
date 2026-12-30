@@ -3,7 +3,6 @@
 import { AddPlaceModal } from '../AddPlace/AddPlaceModal/index.tsx';
 import { Body, ChevronIcon } from '../ui/index.ts';
 import './AiSuggestions.css';
-import { SearchHereButton } from './SearchHereButton/index.tsx';
 import { SuggestionsPanel } from './SuggestionsPanel/index.tsx';
 import { useExploreAdd } from './useExploreAdd.ts';
 import type { ExploreMap } from './useExploreMap.ts';
@@ -62,15 +61,12 @@ export const AiSuggestions = ({ exploreMap }: AiSuggestionsProps) => {
             status={status}
             onSearch={search}
             onRetry={retry}
+            hasMoved={searchHere.hasMoved}
+            isSearchingHere={searchHere.isLoading}
+            onSearchHere={searchHere.searchHere}
           />
         )}
       </section>
-      {isOpen && canSearch && searchHere.hasMoved && (
-        <SearchHereButton
-          isLoading={searchHere.isLoading}
-          onClick={searchHere.searchHere}
-        />
-      )}
       <AddPlaceModal
         key={add.suggestion?.googlePlaceId ?? 'closed'}
         suggestion={add.suggestion}

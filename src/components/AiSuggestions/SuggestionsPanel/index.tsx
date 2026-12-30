@@ -3,6 +3,7 @@ import type { CategoryTile } from '../../../types/suggestionCategory.ts';
 import type { SuggestionsStatus } from '../useAiSuggestions.ts';
 import type { useExplorePlaces } from '../useExplorePlaces.ts';
 import { ExploreResults } from './ExploreResults/index.tsx';
+import { SearchHereButton } from './SearchHereButton/index.tsx';
 import { ExploreToolbar } from './ExploreToolbar/index.tsx';
 import { SuggestionsBody } from './SuggestionsBody/index.tsx';
 import './SuggestionsPanel.css';
@@ -18,6 +19,9 @@ interface SuggestionsPanelProps {
   status: SuggestionsStatus;
   onSearch: () => void;
   onRetry: () => void;
+  hasMoved: boolean;
+  isSearchingHere: boolean;
+  onSearchHere: () => void;
 }
 
 export const SuggestionsPanel = ({
@@ -31,8 +35,14 @@ export const SuggestionsPanel = ({
   status,
   onSearch,
   onRetry,
+  hasMoved,
+  isSearchingHere,
+  onSearchHere,
 }: SuggestionsPanelProps) => (
   <div className="suggestions-panel" id={id}>
+    {hasMoved && (
+      <SearchHereButton isLoading={isSearchingHere} onClick={onSearchHere} />
+    )}
     {explore.isActive ? (
       <ExploreResults
         places={explore.places}
