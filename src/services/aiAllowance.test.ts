@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { spendAiPoints } from './aiAllowance.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getDailyAiPoints, spendAiPoints } from './aiAllowance.ts';
 import { getSupabaseForUser } from './supabase.ts';
 
 const rpc = vi.fn();
@@ -72,4 +72,40 @@ describe('spendAiPoints', () => {
       'The AI allowance could not be checked.',
     );
   });
+});
+
+describe('getDailyAiPoints', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('gives accounts 20 points and guests 10 by default', () => {
+    vi.stubEnv('AI_DAILY_POINTS', '');
+
+    expect(getDailyAiPoints('account')).toBe(20);
+    expect(getDailyAiPoints('guest')).toBe(10);
+  });
+
+  it('uses AI_DAILY_POINTS for accounts and half of it for guests', () => {
+    vi.stubEnv('AI_DAILY_POINTS', '200');
+
+    expect(getDailyAiPoints('account')).toBe(200);
+    expect(getDailyAiPoints('guest')).toBe(100);
+  });
+
+  it('never goes below the cost of one plan, for guests too', () => {
+    vi.stubEnv('AI_DAILY_POINTS', '6');
+
+    expect(getDailyAiPoints('account')).toBe(6);
+    expect(getDailyAiPoints('guest')).toBe(5);
+  });
+
+  it.each(['0', '-5', '12.5', 'lots'])(
+    'falls back to the default for %s',
+    (value) => {
+      vi.stubEnv('AI_DAILY_POINTS', value);
+
+      expect(getDailyAiPoints('account')).toBe(20);
+    },
+  );
 });
