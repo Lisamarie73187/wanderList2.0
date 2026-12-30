@@ -41,6 +41,7 @@ export const useDayPlanner = (
     start,
     runPlan,
     close,
+    progressText: planner.progressText,
     setupRows: setup.rows,
     canRunPlan: setup.canRun,
     toggleFixed: setup.toggle,

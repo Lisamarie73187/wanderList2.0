@@ -8,6 +8,12 @@ import { POST } from './route.ts';
 vi.mock('../../_lib/guard.ts', () => ({ guardAi: vi.fn() }));
 vi.mock('../../../../services/planDay.ts', () => ({ planDay: vi.fn() }));
 
+const readLines = async (response: Response): Promise<unknown[]> =>
+  (await response.text())
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+
 const post = (body: unknown) =>
   POST(
     new Request('http://localhost/api/suggestions/plan', {
@@ -23,12 +29,28 @@ describe('POST /api/suggestions/plan', () => {
     vi.mocked(planDay).mockResolvedValue(goodPlan);
   });
 
-  it('returns the plan for the day', async () => {
+  it('streams the steps, then the plan', async () => {
+    vi.mocked(planDay).mockImplementation(async (_request, onStep) => {
+      onStep?.({ kind: 'reading', stopName: null });
+      onStep?.({ kind: 'hours', stopName: 'Red Hills Market' });
+
+      return goodPlan;
+    });
+
     const response = await post(request);
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ plan: goodPlan });
-    expect(planDay).toHaveBeenCalledWith(request);
+    expect(response.headers.get('Content-Type')).toBe('application/x-ndjson');
+    expect(await readLines(response)).toEqual([
+      { type: 'step', step: { kind: 'reading', stopName: null } },
+      { type: 'step', step: { kind: 'hours', stopName: 'Red Hills Market' } },
+      { type: 'plan', plan: goodPlan },
+    ]);
+    expect(planDay).toHaveBeenCalledWith(
+      request,
+      expect.any(Function),
+      expect.any(AbortSignal),
+    );
   });
 
   it('charges the day plan against the AI allowance', async () => {
@@ -46,7 +68,11 @@ describe('POST /api/suggestions/plan', () => {
   it('passes only the fields it knows about to the planner', async () => {
     await post({ ...request, extra: 'x' });
 
-    expect(planDay).toHaveBeenCalledWith(request);
+    expect(planDay).toHaveBeenCalledWith(
+      request,
+      expect.any(Function),
+      expect.any(AbortSignal),
+    );
   });
 
   it.each([
@@ -77,27 +103,20 @@ describe('POST /api/suggestions/plan', () => {
     expect(planDay).not.toHaveBeenCalled();
   });
 
-  it('answers 502 when the planner fails', async () => {
-    vi.mocked(planDay).mockRejectedValue(
-      new AiError('The plan took too long.', 'upstream'),
-    );
+  it.each([
+    ['the planner fails', new AiError('The plan took too long.', 'upstream')],
+    ['the API key is not set', new AiError('No key.', 'config')],
+  ])('ends the stream with an error line when %s', async (_name, error) => {
+    vi.mocked(planDay).mockRejectedValue(error);
 
-    expect((await post(request)).status).toBe(502);
-  });
-
-  it('answers 500 when the API key is not set', async () => {
-    vi.mocked(planDay).mockRejectedValue(
-      new AiError('ANTHROPIC_API_KEY is not set.', 'config'),
-    );
-
-    expect((await post(request)).status).toBe(500);
+    expect(await readLines(await post(request))).toEqual([{ type: 'error' }]);
   });
 
   it('never sends the raw error text to the browser', async () => {
     vi.mocked(planDay).mockRejectedValue(new Error('secret upstream detail'));
 
-    const response = await post(request);
+    const text = await (await post(request)).text();
 
-    expect(await response.text()).toBe('');
+    expect(text).not.toContain('secret');
   });
 });

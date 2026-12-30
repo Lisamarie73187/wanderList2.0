@@ -2,10 +2,11 @@ import type {
   DayPlan,
   DayPlanRequest,
   DayPlanStop,
+  PlanStepListener,
 } from '../../types/dayPlan.ts';
 import { formatHhmm } from '../../utils/formatHhmm.ts';
 
-const PLAN_DELAY_MS = 2500;
+const STEP_DELAY_MS = 800;
 const FIRST_STOP_MINUTES = 9 * 60;
 const MINUTES_BETWEEN_STOPS = 60;
 
@@ -25,11 +26,16 @@ const reverseMovableStops = (
   );
 };
 
-export const getMockDayPlan = async ({
-  stops,
-  fixedIds,
-}: DayPlanRequest): Promise<DayPlan> => {
-  await wait(PLAN_DELAY_MS);
+export const getMockDayPlan = async (
+  { stops, fixedIds }: DayPlanRequest,
+  onStep: PlanStepListener = () => {},
+): Promise<DayPlan> => {
+  onStep({ kind: 'reading', stopName: null });
+  await wait(STEP_DELAY_MS);
+  onStep({ kind: 'hours', stopName: stops[0].name });
+  await wait(STEP_DELAY_MS);
+  onStep({ kind: 'checking', stopName: null });
+  await wait(STEP_DELAY_MS);
 
   const reversed = reverseMovableStops(stops, fixedIds);
   const first = reversed[0];

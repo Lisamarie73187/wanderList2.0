@@ -21,6 +21,10 @@ const SetupStep = ({ planner, colorIndex }: DayPlanStepsProps) => (
   />
 );
 
+const PlanningStep = ({ planner }: DayPlanStepsProps) => (
+  <DayPlanLoading text={planner.progressText} />
+);
+
 const ErrorStep = ({ planner }: DayPlanStepsProps) => {
   if (!planner.failure) {
     return null;
@@ -48,7 +52,7 @@ const STEP_SCREENS: Record<
   (props: DayPlanStepsProps) => ReactNode
 > = {
   setup: SetupStep,
-  planning: DayPlanLoading,
+  planning: PlanningStep,
   error: ErrorStep,
   review: ReviewStep,
 };

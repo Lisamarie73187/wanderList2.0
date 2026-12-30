@@ -2,15 +2,19 @@ import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTripPlaces } from '../../../../../hooks/useTripPlaces.ts';
 import { getAiFailure } from '../../../../../services/aiRequestError.ts';
-import { fetchDayPlan } from '../../../../../services/dayPlan.ts';
+import type { PlanStep } from '../../../../../types/dayPlan.ts';
 import type { Place } from '../../../../../types/place.ts';
 import { buildDayPlanRequest } from '../../../../../utils/buildDayPlanRequest.ts';
 import { hasSameIds } from '../../../../../utils/hasSameIds.ts';
 import { buildDayPlanRows } from '../../../../../utils/buildDayPlanRows.ts';
+import { describePlanStep } from '../../../../../utils/describePlanStep.ts';
 import {
   MAX_PLAN_STOPS,
   MIN_PLAN_STOPS,
 } from '../../../../../utils/parseDayPlanRequest.ts';
+import { useDayPlanFetch } from './useDayPlanFetch.ts';
+
+const FIRST_STEP: PlanStep = { kind: 'reading', stopName: null };
 
 export const usePlanDay = (
   places: Place[],
@@ -19,9 +23,11 @@ export const usePlanDay = (
 ) => {
   const { reorderDay, isSaving } = useTripPlaces();
   const [hasApplyError, setHasApplyError] = useState(false);
+  const [step, setStep] = useState<PlanStep>(FIRST_STEP);
+  const { fetchPlan, cancel } = useDayPlanFetch();
   const planMutation = useMutation({
     mutationFn: (fixedIds: string[]) =>
-      fetchDayPlan(buildDayPlanRequest(places, day, startDate, fixedIds)),
+      fetchPlan(buildDayPlanRequest(places, day, startDate, fixedIds), setStep),
   });
   const dayIds = places
     .filter((place) => place.day === day)
@@ -48,10 +54,12 @@ export const usePlanDay = (
 
   const planDay = (fixedIds: string[]) => {
     setHasApplyError(false);
+    setStep(FIRST_STEP);
     planMutation.mutate(fixedIds);
   };
 
   const dismiss = () => {
+    cancel();
     setHasApplyError(false);
     planMutation.reset();
   };
@@ -61,6 +69,7 @@ export const usePlanDay = (
     plan,
     planRows: plan ? buildDayPlanRows(plan, places) : [],
     isPlanning: planMutation.isPending,
+    progressText: describePlanStep(step),
     failure: getAiFailure(planMutation.error),
     isPlanStale,
     isApplying: isSaving,

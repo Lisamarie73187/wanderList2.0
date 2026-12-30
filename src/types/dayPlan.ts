@@ -47,3 +47,17 @@ export interface DayPlanRow {
   photoSrc: string | null;
   timeLabel: string | null;
 }
+
+export type PlanStepKind = 'reading' | 'hours' | 'checking' | 'fixing';
+
+export interface PlanStep {
+  kind: PlanStepKind;
+  stopName: string | null;
+}
+
+export type PlanStepListener = (step: PlanStep) => void;
+
+export type PlanStreamEvent =
+  | { type: 'step'; step: PlanStep }
+  | { type: 'plan'; plan: DayPlan }
+  | { type: 'error' };

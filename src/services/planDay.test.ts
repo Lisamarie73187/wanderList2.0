@@ -132,6 +132,27 @@ describe('planDay', () => {
     await outcome;
   });
 
+  it('stops calling Claude when the browser goes away', async () => {
+    const browser = new AbortController();
+
+    create.mockImplementation(
+      (_body, options: { signal: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          options.signal.addEventListener('abort', () =>
+            reject(new Error('aborted')),
+          );
+        }),
+    );
+
+    const outcome = expect(
+      planDay(request, undefined, browser.signal),
+    ).rejects.toThrow(AiError);
+
+    browser.abort();
+    await outcome;
+    expect(create).toHaveBeenCalledTimes(1);
+  });
+
   it('leaves no timer running after a plan is returned', async () => {
     vi.useFakeTimers();
     create.mockResolvedValue(submit(goodPlan));

@@ -86,13 +86,19 @@ describe('DayPlanner', () => {
     expect(fetchDayPlan).not.toHaveBeenCalled();
   });
 
-  it('shows that it is planning after Plan it is pressed', async () => {
-    vi.mocked(fetchDayPlan).mockReturnValue(new Promise(() => {}));
+  it('shows each planning step as it is reported', async () => {
+    vi.mocked(fetchDayPlan).mockImplementation((_request, onStep) => {
+      onStep?.({ kind: 'hours', stopName: 'place-1' });
+
+      return new Promise(() => {});
+    });
     renderPlanner(2);
 
     await startPlan();
 
-    expect(screen.getByRole('status').textContent).toBe('Planning your day…');
+    expect((await screen.findByRole('status')).textContent).toBe(
+      'Checking hours at place-1…',
+    );
   });
 
   it.each([

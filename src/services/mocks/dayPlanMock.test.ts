@@ -29,6 +29,18 @@ describe('getMockDayPlan', () => {
     expect(isDone).toBe(false);
   });
 
+  it('reports reading, an hours check and checking along the way', async () => {
+    const onStep = vi.fn();
+
+    await settle(getMockDayPlan(request, onStep));
+
+    expect(onStep.mock.calls.map(([step]) => step)).toEqual([
+      { kind: 'reading', stopName: null },
+      { kind: 'hours', stopName: 'Bar Hill Trail' },
+      { kind: 'checking', stopName: null },
+    ]);
+  });
+
   it('reverses the stops, one hour apart from 9:00', async () => {
     const plan = await settle(getMockDayPlan(request));
 

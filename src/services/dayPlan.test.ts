@@ -11,10 +11,24 @@ beforeEach(() => {
   vi.resetAllMocks();
 });
 
+const streamOf = (...chunks: string[]) =>
+  new Response(
+    new ReadableStream<Uint8Array>({
+      start(controller) {
+        const encoder = new TextEncoder();
+
+        chunks.forEach((chunk) => controller.enqueue(encoder.encode(chunk)));
+        controller.close();
+      },
+    }),
+  );
+
+const line = (event: unknown) => `${JSON.stringify(event)}\n`;
+
 describe('fetchDayPlan', () => {
   it('posts the day to the plan route and returns the plan', async () => {
     vi.mocked(authorizedFetch).mockResolvedValue(
-      Response.json({ plan: goodPlan }),
+      streamOf(line({ type: 'plan', plan: goodPlan })),
     );
 
     const plan = await fetchDayPlan(request);
@@ -22,9 +36,53 @@ describe('fetchDayPlan', () => {
 
     expect(url).toBe('/api/suggestions/plan');
     expect(init?.method).toBe('POST');
+    expect(init?.signal).toBeUndefined();
     expect(JSON.parse(String(init?.body))).toEqual(request);
     expect(plan).toEqual(goodPlan);
   });
+
+  it('passes each step along as it arrives, even split across chunks', async () => {
+    const onStep = vi.fn();
+    const steps = line({
+      type: 'step',
+      step: { kind: 'hours', stopName: 'Red Hills Market' },
+    });
+
+    vi.mocked(authorizedFetch).mockResolvedValue(
+      streamOf(
+        line({ type: 'step', step: { kind: 'reading', stopName: null } }),
+        steps.slice(0, 10),
+        steps.slice(10),
+        JSON.stringify({ type: 'plan', plan: goodPlan }),
+      ),
+    );
+
+    expect(await fetchDayPlan(request, onStep)).toEqual(goodPlan);
+    expect(onStep.mock.calls.map(([step]) => step)).toEqual([
+      { kind: 'reading', stopName: null },
+      { kind: 'hours', stopName: 'Red Hills Market' },
+    ]);
+  });
+
+  it.each([
+    ['an error line', () => streamOf(line({ type: 'error' }))],
+    [
+      'no plan line',
+      () =>
+        streamOf(
+          line({ type: 'step', step: { kind: 'reading', stopName: null } }),
+        ),
+    ],
+  ])(
+    'throws an AI request error when the stream ends with %s',
+    async (_name, respond) => {
+      vi.mocked(authorizedFetch).mockResolvedValue(respond());
+
+      await expect(fetchDayPlan(request)).rejects.toBeInstanceOf(
+        AiRequestError,
+      );
+    },
+  );
 
   it('says so when the daily allowance is spent', async () => {
     vi.mocked(authorizedFetch).mockResolvedValue(
