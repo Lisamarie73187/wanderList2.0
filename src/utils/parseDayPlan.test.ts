@@ -160,4 +160,39 @@ describe('parseDayPlan', () => {
 
     expect(check.isValid).toBe(true);
   });
+
+  describe('lodging', () => {
+    const lodgingStops = [
+      buildStop('hotel', 'Hood River Inn', 'Hotel'),
+      buildStop('a', 'Bar Hill Trail', 'Hiking area'),
+      buildStop('camp', 'Lost Lake Campground', 'Campground'),
+      buildStop('b', 'Red Hills Market', 'Restaurant'),
+    ];
+    const planFor = (ids: string[]) => ({
+      order: ids.map((id, index) => ({ id, time: `1${index}:00` })),
+      reason: 'Keeps the stays in place around the trail and market.',
+    });
+
+    it('accepts a plan that leaves lodging where it was', () => {
+      expect(
+        parseDayPlan(planFor(['hotel', 'a', 'camp', 'b']), lodgingStops)
+          .isValid,
+      ).toBe(true);
+    });
+
+    it.each([
+      [
+        ['a', 'hotel', 'camp', 'b'],
+        '"hotel" is lodging and must stay at position 1.',
+      ],
+      [
+        ['hotel', 'camp', 'a', 'b'],
+        '"camp" is lodging and must stay at position 3.',
+      ],
+    ])('rejects a plan that moves lodging', (ids, problem) => {
+      const check = parseDayPlan(planFor(ids), lodgingStops);
+
+      expect(check.isValid ? null : check.problem).toBe(problem);
+    });
+  });
 });

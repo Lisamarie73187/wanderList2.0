@@ -4,6 +4,7 @@ import type {
   DayPlanStop,
 } from '../types/dayPlan.ts';
 import { isGroundedText } from './isGroundedText.ts';
+import { isLodging } from './isLodging.ts';
 import { parseHhmm } from './parseHhmm.ts';
 
 const MIN_REASON_LENGTH = 8;
@@ -59,6 +60,20 @@ const findTimeProblem = (entries: DayPlanEntry[]): string | null => {
     : null;
 };
 
+const findLodgingProblem = (
+  orderIds: string[],
+  stops: DayPlanStop[],
+): string | null => {
+  const moved = stops.find(
+    ({ id, placeType }, index) =>
+      isLodging(placeType) && orderIds[index] !== id,
+  );
+
+  return moved
+    ? `"${moved.id}" is lodging and must stay at position ${stops.indexOf(moved) + 1}.`
+    : null;
+};
+
 const getReasonFacts = (stops: DayPlanStop[]): (string | null)[] =>
   stops.flatMap(({ name, address, placeType, summary }) => [
     name,
@@ -93,7 +108,12 @@ export const parseDayPlan = (
     findIdProblem(
       entries.map(({ id }) => id),
       stops.map(({ id }) => id),
-    ) ?? findTimeProblem(entries);
+    ) ??
+    findLodgingProblem(
+      entries.map(({ id }) => id),
+      stops,
+    ) ??
+    findTimeProblem(entries);
 
   if (problem) {
     return fail(problem);

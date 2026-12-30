@@ -83,4 +83,29 @@ describe('buildDayPlanPrompt', () => {
     expect(message).toMatch(/^Plan this day\.\n/);
     expect(message).not.toMatch(/It is a/);
   });
+
+  it('lists lodging stops as fixed, with their positions', () => {
+    const { message } = buildDayPlanPrompt({
+      ...request,
+      stops: [
+        { ...request.stops[0], id: 'hotel', placeType: 'Hotel' },
+        request.stops[1],
+        { ...request.stops[0], id: 'camp', placeType: 'Campground' },
+      ],
+    });
+
+    expect(message).toContain(
+      'Fixed stops (lodging, do not move): "hotel" stays at position 1; "camp" stays at position 3.',
+    );
+  });
+
+  it('leaves out the fixed stops line when there is no lodging', () => {
+    expect(buildDayPlanPrompt(request).message).not.toContain('Fixed stops');
+  });
+
+  it('tells Claude to keep fixed stops in place', () => {
+    expect(buildDayPlanPrompt(request).system).toContain(
+      'keep each fixed stop at exactly the same position',
+    );
+  });
 });
