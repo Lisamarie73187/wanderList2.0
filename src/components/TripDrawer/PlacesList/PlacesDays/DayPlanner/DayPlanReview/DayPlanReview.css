@@ -1,0 +1,14 @@
+.day-plan-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.day-plan-review__columns {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(calc(var(--space-16) * 4), 1fr)
+  );
+  gap: var(--space-4);
+}

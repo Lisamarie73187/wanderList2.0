@@ -1,55 +1,43 @@
+'use client';
+
 import type { DayGroup } from '../../../../../utils/groupPlacesByDay.ts';
-import { SecondaryButton } from '../../../../ui/index.ts';
+import { Modal, SecondaryButton } from '../../../../ui/index.ts';
 import { PLAN_DAY_TEXT } from './constants.ts';
-import { DayPlanError } from './DayPlanError/index.tsx';
-import { DayPlanPreview } from './DayPlanPreview/index.tsx';
-import { DayPlanLoading } from './DayPlanLoading/index.tsx';
-import { usePlanDay } from './usePlanDay.ts';
-import './DayPlanner.css';
+import { DayPlanSteps } from './DayPlanSteps/index.tsx';
+import { useDayPlanner, type DayPlanStep } from './useDayPlanner.ts';
 
 interface DayPlannerProps {
   day: DayGroup;
   startDate: string;
 }
 
+const STEP_TITLES: Record<DayPlanStep, string> = {
+  setup: 'Plan this day',
+  planning: 'Planning your day',
+  error: 'Plan this day',
+  review: 'Review your day plan',
+};
+
 export const DayPlanner = ({ day, startDate }: DayPlannerProps) => {
-  const {
-    planDay,
-    plan,
-    planRows,
-    isPlanStale,
-    isApplying,
-    hasApplyError,
-    isPlanning,
-    canPlan,
-    failure,
-    dismiss,
-    apply,
-  } = usePlanDay(day.places, day.day, startDate);
+  const planner = useDayPlanner(day.places, day.day, startDate);
+  const title = STEP_TITLES[planner.step ?? 'setup'];
 
   return (
-    <div className="day-planner">
+    <>
       <SecondaryButton
         text={PLAN_DAY_TEXT}
         size="sm"
-        onClick={planDay}
-        disabled={!canPlan}
-        isLoading={isPlanning}
+        onClick={planner.start}
+        disabled={!planner.canPlan}
       />
-      {isPlanning && <DayPlanLoading />}
-      {failure && <DayPlanError failure={failure} />}
-      {plan && (
-        <DayPlanPreview
-          rows={planRows}
-          reason={plan.reason}
-          colorIndex={day.colorIndex}
-          isStale={isPlanStale}
-          isApplying={isApplying}
-          hasApplyError={hasApplyError}
-          onApply={apply}
-          onDismiss={dismiss}
-        />
-      )}
-    </div>
+      <Modal
+        title={title}
+        size="lg"
+        isOpen={planner.step !== null}
+        onClose={planner.close}
+      >
+        <DayPlanSteps planner={planner} colorIndex={day.colorIndex} />
+      </Modal>
+    </>
   );
 };

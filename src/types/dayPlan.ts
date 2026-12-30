@@ -14,6 +14,7 @@ export interface DayPlanStop {
 export interface DayPlanRequest {
   weekday: string | null;
   stops: DayPlanStop[];
+  fixedIds: string[];
 }
 
 export interface DayPlanEntry {
@@ -43,5 +44,6 @@ export interface DayPlanRow {
   id: string;
   number: number;
   name: string;
-  timeLabel: string;
+  photoSrc: string | null;
+  timeLabel: string | null;
 }

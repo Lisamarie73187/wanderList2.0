@@ -20,7 +20,8 @@ export const usePlanDay = (
   const { reorderDay, isSaving } = useTripPlaces();
   const [hasApplyError, setHasApplyError] = useState(false);
   const planMutation = useMutation({
-    mutationFn: () => fetchDayPlan(buildDayPlanRequest(places, day, startDate)),
+    mutationFn: (fixedIds: string[]) =>
+      fetchDayPlan(buildDayPlanRequest(places, day, startDate, fixedIds)),
   });
   const dayIds = places
     .filter((place) => place.day === day)
@@ -45,9 +46,9 @@ export const usePlanDay = (
     }
   };
 
-  const planDay = () => {
+  const planDay = (fixedIds: string[]) => {
     setHasApplyError(false);
-    planMutation.mutate();
+    planMutation.mutate(fixedIds);
   };
 
   const dismiss = () => {

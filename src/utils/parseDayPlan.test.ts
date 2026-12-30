@@ -161,7 +161,8 @@ describe('parseDayPlan', () => {
     expect(check.isValid).toBe(true);
   });
 
-  describe('lodging', () => {
+  describe('fixed stops', () => {
+    const fixedIds = ['hotel', 'camp'];
     const lodgingStops = [
       buildStop('hotel', 'Hood River Inn', 'Hotel'),
       buildStop('a', 'Bar Hill Trail', 'Hiking area'),
@@ -173,26 +174,36 @@ describe('parseDayPlan', () => {
       reason: 'Keeps the stays in place around the trail and market.',
     });
 
-    it('accepts a plan that leaves lodging where it was', () => {
+    it('accepts a plan that leaves fixed stops where they were', () => {
       expect(
-        parseDayPlan(planFor(['hotel', 'a', 'camp', 'b']), lodgingStops)
-          .isValid,
+        parseDayPlan(
+          planFor(['hotel', 'a', 'camp', 'b']),
+          lodgingStops,
+          fixedIds,
+        ).isValid,
       ).toBe(true);
     });
 
     it.each([
       [
         ['a', 'hotel', 'camp', 'b'],
-        '"hotel" is lodging and must stay at position 1.',
+        '"hotel" is fixed and must stay at position 1.',
       ],
       [
         ['hotel', 'camp', 'a', 'b'],
-        '"camp" is lodging and must stay at position 3.',
+        '"camp" is fixed and must stay at position 3.',
       ],
-    ])('rejects a plan that moves lodging', (ids, problem) => {
-      const check = parseDayPlan(planFor(ids), lodgingStops);
+    ])('rejects a plan that moves a fixed stop', (ids, problem) => {
+      const check = parseDayPlan(planFor(ids), lodgingStops, fixedIds);
 
       expect(check.isValid ? null : check.problem).toBe(problem);
+    });
+
+    it('lets lodging move when it was not chosen to stay', () => {
+      expect(
+        parseDayPlan(planFor(['a', 'hotel', 'b', 'camp']), lodgingStops)
+          .isValid,
+      ).toBe(true);
     });
   });
 });

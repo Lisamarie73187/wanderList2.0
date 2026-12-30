@@ -55,19 +55,20 @@ describe('usePlanDay', () => {
     vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay(['b']));
 
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     const [request] = vi.mocked(fetchDayPlan).mock.calls[0];
     expect(request.weekday).toBe('Monday');
     expect(request.stops.map(({ id }) => id)).toEqual(['a', 'b']);
+    expect(request.fixedIds).toEqual(['b']);
   });
 
   it('shows that it is planning while the call runs', async () => {
     vi.mocked(fetchDayPlan).mockReturnValue(new Promise(() => {}));
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
 
     await waitFor(() => expect(result.current.isPlanning).toBe(true));
   });
@@ -78,7 +79,7 @@ describe('usePlanDay', () => {
     );
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
 
     await waitFor(() => expect(result.current.failure).toBe('allowance_spent'));
     expect(result.current.plan).toBeNull();
@@ -88,7 +89,7 @@ describe('usePlanDay', () => {
     vi.mocked(fetchDayPlan).mockRejectedValue(new TypeError('offline'));
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
 
     await waitFor(() => expect(result.current.failure).toBe('failed'));
   });
@@ -97,7 +98,7 @@ describe('usePlanDay', () => {
     vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     act(() => result.current.dismiss());
 
@@ -113,7 +114,7 @@ describe('usePlanDay', () => {
     vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     await act(() => result.current.apply());
 
@@ -126,7 +127,7 @@ describe('usePlanDay', () => {
     reorderDay.mockResolvedValue(false);
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     await act(() => result.current.apply());
 
@@ -143,7 +144,7 @@ describe('usePlanDay', () => {
     tripState.isSaving = true;
     const { result } = render();
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     await act(() => result.current.apply());
 
@@ -169,7 +170,7 @@ describe('usePlanDay', () => {
       },
     );
 
-    act(() => result.current.planDay());
+    act(() => result.current.planDay([]));
     await waitFor(() => expect(result.current.plan).toEqual(plan));
     expect(result.current.isPlanStale).toBe(false);
 

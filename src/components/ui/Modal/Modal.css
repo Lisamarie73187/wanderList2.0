@@ -8,6 +8,10 @@
   color: var(--color-text);
 }
 
+.modal[data-size='lg'] {
+  width: min(92vw, 48rem);
+}
+
 .modal:focus {
   outline: none;
 }

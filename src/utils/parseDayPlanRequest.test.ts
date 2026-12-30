@@ -16,6 +16,7 @@ const buildStop = (id: string, overrides: Record<string, unknown> = {}) => ({
 const buildRequest = (stops: unknown[], weekday: unknown = 'Monday') => ({
   weekday,
   stops,
+  fixedIds: [] as unknown,
 });
 
 describe('parseDayPlanRequest', () => {
@@ -126,4 +127,36 @@ describe('parseDayPlanRequest', () => {
       expect(parseDayPlanRequest(body)).toBeNull();
     },
   );
+
+  it('keeps the stops chosen to stay in place', () => {
+    const request = {
+      ...buildRequest([buildStop('a'), buildStop('b')]),
+      fixedIds: ['b'],
+    };
+
+    expect(parseDayPlanRequest(request)?.fixedIds).toEqual(['b']);
+  });
+
+  it('treats missing fixed stops as none', () => {
+    const { fixedIds: _fixedIds, ...request } = buildRequest([
+      buildStop('a'),
+      buildStop('b'),
+    ]);
+
+    expect(parseDayPlanRequest(request)?.fixedIds).toEqual([]);
+  });
+
+  it.each([
+    ['not a list', 'b'],
+    ['an id that is not a stop', ['c']],
+    ['a repeated id', ['a', 'a']],
+    ['an id that is not text', [1]],
+  ])('rejects fixed stops that are %s', (_name, fixedIds) => {
+    const request = {
+      ...buildRequest([buildStop('a'), buildStop('b')]),
+      fixedIds,
+    };
+
+    expect(parseDayPlanRequest(request)).toBeNull();
+  });
 });

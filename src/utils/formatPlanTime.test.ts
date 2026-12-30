@@ -3,12 +3,12 @@ import { formatPlanTime } from './formatPlanTime.ts';
 
 describe('formatPlanTime', () => {
   it.each([
-    ['09:30', 'around 9:30 am'],
-    ['09:00', 'around 9 am'],
-    ['00:15', 'around 12:15 am'],
-    ['12:00', 'around 12 pm'],
-    ['14:05', 'around 2:05 pm'],
-    ['23:45', 'around 11:45 pm'],
+    ['09:30', '9:30 AM'],
+    ['09:00', '9 AM'],
+    ['00:15', '12:15 AM'],
+    ['12:00', '12 PM'],
+    ['14:05', '2:05 PM'],
+    ['23:45', '11:45 PM'],
   ])('reads %s as %s', (time, label) => {
     expect(formatPlanTime(time)).toBe(label);
   });

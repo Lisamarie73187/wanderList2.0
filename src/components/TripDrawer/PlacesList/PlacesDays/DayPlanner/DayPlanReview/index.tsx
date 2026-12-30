@@ -3,62 +3,69 @@ import {
   Body,
   ErrorMessage,
   HorizontalContainer,
-  NumberBadge,
   PrimaryButton,
   SecondaryButton,
 } from '../../../../../ui/index.ts';
 import {
   APPLY_ERROR_TEXT,
   APPLY_TEXT,
-  DISMISS_TEXT,
+  CANCEL_TEXT,
+  CURRENT_ORDER_TITLE,
   STALE_PLAN_TEXT,
-  PLAN_PREVIEW_LABEL,
+  SUGGESTED_ORDER_TITLE,
+  TIMES_NOTE,
 } from '../constants.ts';
-import './DayPlanPreview.css';
+import { DayPlanColumn } from './DayPlanColumn/index.tsx';
+import './DayPlanReview.css';
 
-interface DayPlanPreviewProps {
-  rows: DayPlanRow[];
+interface DayPlanReviewProps {
+  currentRows: DayPlanRow[];
+  suggestedRows: DayPlanRow[];
   reason: string;
   colorIndex: number;
   isStale: boolean;
   isApplying: boolean;
   hasApplyError: boolean;
   onApply: () => void;
-  onDismiss: () => void;
+  onCancel: () => void;
 }
 
-export const DayPlanPreview = ({
-  rows,
+export const DayPlanReview = ({
+  currentRows,
+  suggestedRows,
   reason,
   colorIndex,
   isStale,
   isApplying,
   hasApplyError,
   onApply,
-  onDismiss,
-}: DayPlanPreviewProps) => (
-  <section className="day-plan-preview" aria-label={PLAN_PREVIEW_LABEL}>
+  onCancel,
+}: DayPlanReviewProps) => (
+  <div className="day-plan-review">
     <Body text={reason} size="sm" />
-    <ol className="day-plan-preview__stops">
-      {rows.map((row) => (
-        <li key={row.id} className="day-plan-preview__stop">
-          <NumberBadge number={row.number} colorIndex={colorIndex} />
-          <span className="day-plan-preview__name">{row.name}</span>
-          <span className="day-plan-preview__time">{row.timeLabel}</span>
-        </li>
-      ))}
-    </ol>
+    <div className="day-plan-review__columns">
+      <DayPlanColumn
+        title={CURRENT_ORDER_TITLE}
+        rows={currentRows}
+        colorIndex={colorIndex}
+      />
+      <DayPlanColumn
+        title={SUGGESTED_ORDER_TITLE}
+        rows={suggestedRows}
+        colorIndex={colorIndex}
+      />
+    </div>
+    <Body text={TIMES_NOTE} size="sm" isMuted />
     {hasApplyError && <ErrorMessage type="error" message={APPLY_ERROR_TEXT} />}
     {isStale && <ErrorMessage type="warning" message={STALE_PLAN_TEXT} />}
     <HorizontalContainer>
       <PrimaryButton
         text={APPLY_TEXT}
-        size="sm"
         onClick={onApply}
         disabled={isStale}
         isLoading={isApplying}
       />
-      <SecondaryButton text={DISMISS_TEXT} size="sm" onClick={onDismiss} />
+      <SecondaryButton text={CANCEL_TEXT} onClick={onCancel} />
     </HorizontalContainer>
-  </section>
+  </div>
 );

@@ -19,7 +19,7 @@ const otherDay = createPlace('beach', 1, 0);
 
 describe('buildDayPlanRequest', () => {
   it('sends only the facts the planner may use', () => {
-    const { stops } = buildDayPlanRequest([cafe], 2, null);
+    const { stops } = buildDayPlanRequest([cafe], 2, null, []);
 
     expect(stops).toEqual([
       {
@@ -36,19 +36,30 @@ describe('buildDayPlanRequest', () => {
   });
 
   it('keeps only the chosen day, in its current order', () => {
-    const { stops } = buildDayPlanRequest([cafe, otherDay, museum], 2, null);
+    const { stops } = buildDayPlanRequest(
+      [cafe, otherDay, museum],
+      2,
+      null,
+      [],
+    );
 
     expect(stops.map(({ id }) => id)).toEqual(['museum', 'cafe']);
   });
 
   it('works out the weekday from the trip start date', () => {
-    expect(buildDayPlanRequest([cafe], 2, '2026-12-28').weekday).toBe(
+    expect(buildDayPlanRequest([cafe], 2, '2026-12-28', []).weekday).toBe(
       'Tuesday',
     );
   });
 
   it('sends no weekday when the trip has no dates', () => {
-    expect(buildDayPlanRequest([cafe], 2, null).weekday).toBeNull();
-    expect(buildDayPlanRequest([cafe], 2, '').weekday).toBeNull();
+    expect(buildDayPlanRequest([cafe], 2, null, []).weekday).toBeNull();
+    expect(buildDayPlanRequest([cafe], 2, '', []).weekday).toBeNull();
+  });
+
+  it('passes along the stops chosen to stay in place', () => {
+    expect(buildDayPlanRequest([cafe], 2, null, [cafe.id]).fixedIds).toEqual([
+      cafe.id,
+    ]);
   });
 });

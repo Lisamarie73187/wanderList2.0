@@ -6,6 +6,7 @@ export const buildDayPlanRequest = (
   places: Place[],
   day: number,
   startDate: string | null,
+  fixedIds: string[],
 ): DayPlanRequest => ({
   weekday: (startDate && getTripDayWeekday(startDate, day)) || null,
   stops: places
@@ -21,4 +22,5 @@ export const buildDayPlanRequest = (
       lat,
       lng,
     })),
+  fixedIds,
 });

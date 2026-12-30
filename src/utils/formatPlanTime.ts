@@ -17,7 +17,7 @@ export const formatPlanTime = (time: string): string | null => {
   const minute = minutes % MINUTES_PER_HOUR;
   const clock =
     minute === 0 ? `${hour}` : `${hour}:${String(minute).padStart(2, '0')}`;
-  const period = minutes < NOON_MINUTES ? 'am' : 'pm';
+  const period = minutes < NOON_MINUTES ? 'AM' : 'PM';
 
-  return `around ${clock} ${period}`;
+  return `${clock} ${period}`;
 };

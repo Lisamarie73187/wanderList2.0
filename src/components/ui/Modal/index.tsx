@@ -5,14 +5,23 @@ import { CloseIcon } from '../icons/CloseIcon/index.tsx';
 import { SectionHeading } from '../text/SectionHeading/index.tsx';
 import './Modal.css';
 
+export type ModalSize = 'md' | 'lg';
+
 export interface ModalProps {
   title: string;
+  size?: ModalSize;
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export const Modal = ({ title, isOpen, onClose, children }: ModalProps) => {
+export const Modal = ({
+  title,
+  size = 'md',
+  isOpen,
+  onClose,
+  children,
+}: ModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -35,6 +44,7 @@ export const Modal = ({ title, isOpen, onClose, children }: ModalProps) => {
     <dialog
       ref={dialogRef}
       className="modal"
+      data-size={size}
       aria-labelledby={titleId}
       tabIndex={-1}
       onClose={onClose}

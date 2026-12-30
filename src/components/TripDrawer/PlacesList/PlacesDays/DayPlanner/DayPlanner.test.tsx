@@ -33,6 +33,24 @@ const renderPlanner = (stopCount: number) =>
     wrapper: createQueryWrapper(),
   });
 
+const plan = {
+  order: [
+    { id: 'place-1', time: '09:30' },
+    { id: 'place-0', time: '13:00' },
+  ],
+  reason: 'Starts at place-1 and ends at place-0.',
+};
+
+const listOf = (name: string) =>
+  within(screen.getByRole('region', { name }))
+    .getAllByRole('listitem')
+    .map((item) => item.textContent);
+
+const startPlan = async () => {
+  await userEvent.click(screen.getByRole('button', { name: /plan this day/i }));
+  await userEvent.click(screen.getByRole('button', { name: 'Plan it' }));
+};
+
 beforeEach(() => {
   vi.resetAllMocks();
   reorderDay.mockResolvedValue(true);
@@ -49,13 +67,30 @@ describe('DayPlanner', () => {
     ).toBe(true);
   });
 
-  it('shows that it is planning after the button is pressed', async () => {
-    vi.mocked(fetchDayPlan).mockReturnValue(new Promise(() => {}));
+  it('opens the stop choices first and closes them on Cancel', async () => {
     renderPlanner(2);
 
     await userEvent.click(
       screen.getByRole('button', { name: /plan this day/i }),
     );
+
+    expect(
+      screen.getByRole('region', { name: 'Choose stops to keep in place' }),
+    ).toBeTruthy();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(
+      screen.queryByRole('region', { name: 'Choose stops to keep in place' }),
+    ).toBeNull();
+    expect(fetchDayPlan).not.toHaveBeenCalled();
+  });
+
+  it('shows that it is planning after Plan it is pressed', async () => {
+    vi.mocked(fetchDayPlan).mockReturnValue(new Promise(() => {}));
+    renderPlanner(2);
+
+    await startPlan();
 
     expect(screen.getByRole('status').textContent).toBe('Planning your day…');
   });
@@ -72,66 +107,34 @@ describe('DayPlanner', () => {
       );
       renderPlanner(2);
 
-      await userEvent.click(
-        screen.getByRole('button', { name: /plan this day/i }),
-      );
+      await startPlan();
 
-      expect((await screen.findByText(new RegExp(text))).textContent).toContain(
-        text,
-      );
+      expect(await screen.findByText(new RegExp(text))).toBeTruthy();
     },
   );
 
-  it('shows the suggested order and hides it on Dismiss', async () => {
-    vi.mocked(fetchDayPlan).mockResolvedValue({
-      order: [
-        { id: 'place-1', time: '09:30' },
-        { id: 'place-0', time: '13:00' },
-      ],
-      reason: 'Starts at place-1 and ends at place-0.',
-    });
+  it('compares the current and suggested order side by side', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     renderPlanner(2);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /plan this day/i }),
-    );
+    await startPlan();
+    await screen.findByRole('heading', { name: 'Review your day plan' });
 
-    const preview = await screen.findByRole('region', {
-      name: 'Suggested order',
-    });
-    const stops = within(preview)
-      .getAllByRole('listitem')
-      .map((item) => item.textContent);
-
-    expect(stops).toEqual(['1place-1around 9:30 am', '2place-0around 1 pm']);
-    expect(
-      within(preview).getByText('Starts at place-1 and ends at place-0.'),
-    ).toBeTruthy();
-
-    await userEvent.click(
-      within(preview).getByRole('button', { name: 'Dismiss' }),
-    );
-
-    expect(
-      screen.queryByRole('region', { name: 'Suggested order' }),
-    ).toBeNull();
+    expect(listOf('Current order')).toEqual(['1place-0', '2place-1']);
+    expect(listOf('Suggested order')).toEqual([
+      '1place-19:30 AM',
+      '2place-01 PM',
+    ]);
+    expect(screen.getByText(plan.reason)).toBeTruthy();
   });
 
-  it('applies the suggested order and closes the preview', async () => {
-    vi.mocked(fetchDayPlan).mockResolvedValue({
-      order: [
-        { id: 'place-1', time: '09:30' },
-        { id: 'place-0', time: '13:00' },
-      ],
-      reason: 'Starts at place-1 and ends at place-0.',
-    });
+  it('applies the suggested order and closes the review', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     renderPlanner(2);
 
+    await startPlan();
     await userEvent.click(
-      screen.getByRole('button', { name: /plan this day/i }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Apply this order' }),
+      await screen.findByRole('button', { name: 'Apply order' }),
     );
 
     expect(reorderDay).toHaveBeenCalledWith(1, ['place-1', 'place-0']);
@@ -140,46 +143,43 @@ describe('DayPlanner', () => {
     ).toBeNull();
   });
 
+  it('closes the review without saving on Cancel', async () => {
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
+    renderPlanner(2);
+
+    await startPlan();
+    await screen.findByRole('region', { name: 'Suggested order' });
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    expect(reorderDay).not.toHaveBeenCalled();
+    expect(
+      screen.queryByRole('region', { name: 'Suggested order' }),
+    ).toBeNull();
+  });
+
   it('turns Apply off and asks to plan again when the day has changed', async () => {
-    vi.mocked(fetchDayPlan).mockResolvedValue({
-      order: [
-        { id: 'place-1', time: '09:30' },
-        { id: 'place-0', time: '13:00' },
-      ],
-      reason: 'Starts at place-1 and ends at place-0.',
-    });
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     const { rerender } = renderPlanner(2);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: /plan this day/i }),
-    );
+    await startPlan();
     await screen.findByRole('region', { name: 'Suggested order' });
     rerender(<DayPlanner day={buildDay(3)} startDate="2026-12-28" />);
 
     expect(
-      screen.getByRole<HTMLButtonElement>('button', {
-        name: 'Apply this order',
-      }).disabled,
+      screen.getByRole<HTMLButtonElement>('button', { name: 'Apply order' })
+        .disabled,
     ).toBe(true);
     expect(screen.getByText('This day changed. Plan it again.')).toBeTruthy();
   });
 
-  it('keeps the preview open with a message when the order cannot be saved', async () => {
+  it('keeps the review open with a message when the order cannot be saved', async () => {
     reorderDay.mockResolvedValue(false);
-    vi.mocked(fetchDayPlan).mockResolvedValue({
-      order: [
-        { id: 'place-1', time: '09:30' },
-        { id: 'place-0', time: '13:00' },
-      ],
-      reason: 'Starts at place-1 and ends at place-0.',
-    });
+    vi.mocked(fetchDayPlan).mockResolvedValue(plan);
     renderPlanner(2);
 
+    await startPlan();
     await userEvent.click(
-      screen.getByRole('button', { name: /plan this day/i }),
-    );
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Apply this order' }),
+      await screen.findByRole('button', { name: 'Apply order' }),
     );
 
     expect(

@@ -2,7 +2,7 @@ import { useDriveLegs } from '../../../../hooks/useDriveLegs.ts';
 import { useTripPlaces } from '../../../../hooks/useTripPlaces.ts';
 import type { DriveLeg } from '../../../../types/driveLeg.ts';
 import type { DayGroup } from '../../../../utils/groupPlacesByDay.ts';
-import { Section } from '../../../ui/index.ts';
+import { Section, SpaceBetweenContainer } from '../../../ui/index.ts';
 import { DayDragArea } from './DayDragArea/index.tsx';
 import { DayHeader } from './DayHeader/index.tsx';
 import { DayPlaces } from './DayPlaces/index.tsx';
@@ -34,14 +34,15 @@ export const PlacesDays = ({ days, startDate }: PlacesDaysProps) => {
           labelledBy={`day-${day.day}-title`}
           hasDivider={hasDivider}
         >
-          <DayHeader
-            day={day.day}
-            colorIndex={day.colorIndex}
-            startDate={startDate}
-            stopCount={day.places.length}
-          />
+          <SpaceBetweenContainer>
+            <DayHeader
+              day={day.day}
+              colorIndex={day.colorIndex}
+              startDate={startDate}
+            />
+            <DayPlanner day={day} startDate={startDate} />
+          </SpaceBetweenContainer>
           <DayPlaces day={day} legs={legs} />
-          <DayPlanner day={day} startDate={startDate} />
         </Section>
       ))}
     </DayDragArea>

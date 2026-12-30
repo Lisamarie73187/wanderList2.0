@@ -4,7 +4,6 @@ import type {
   DayPlanStop,
 } from '../types/dayPlan.ts';
 import { isGroundedText } from './isGroundedText.ts';
-import { isLodging } from './isLodging.ts';
 import { parseHhmm } from './parseHhmm.ts';
 
 const MIN_REASON_LENGTH = 8;
@@ -60,17 +59,17 @@ const findTimeProblem = (entries: DayPlanEntry[]): string | null => {
     : null;
 };
 
-const findLodgingProblem = (
+const findFixedProblem = (
   orderIds: string[],
   stops: DayPlanStop[],
+  fixedIds: string[],
 ): string | null => {
   const moved = stops.find(
-    ({ id, placeType }, index) =>
-      isLodging(placeType) && orderIds[index] !== id,
+    ({ id }, index) => fixedIds.includes(id) && orderIds[index] !== id,
   );
 
   return moved
-    ? `"${moved.id}" is lodging and must stay at position ${stops.indexOf(moved) + 1}.`
+    ? `"${moved.id}" is fixed and must stay at position ${stops.indexOf(moved) + 1}.`
     : null;
 };
 
@@ -85,6 +84,7 @@ const getReasonFacts = (stops: DayPlanStop[]): (string | null)[] =>
 export const parseDayPlan = (
   input: unknown,
   stops: DayPlanStop[],
+  fixedIds: string[] = [],
 ): DayPlanCheck => {
   if (typeof input !== 'object' || input === null) {
     return fail('The plan must be an object with "order" and "reason".');
@@ -109,9 +109,10 @@ export const parseDayPlan = (
       entries.map(({ id }) => id),
       stops.map(({ id }) => id),
     ) ??
-    findLodgingProblem(
+    findFixedProblem(
       entries.map(({ id }) => id),
       stops,
+      fixedIds,
     ) ??
     findTimeProblem(entries);
 

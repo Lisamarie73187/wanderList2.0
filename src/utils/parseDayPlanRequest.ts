@@ -49,6 +49,22 @@ const parseStop = (value: unknown): DayPlanStop | null => {
   return { id, name, placeType, summary, hours, address, lat, lng };
 };
 
+const parseFixedIds = (value: unknown, stopIds: string[]): string[] | null => {
+  if (value === undefined) {
+    return [];
+  }
+
+  if (
+    !Array.isArray(value) ||
+    !value.every((id) => typeof id === 'string' && stopIds.includes(id)) ||
+    new Set(value).size !== value.length
+  ) {
+    return null;
+  }
+
+  return value;
+};
+
 export const parseDayPlanRequest = (body: unknown): DayPlanRequest | null => {
   if (typeof body !== 'object' || body === null) {
     return null;
@@ -74,7 +90,9 @@ export const parseDayPlanRequest = (body: unknown): DayPlanRequest | null => {
     return null;
   }
 
-  const hasUniqueIds = new Set(stops.map(({ id }) => id)).size === stops.length;
+  const stopIds = stops.map(({ id }) => id);
+  const hasUniqueIds = new Set(stopIds).size === stops.length;
+  const fixedIds = parseFixedIds(source.fixedIds, stopIds);
 
-  return hasUniqueIds ? { weekday, stops } : null;
+  return hasUniqueIds && fixedIds ? { weekday, stops, fixedIds } : null;
 };

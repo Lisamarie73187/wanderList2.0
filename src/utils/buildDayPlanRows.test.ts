@@ -18,8 +18,20 @@ describe('buildDayPlanRows', () => {
     );
 
     expect(rows).toEqual([
-      { id: 'b', number: 1, name: places[1].name, timeLabel: 'around 9:30 am' },
-      { id: 'a', number: 2, name: places[0].name, timeLabel: 'around 1 pm' },
+      {
+        id: 'b',
+        number: 1,
+        name: places[1].name,
+        photoSrc: null,
+        timeLabel: '9:30 AM',
+      },
+      {
+        id: 'a',
+        number: 2,
+        name: places[0].name,
+        photoSrc: null,
+        timeLabel: '1 PM',
+      },
     ]);
   });
 

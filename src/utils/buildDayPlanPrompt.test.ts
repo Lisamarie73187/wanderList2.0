@@ -26,6 +26,7 @@ const request: DayPlanRequest = {
       lng: -123.01,
     },
   ],
+  fixedIds: [],
 };
 
 const parseStopsFrom = (message: string): { id: string }[] =>
@@ -84,22 +85,23 @@ describe('buildDayPlanPrompt', () => {
     expect(message).not.toMatch(/It is a/);
   });
 
-  it('lists lodging stops as fixed, with their positions', () => {
+  it('lists the chosen stops as fixed, with their positions', () => {
     const { message } = buildDayPlanPrompt({
       ...request,
       stops: [
-        { ...request.stops[0], id: 'hotel', placeType: 'Hotel' },
+        { ...request.stops[0], id: 'hotel' },
         request.stops[1],
-        { ...request.stops[0], id: 'camp', placeType: 'Campground' },
+        { ...request.stops[0], id: 'camp' },
       ],
+      fixedIds: ['camp', 'hotel'],
     });
 
     expect(message).toContain(
-      'Fixed stops (lodging, do not move): "hotel" stays at position 1; "camp" stays at position 3.',
+      'Fixed stops (do not move): "hotel" stays at position 1; "camp" stays at position 3.',
     );
   });
 
-  it('leaves out the fixed stops line when there is no lodging', () => {
+  it('leaves out the fixed stops line when nothing is fixed', () => {
     expect(buildDayPlanPrompt(request).message).not.toContain('Fixed stops');
   });
 

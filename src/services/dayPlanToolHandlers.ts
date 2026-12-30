@@ -51,7 +51,7 @@ const answerOpenHours: ToolHandler = (call, request) => {
 };
 
 const answerSubmitPlan: ToolHandler = (call, request) => {
-  const check = parseDayPlan(call.input, request.stops);
+  const check = parseDayPlan(call.input, request.stops, request.fixedIds);
 
   return check.isValid
     ? answer(call, PLAN_ACCEPTED, false, check.plan)

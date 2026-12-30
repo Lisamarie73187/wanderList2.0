@@ -1,6 +1,7 @@
 import type { DayPlan, DayPlanRow } from '../types/dayPlan.ts';
 import type { Place } from '../types/place.ts';
 import { formatPlanTime } from './formatPlanTime.ts';
+import { getPlacePhotoSrc } from './getPlacePhotoSrc.ts';
 
 export const buildDayPlanRows = (
   plan: DayPlan,
@@ -15,6 +16,7 @@ export const buildDayPlanRows = (
             id,
             number: index + 1,
             name: place.name,
+            photoSrc: getPlacePhotoSrc(place),
             timeLabel: formatPlanTime(time) ?? time,
           },
         ]
