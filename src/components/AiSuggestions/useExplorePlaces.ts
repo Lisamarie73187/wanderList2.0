@@ -6,6 +6,7 @@ import { fetchPlaceReasons } from '../../services/placeReasons.ts';
 import type { ExploreResult } from '../../types/exploreResult.ts';
 import type { MapArea } from '../../types/mapArea.ts';
 import type { SuggestionCategory } from '../../types/suggestionCategory.ts';
+import { hasMovedFar } from '../../utils/hasMovedFar.ts';
 import { isSameArea } from '../../utils/isSameArea.ts';
 import { MIN_QUERY_LENGTH } from '../../utils/parseExploreRequest.ts';
 import { snapMapArea } from '../../utils/snapMapArea.ts';
@@ -137,9 +138,7 @@ export const useExplorePlaces = (area: MapArea | null) => {
   const clearSelection = () => setSelectedId(null);
 
   const hasMoved =
-    area !== null &&
-    search !== null &&
-    !isSameArea(snapMapArea(area), search.area);
+    area !== null && search !== null && hasMovedFar(search.area, area);
 
   const retry = () => {
     void refetch();

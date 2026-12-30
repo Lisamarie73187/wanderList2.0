@@ -5,7 +5,7 @@ import { fetchSuggestionCategories } from '../../services/suggestionCategories.t
 import type { MapArea } from '../../types/mapArea.ts';
 import type { CategoryTile } from '../../types/suggestionCategory.ts';
 import { isAreaTooLarge } from '../../utils/isAreaTooLarge.ts';
-import { isSameArea } from '../../utils/isSameArea.ts';
+import { hasMovedFar } from '../../utils/hasMovedFar.ts';
 import { snapMapArea } from '../../utils/snapMapArea.ts';
 
 export type SuggestionsStatus = 'idle' | 'loading' | 'error' | 'ready';
@@ -41,9 +41,7 @@ export const useAiSuggestions = (area: MapArea | null) => {
 
   const canSearch = area !== null && !isAreaTooLarge(area);
   const hasMoved =
-    area !== null &&
-    searchedArea !== null &&
-    !isSameArea(snapMapArea(area), searchedArea);
+    area !== null && searchedArea !== null && hasMovedFar(searchedArea, area);
 
   const search = () => {
     if (area && canSearch) {

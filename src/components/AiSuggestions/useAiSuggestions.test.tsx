@@ -109,6 +109,21 @@ describe('useAiSuggestions', () => {
     expect(result.current.hasMoved).toBe(true);
   });
 
+  it('treats a small pan as the same area', async () => {
+    vi.mocked(fetchSuggestionCategories).mockResolvedValue(categories);
+    const nudged: MapArea = { ...cityArea, east: -116.9, west: -117.3 };
+    const { result, rerender } = renderHook(
+      ({ area }) => useAiSuggestions(area),
+      { wrapper: createQueryWrapper(), initialProps: { area: cityArea } },
+    );
+
+    act(() => result.current.search());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    rerender({ area: nudged });
+
+    expect(result.current.hasMoved).toBe(false);
+  });
+
   it('keeps the categories when the map moves', async () => {
     vi.mocked(fetchSuggestionCategories).mockResolvedValue(categories);
     const panned: MapArea = { ...cityArea, east: -116.5, west: -116.9 };
