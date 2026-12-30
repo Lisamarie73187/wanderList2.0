@@ -37,3 +37,12 @@
   width: var(--space-12);
   height: auto;
 }
+
+.icon-button[aria-pressed='true'] {
+  background-color: var(--color-button-primary);
+  color: var(--color-on-primary);
+}
+
+.icon-button[aria-pressed='true']:hover:not(:disabled) {
+  background-color: var(--color-button-primary-hover);
+}

@@ -27,3 +27,7 @@ export const Disabled: Story = {
 export const Fill: Story = {
   args: { fit: 'fill' },
 };
+
+export const Pressed: Story = {
+  args: { label: 'Remove from your day', icon: 'check', isPressed: true },
+};

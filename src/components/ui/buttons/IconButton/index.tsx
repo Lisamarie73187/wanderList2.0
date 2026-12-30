@@ -8,6 +8,7 @@ export interface IconButtonProps {
   icon: IconName;
   onClick: () => void;
   disabled?: boolean;
+  isPressed?: boolean;
   fit?: IconButtonFit;
 }
 
@@ -16,6 +17,7 @@ export const IconButton = ({
   icon,
   onClick,
   disabled = false,
+  isPressed,
   fit = 'square',
 }: IconButtonProps) => (
   <button
@@ -23,6 +25,7 @@ export const IconButton = ({
     className="icon-button"
     data-fit={fit}
     aria-label={label}
+    aria-pressed={isPressed}
     disabled={disabled}
     onClick={onClick}
   >
