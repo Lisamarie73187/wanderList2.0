@@ -14,5 +14,6 @@ export type PlaceDetails = Required<
     | 'phone'
     | 'website'
     | 'description'
+    | 'hours'
   >
 >;

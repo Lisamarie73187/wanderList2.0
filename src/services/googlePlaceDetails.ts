@@ -18,7 +18,9 @@ const FIELD_MASK = [
   'nationalPhoneNumber',
   'websiteUri',
   'editorialSummary',
+  'regularOpeningHours.weekdayDescriptions',
 ].join(',');
+const HOURS_SEPARATOR = ' | ';
 
 interface DetailsResponse {
   id?: string;
@@ -31,6 +33,7 @@ interface DetailsResponse {
   nationalPhoneNumber?: string;
   websiteUri?: string;
   editorialSummary?: { text: string };
+  regularOpeningHours?: { weekdayDescriptions?: string[] };
 }
 
 const toPlaceDetails = (
@@ -58,6 +61,10 @@ const toPlaceDetails = (
     phone: response.nationalPhoneNumber ?? null,
     website: response.websiteUri ?? null,
     description: response.editorialSummary?.text ?? null,
+    hours:
+      response.regularOpeningHours?.weekdayDescriptions?.join(
+        HOURS_SEPARATOR,
+      ) || null,
   };
 };
 

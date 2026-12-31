@@ -41,6 +41,7 @@ const details: PlaceDetails = {
   lng: -123,
   rating: 4.7,
   review_count: 1200,
+  hours: null,
   category: 'Restaurant',
   phone: null,
   website: null,
