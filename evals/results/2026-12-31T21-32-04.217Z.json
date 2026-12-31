@@ -1,0 +1,171 @@
+{
+  "cost": {
+    "claudeDollars": 0.001356,
+    "googleDollarsIfNotFree": 0.08,
+    "mostDollars": 0.081356
+  },
+  "usage": {
+    "claudeCalls": 2,
+    "googleCalls": 2,
+    "inputTokens": 6295,
+    "outputTokens": 1453
+  },
+  "runs": [
+    {
+      "caseId": "tight-hours",
+      "seconds": 6.849840417,
+      "error": null,
+      "problems": [],
+      "plan": {
+        "order": [
+          {
+            "id": "bakery",
+            "time": "08:00"
+          },
+          {
+            "id": "trail",
+            "time": "09:00"
+          },
+          {
+            "id": "lunch-market",
+            "time": "11:30"
+          },
+          {
+            "id": "hill-vineyard",
+            "time": "13:00"
+          }
+        ],
+        "reason": "The bakery opens early and closes at 11:00 AM, so it comes first; the trail follows, then lunch at the market before the winery, which runs until 5:00 PM.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJWfNtLMRGlVQREgMLERWywFQ",
+              "name": "Winter's Hill Estate",
+              "address": "6451 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.9,
+              "reviewCount": 323,
+              "website": "https://wintershillwine.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.258570999999996,
+              "lng": -123.0746667
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Winter's Hill Estate is a hillside winery in Dayton, close to Red Clay Vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJX2kc1TNBlVQR2ByNtkV6kkk",
+              "name": "Domaine Drouhin Oregon",
+              "address": "6750 NE Breyman Orchards Rd, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 303,
+              "website": "http://www.domainedrouhin.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": "Sprawling rural winery offering tastings on a terrace with views of the estate & pre-arranged tours.",
+              "lat": 45.2655399,
+              "lng": -123.05563360000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Domaine Drouhin Oregon offers terrace tastings with estate views in the Dayton area."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJffprYLJGlVQR2EpHc4SuicA",
+              "name": "Sokol Blosser Winery",
+              "address": "5000 Sokol Blosser Ln, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 420,
+              "website": "https://sokolblosser.com/experience/tastings?utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=website",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.2517024,
+              "lng": -123.04967690000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Sokol Blosser Winery is a well-known tasting room in Dayton."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ70LegQlBlVQR3c8FhizkitU",
+              "name": "Red Hills Market",
+              "address": "155 SW 7th St, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 2112,
+              "website": "http://redhillsmarket.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": "Country-style market offering gourmet sandwiches & wood-fired pizzas, with craft beer & wine.",
+              "lat": 45.2780631,
+              "lng": -123.01178639999999
+            },
+            "gap": "Dinner after the winery",
+            "afterStopId": "hill-vineyard",
+            "reason": "Red Hills Market in Dundee is a country-style spot for sandwiches and wood-fired pizza, near the day's stops."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJw8nEhalBlVQRJB4oQDfHAF0",
+              "name": "Trellis",
+              "address": "110 OR-99W, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 608,
+              "website": "https://trellisdundee.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.282925600000006,
+              "lng": -123.00705169999999
+            },
+            "gap": "Dinner after the winery",
+            "afterStopId": "hill-vineyard",
+            "reason": "Trellis is a well-liked restaurant in Dundee, a short way from the winery."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJwUA7oMZBlVQRlv15z9LzrWY",
+              "name": "Clementine",
+              "address": "611 E 1st St, Newberg, OR 97132, USA",
+              "rating": 4.6,
+              "reviewCount": 292,
+              "website": "http://www.visitclementine.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.300552499999995,
+              "lng": -122.97347619999998
+            },
+            "gap": "Dinner after the winery",
+            "afterStopId": "hill-vineyard",
+            "reason": "Clementine is a restaurant in Newberg, convenient for an evening meal after the tastings."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "4 of 4 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "7.8 to 6.2 miles"
+        },
+        "meals": {
+          "outcome": "not-scored",
+          "detail": "This day already has a meal stop"
+        }
+      },
+      "retries": 0
+    }
+  ]
+}
