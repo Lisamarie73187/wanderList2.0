@@ -4,7 +4,7 @@ import type {
   DayPlanStop,
 } from '../types/dayPlan.ts';
 import type { ExplorePlace } from '../types/explorePlace.ts';
-import { isGroundedText } from './isGroundedText.ts';
+import { isGroundedPlanReason } from './isGroundedPlanReason.ts';
 import { parseHhmm } from './parseHhmm.ts';
 import { parseSuggestions } from './parseSuggestions.ts';
 
@@ -75,19 +75,12 @@ const findFixedProblem = (
     : null;
 };
 
-const getReasonFacts = (stops: DayPlanStop[]): (string | null)[] =>
-  stops.flatMap(({ name, address, placeType, summary }) => [
-    name,
-    address,
-    placeType,
-    summary,
-  ]);
-
 export const parseDayPlan = (
   input: unknown,
   stops: DayPlanStop[],
   fixedIds: string[] = [],
   found: ReadonlyMap<string, ExplorePlace> = new Map(),
+  weekday: string | null = null,
 ): DayPlanCheck => {
   if (typeof input !== 'object' || input === null) {
     return fail('The plan must be an object with "order" and "reason".');
@@ -134,15 +127,9 @@ export const parseDayPlan = (
     );
   }
 
-  if (
-    !isGroundedText(
-      trimmedReason,
-      getReasonFacts(stops),
-      stops.map(({ name }) => name),
-    )
-  ) {
+  if (!isGroundedPlanReason(trimmedReason, stops, weekday)) {
     return fail(
-      'The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses.',
+      "The reason mentions something that was not given: ratings, prices, awards, reviews, an opening or closing time that is not in the stops' openHours, or a number that is not in the stop facts. Write times like 11:00 AM.",
     );
   }
 

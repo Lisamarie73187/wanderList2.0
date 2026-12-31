@@ -32,7 +32,7 @@ describe('POST /api/suggestions/plan', () => {
   it('streams the steps, then the plan', async () => {
     vi.mocked(planDay).mockImplementation(async (_request, onStep) => {
       onStep?.({ kind: 'reading', subject: null });
-      onStep?.({ kind: 'hours', subject: 'Red Hills Market' });
+      onStep?.({ kind: 'searching', subject: 'lunch' });
 
       return goodPlan;
     });
@@ -43,7 +43,7 @@ describe('POST /api/suggestions/plan', () => {
     expect(response.headers.get('Content-Type')).toBe('application/x-ndjson');
     expect(await readLines(response)).toEqual([
       { type: 'step', step: { kind: 'reading', subject: null } },
-      { type: 'step', step: { kind: 'hours', subject: 'Red Hills Market' } },
+      { type: 'step', step: { kind: 'searching', subject: 'lunch' } },
       { type: 'plan', plan: goodPlan },
     ]);
     expect(planDay).toHaveBeenCalledWith(

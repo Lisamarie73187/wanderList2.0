@@ -45,7 +45,7 @@ describe('fetchDayPlan', () => {
     const onStep = vi.fn();
     const steps = line({
       type: 'step',
-      step: { kind: 'hours', subject: 'Red Hills Market' },
+      step: { kind: 'searching', subject: 'lunch' },
     });
 
     vi.mocked(authorizedFetch).mockResolvedValue(
@@ -60,7 +60,7 @@ describe('fetchDayPlan', () => {
     expect(await fetchDayPlan(request, onStep)).toEqual(goodPlan);
     expect(onStep.mock.calls.map(([step]) => step)).toEqual([
       { kind: 'reading', subject: null },
-      { kind: 'hours', subject: 'Red Hills Market' },
+      { kind: 'searching', subject: 'lunch' },
     ]);
   });
 

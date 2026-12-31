@@ -93,7 +93,7 @@ describe('DayPlanner', () => {
 
   it('shows each planning step as it is reported', async () => {
     vi.mocked(fetchDayPlan).mockImplementation((_request, onStep) => {
-      onStep?.({ kind: 'hours', subject: 'place-1' });
+      onStep?.({ kind: 'searching', subject: 'lunch' });
 
       return new Promise(() => {});
     });
@@ -102,7 +102,7 @@ describe('DayPlanner', () => {
     await startPlan();
 
     expect((await screen.findByRole('status')).textContent).toBe(
-      'Checking hours at place-1…',
+      'Searching for lunch…',
     );
   });
 

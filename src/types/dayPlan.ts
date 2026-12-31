@@ -67,10 +67,6 @@ export interface OpenHoursAnswer {
   open_periods: string[] | null;
 }
 
-export type OpenHoursInputCheck =
-  | { isValid: true; stop: DayPlanStop; minutes: number }
-  | { isValid: false; problem: string };
-
 export interface DayPlanRow {
   id: string;
   number: number;
@@ -79,8 +75,7 @@ export interface DayPlanRow {
   timeLabel: string | null;
 }
 
-export type PlanStepKind =
-  'reading' | 'hours' | 'searching' | 'checking' | 'fixing';
+export type PlanStepKind = 'reading' | 'searching' | 'checking' | 'fixing';
 
 export interface PlanStep {
   kind: PlanStepKind;

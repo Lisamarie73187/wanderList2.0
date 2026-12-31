@@ -29,14 +29,13 @@ describe('getMockDayPlan', () => {
     expect(isDone).toBe(false);
   });
 
-  it('reports reading, an hours check, a search and checking along the way', async () => {
+  it('reports reading, a search and checking along the way', async () => {
     const onStep = vi.fn();
 
     await settle(getMockDayPlan(request, onStep));
 
     expect(onStep.mock.calls.map(([step]) => step)).toEqual([
       { kind: 'reading', subject: null },
-      { kind: 'hours', subject: 'Bar Hill Trail' },
       { kind: 'searching', subject: 'lunch' },
       { kind: 'checking', subject: null },
     ]);

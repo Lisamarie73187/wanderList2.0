@@ -37,7 +37,6 @@ describe('planDay', () => {
     const sent = create.mock.calls[0][0];
 
     expect(sent.tools.map(({ name }: { name: string }) => name)).toEqual([
-      'get_open_hours',
       'search_places',
       'submit_plan',
     ]);

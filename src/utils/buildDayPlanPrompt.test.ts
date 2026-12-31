@@ -38,7 +38,7 @@ describe('buildDayPlanPrompt', () => {
     const { system } = buildDayPlanPrompt(request);
 
     expect(system).toMatch(/Never invent/);
-    expect(system).toMatch(/ask the tools/);
+    expect(system).toMatch(/Do not guess opening hours/);
     expect(system).toMatch(/HH:MM/);
     expect(system.indexOf('search_places')).toBeLessThan(
       system.indexOf('Call submit_plan once, at the end'),
@@ -68,14 +68,23 @@ describe('buildDayPlanPrompt', () => {
       address: '1 Trail Rd',
       lat: 45.3,
       lng: -123,
+      openHours: '06:00-20:00',
     });
   });
 
-  it('never includes the opening hours text', () => {
-    const { message } = buildDayPlanPrompt(request);
+  it("sends only the planned day's hours, and unknown when there are none", () => {
+    const stops = [
+      {
+        ...request.stops[0],
+        hours: 'Monday: Closed | Tuesday: 6:00 AM – 8:00 PM',
+      },
+      request.stops[1],
+    ];
+    const { message } = buildDayPlanPrompt({ ...request, stops });
 
-    expect(message).not.toContain('6:00 AM');
-    expect(message).not.toContain('hours');
+    expect(message).toContain('"openHours":"06:00-20:00"');
+    expect(message).toContain('"openHours":"unknown"');
+    expect(message).not.toContain('closed all day');
   });
 
   it('names the weekday when there is one', () => {

@@ -1,7 +1,6 @@
 import type Anthropic from '@anthropic-ai/sdk';
 
 export const SUBMIT_PLAN_TOOL_NAME = 'submit_plan';
-export const GET_OPEN_HOURS_TOOL_NAME = 'get_open_hours';
 export const SEARCH_PLACES_TOOL_NAME = 'search_places';
 
 export const submitPlanTool: Anthropic.Tool = {
@@ -35,12 +34,12 @@ export const submitPlanTool: Anthropic.Tool = {
       reason: {
         type: 'string',
         description:
-          'One short sentence on why this order works, using only the stop facts.',
+          "One short sentence, under 200 characters, on why this order works, using only the stop facts. You may give an opening or closing time from a stop's openHours, written like 11:00 AM, but no other times.",
       },
       suggestions: {
         type: 'array',
         description:
-          "Places like the day's stops, and places that fill gaps such as meals, taken only from search_places results. Use an empty list only when no search found a good place.",
+          "Places like the day's stops, and places that fill gaps such as meals, taken only from search_places results, at most 6 in total. Use an empty list only when no search found a good place.",
         items: {
           type: 'object',
           properties: {
@@ -60,7 +59,7 @@ export const submitPlanTool: Anthropic.Tool = {
             reason: {
               type: 'string',
               description:
-                'One short sentence on why this place fits the gap, using only its name, kind, summary and address.',
+                'One short sentence, under 160 characters, on why this place fits the gap, using only its name, kind, summary and address.',
             },
           },
           required: ['place_id', 'gap', 'after_stop_id', 'reason'],
@@ -69,29 +68,6 @@ export const submitPlanTool: Anthropic.Tool = {
       },
     },
     required: ['order', 'reason', 'suggestions'],
-    additionalProperties: false,
-  },
-};
-
-export const getOpenHoursTool: Anthropic.Tool = {
-  name: GET_OPEN_HOURS_TOOL_NAME,
-  description:
-    'Check whether a stop is open at a time on the day being planned. Returns "open", "closed" or "unknown", and the stop\'s open periods for that day as HH:MM-HH:MM ranges. "unknown" means the hours are not known, so do not assume the stop is open or closed. Use this before placing a stop at a time.',
-  strict: true,
-  input_schema: {
-    type: 'object',
-    properties: {
-      stop_id: {
-        type: 'string',
-        description: 'The id of the stop, copied exactly.',
-      },
-      time: {
-        type: 'string',
-        description:
-          'The time to check as 24-hour HH:MM, for example 12:30 or 17:00.',
-      },
-    },
-    required: ['stop_id', 'time'],
     additionalProperties: false,
   },
 };

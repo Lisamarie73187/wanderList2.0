@@ -50,7 +50,7 @@ const runAgent = async (
       throw new AiError('Claude did not submit a plan.', 'upstream');
     }
 
-    const steps = calls.flatMap((call) => getPlanStep(call, request) ?? []);
+    const steps = calls.flatMap((call) => getPlanStep(call) ?? []);
 
     steps.forEach(onStep);
 

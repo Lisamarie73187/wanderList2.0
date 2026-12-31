@@ -86,8 +86,6 @@ export const getMockDayPlan = async (
 ): Promise<DayPlan> => {
   onStep({ kind: 'reading', subject: null });
   await wait(STEP_DELAY_MS);
-  onStep({ kind: 'hours', subject: stops[0].name });
-  await wait(STEP_DELAY_MS);
   onStep({ kind: 'searching', subject: MOCK_SEARCH });
   await wait(STEP_DELAY_MS);
   onStep({ kind: 'checking', subject: null });
