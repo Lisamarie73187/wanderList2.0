@@ -1,0 +1,227 @@
+{
+  "cost": {
+    "claudeDollars": 0.0031533000000000004,
+    "googleDollarsIfNotFree": 0.08,
+    "mostDollars": 0.0831533
+  },
+  "usage": {
+    "claudeCalls": 4,
+    "googleCalls": 2,
+    "inputTokens": 16358,
+    "outputTokens": 3035
+  },
+  "runs": [
+    {
+      "caseId": "no-lunch",
+      "seconds": 13.521972750000002,
+      "error": null,
+      "problems": [
+        {
+          "tool": "submit_plan",
+          "problem": "The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses.",
+          "sent": {
+            "order": [
+              {
+                "id": "trail",
+                "time": "09:00"
+              },
+              {
+                "id": "hill-vineyard",
+                "time": "11:00"
+              },
+              {
+                "id": "town-cellar",
+                "time": "13:45"
+              }
+            ],
+            "reason": "The trail is open all day, so it comes first while it is cool; the two wineries open at 11:00, so the hillside winery in Dayton follows, then lunch, then the Carlton cellar.",
+            "suggestions": [
+              {
+                "place_id": "ChIJ70LegQlBlVQR3c8FhizkitU",
+                "gap": "Lunch after Red Clay Vineyard",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A country-style market in Dundee with sandwiches and wood-fired pizzas, close to the vineyard."
+              },
+              {
+                "place_id": "ChIJk7iHnzFJlVQRE-ylGxgqXyc",
+                "gap": "Lunch after Red Clay Vineyard",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A Dundee restaurant that offers an easy midday stop between the vineyard and the Carlton cellar."
+              },
+              {
+                "place_id": "ChIJ-5VevXI5lVQRAxza2YcI5X8",
+                "gap": "Lunch after Red Clay Vineyard",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A pizza restaurant on Main Street in Carlton, near the Depot Street Cellar."
+              },
+              {
+                "place_id": "ChIJX2kc1TNBlVQR2ByNtkV6kkk",
+                "gap": "More wineries nearby",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A rural Dayton winery with tastings on a terrace overlooking the estate."
+              },
+              {
+                "place_id": "ChIJycscKsxGlVQRImdkggvMr0Y",
+                "gap": "More wineries nearby",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A Dayton winery on Hilltop Lane, close to the Red Clay Vineyard."
+              },
+              {
+                "place_id": "ChIJI3nWyRtBlVQRejdAaE7YTTY",
+                "gap": "More wineries nearby",
+                "after_stop_id": "hill-vineyard",
+                "reason": "A Dundee winery, a short drive from the Fern Ridge Trail."
+              }
+            ]
+          }
+        }
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "trail",
+            "time": "09:00"
+          },
+          {
+            "id": "hill-vineyard",
+            "time": "11:00"
+          },
+          {
+            "id": "town-cellar",
+            "time": "13:45"
+          }
+        ],
+        "reason": "The forest trail in Dundee comes first, then the hillside winery in Dayton, then lunch, then the downtown Carlton tasting room.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJ70LegQlBlVQR3c8FhizkitU",
+              "name": "Red Hills Market",
+              "address": "155 SW 7th St, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 2112,
+              "website": "http://redhillsmarket.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": "Country-style market offering gourmet sandwiches & wood-fired pizzas, with craft beer & wine.",
+              "lat": 45.2780631,
+              "lng": -123.01178639999999
+            },
+            "gap": "Lunch after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "A country-style market in Dundee with sandwiches and wood-fired pizzas, close to the vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJk7iHnzFJlVQRE-ylGxgqXyc",
+              "name": "Wooden Heart",
+              "address": "1410 OR-99W Ste 101, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 266,
+              "website": "https://www.woodenheartfood.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.2721678,
+              "lng": -123.01638989999998
+            },
+            "gap": "Lunch after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "A Dundee restaurant that offers an easy midday stop between the vineyard and the Carlton cellar."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ-5VevXI5lVQRAxza2YcI5X8",
+              "name": "The Ground Market (formerly Park & Main)",
+              "address": "211 W Main St, Carlton, OR 97111, USA",
+              "rating": 4.7,
+              "reviewCount": 286,
+              "website": "https://www.parkandmain.love/",
+              "primaryType": "pizza_restaurant",
+              "placeType": "Pizza Restaurant",
+              "summary": null,
+              "lat": 45.294399,
+              "lng": -123.1778877
+            },
+            "gap": "Lunch after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "A pizza restaurant on Main Street in Carlton, near the Depot Street Cellar."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJX2kc1TNBlVQR2ByNtkV6kkk",
+              "name": "Domaine Drouhin Oregon",
+              "address": "6750 NE Breyman Orchards Rd, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 303,
+              "website": "http://www.domainedrouhin.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": "Sprawling rural winery offering tastings on a terrace with views of the estate & pre-arranged tours.",
+              "lat": 45.2655399,
+              "lng": -123.05563360000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "A rural Dayton winery with tastings on a terrace overlooking the estate."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJycscKsxGlVQRImdkggvMr0Y",
+              "name": "White Rose Estate Winery",
+              "address": "6250 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.7,
+              "reviewCount": 231,
+              "website": "http://www.whiteroseestate.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.2616612,
+              "lng": -123.0671705
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "A Dayton winery on Hilltop Lane, close to the Red Clay Vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJI3nWyRtBlVQRejdAaE7YTTY",
+              "name": "Furioso Vineyards",
+              "address": "8415 NE Worden Hill Rd, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 365,
+              "website": "https://furiosovineyards.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.278980999999995,
+              "lng": -123.033569
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "A Dundee winery on Worden Hill Road, a short drive from the Fern Ridge Trail."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "3 of 3 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "8.8 to 8.8 miles"
+        },
+        "meals": {
+          "outcome": "pass",
+          "detail": "Red Hills Market, Wooden Heart, The Ground Market (formerly Park & Main)"
+        }
+      },
+      "retries": 1
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "cost": {
+    "claudeDollars": 0.0041127,
+    "googleDollarsIfNotFree": 0.08,
+    "mostDollars": 0.0841127
+  },
+  "usage": {
+    "claudeCalls": 5,
+    "googleCalls": 2,
+    "inputTokens": 22832,
+    "outputTokens": 3659
+  },
+  "runs": [
+    {
+      "caseId": "zigzag",
+      "seconds": 16.588757708,
+      "error": null,
+      "problems": [
+        {
+          "tool": "submit_plan",
+          "problem": "The reason must be 8 to 200 characters."
+        },
+        {
+          "tool": "submit_plan",
+          "problem": "The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses."
+        }
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "river-park",
+            "time": "09:00"
+          },
+          {
+            "id": "lunch-market",
+            "time": "12:00"
+          },
+          {
+            "id": "town-cellar",
+            "time": "13:30"
+          },
+          {
+            "id": "museum",
+            "time": "15:00"
+          }
+        ],
+        "reason": "The park comes first, then the Dundee market for lunch, then the Carlton winery, and the McMinnville museum last.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJ1UIxLCtBlVQRsGp3EEosvaE",
+              "name": "Domaine Serene Winery",
+              "address": "6555 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 450,
+              "website": "https://domaineserene.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": "Upscale winery & tasting room serving award-winning Pinot Noir & Chardonnay.",
+              "lat": 45.270407299999995,
+              "lng": -123.06856370000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Domaine Serene Winery is an upscale tasting room in Dayton, close to the Carlton cellar for more wine tasting."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJffprYLJGlVQR2EpHc4SuicA",
+              "name": "Sokol Blosser Winery",
+              "address": "5000 Sokol Blosser Ln, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 420,
+              "website": "https://sokolblosser.com/experience/tastings?utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=website",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.2517024,
+              "lng": -123.04967690000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Sokol Blosser Winery is a well-known winery in Dayton that pairs well with a day of tastings."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJWfNtLMRGlVQREgMLERWywFQ",
+              "name": "Winter's Hill Estate",
+              "address": "6451 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.9,
+              "reviewCount": 323,
+              "website": "https://wintershillwine.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.258570999999996,
+              "lng": -123.0746667
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Winter's Hill Estate is a Dayton winery that fits a wine-focused afternoon."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJH5oIvzRPlVQRgXoKU1M0Cb0",
+              "name": "The Diner",
+              "address": "2580 SE Stratus Ave, McMinnville, OR 97128, USA",
+              "rating": 4.5,
+              "reviewCount": 1039,
+              "website": "http://thedinermcminnville.com/",
+              "primaryType": "diner",
+              "placeType": "Diner",
+              "summary": null,
+              "lat": 45.1997715,
+              "lng": -123.16695879999999
+            },
+            "gap": "Dinner after Propeller Hall Museum",
+            "afterStopId": "museum",
+            "reason": "The Diner in McMinnville is a relaxed dinner spot near the museum at the end of the day."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJO76tKuFrlVQR_pYU0hcvlXA",
+              "name": "The Newbergundian Bistro",
+              "address": "203 Villa Rd, Newberg, OR 97132, USA",
+              "rating": 4.7,
+              "reviewCount": 798,
+              "website": "http://newbergundian.com/",
+              "primaryType": "american_restaurant",
+              "placeType": "American Restaurant",
+              "summary": null,
+              "lat": 45.301865799999995,
+              "lng": -122.96303100000002
+            },
+            "gap": "Dinner after Propeller Hall Museum",
+            "afterStopId": "museum",
+            "reason": "The Newbergundian Bistro is an American restaurant in Newberg, a good evening meal near the start of the day's route."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ-5VevXI5lVQRAxza2YcI5X8",
+              "name": "The Ground Market (formerly Park & Main)",
+              "address": "211 W Main St, Carlton, OR 97111, USA",
+              "rating": 4.7,
+              "reviewCount": 286,
+              "website": "https://www.parkandmain.love/",
+              "primaryType": "pizza_restaurant",
+              "placeType": "Pizza Restaurant",
+              "summary": null,
+              "lat": 45.294399,
+              "lng": -123.1778877
+            },
+            "gap": "Dinner after Propeller Hall Museum",
+            "afterStopId": "museum",
+            "reason": "The Ground Market in Carlton is a casual evening option on the wine route."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "4 of 4 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "26.7 to 16.4 miles"
+        },
+        "meals": {
+          "outcome": "not-scored",
+          "detail": "This day already has a meal stop"
+        }
+      },
+      "retries": 2
+    }
+  ]
+}

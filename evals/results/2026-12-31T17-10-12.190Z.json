@@ -1,0 +1,171 @@
+{
+  "usage": {
+    "claudeCalls": 4,
+    "googleCalls": 2,
+    "inputTokens": 15647,
+    "outputTokens": 2762
+  },
+  "runs": [
+    {
+      "caseId": "tight-hours",
+      "seconds": 14.053573042,
+      "error": null,
+      "problems": [
+        {
+          "tool": "submit_plan",
+          "problem": "The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses."
+        }
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "bakery",
+            "time": "08:30"
+          },
+          {
+            "id": "trail",
+            "time": "09:30"
+          },
+          {
+            "id": "lunch-market",
+            "time": "12:00"
+          },
+          {
+            "id": "hill-vineyard",
+            "time": "14:00"
+          }
+        ],
+        "reason": "Start at the Newberg bakery, then the Dundee hiking trail, then the Dundee market for lunch, and finish at the Dayton winery.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJI3nWyRtBlVQRejdAaE7YTTY",
+              "name": "Furioso Vineyards",
+              "address": "8415 NE Worden Hill Rd, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 365,
+              "website": "https://furiosovineyards.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.278980999999995,
+              "lng": -123.033569
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Furioso Vineyards on Worden Hill Road is another hillside winery close to Red Clay Vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJWfNtLMRGlVQREgMLERWywFQ",
+              "name": "Winter's Hill Estate",
+              "address": "6451 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.9,
+              "reviewCount": 323,
+              "website": "https://wintershillwine.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.258570999999996,
+              "lng": -123.0746667
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Winter's Hill Estate in Dayton is a nearby estate winery for a second tasting."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJycscKsxGlVQRImdkggvMr0Y",
+              "name": "White Rose Estate Winery",
+              "address": "6250 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.7,
+              "reviewCount": 231,
+              "website": "http://www.whiteroseestate.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.2616612,
+              "lng": -123.0671705
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "White Rose Estate Winery is a Dayton winery along the same hilltop road."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJO76tKuFrlVQR_pYU0hcvlXA",
+              "name": "The Newbergundian Bistro",
+              "address": "203 Villa Rd, Newberg, OR 97132, USA",
+              "rating": 4.7,
+              "reviewCount": 798,
+              "website": "http://newbergundian.com/",
+              "primaryType": "american_restaurant",
+              "placeType": "American Restaurant",
+              "summary": null,
+              "lat": 45.301865799999995,
+              "lng": -122.96303100000002
+            },
+            "gap": "Dinner after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "The Newbergundian Bistro is an American restaurant in Newberg for an evening meal."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJw8nEhalBlVQRJB4oQDfHAF0",
+              "name": "Trellis",
+              "address": "110 OR-99W, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 607,
+              "website": "https://trellisdundee.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.282925600000006,
+              "lng": -123.00705169999999
+            },
+            "gap": "Dinner after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "Trellis on OR-99W in Dundee is a restaurant for dinner near the day's stops."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ70LegQlBlVQR3c8FhizkitU",
+              "name": "Red Hills Market",
+              "address": "155 SW 7th St, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 2111,
+              "website": "http://redhillsmarket.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": "Country-style market offering gourmet sandwiches & wood-fired pizzas, with craft beer & wine.",
+              "lat": 45.2780631,
+              "lng": -123.01178639999999
+            },
+            "gap": "Dinner after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "Red Hills Market in Dundee serves sandwiches, wood-fired pizzas and wine for a relaxed dinner."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "4 of 4 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "7.8 to 6.2 miles"
+        },
+        "meals": {
+          "outcome": "not-scored",
+          "detail": "This day already has a meal stop"
+        }
+      },
+      "retries": 1
+    }
+  ]
+}

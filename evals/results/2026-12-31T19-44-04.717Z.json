@@ -1,0 +1,176 @@
+{
+  "cost": {
+    "claudeDollars": 0.004956200000000001,
+    "googleDollarsIfNotFree": 0.12,
+    "mostDollars": 0.12495619999999999
+  },
+  "usage": {
+    "claudeCalls": 5,
+    "googleCalls": 3,
+    "inputTokens": 25932,
+    "outputTokens": 4726
+  },
+  "runs": [
+    {
+      "caseId": "no-lunch",
+      "seconds": 22.108497707999998,
+      "error": null,
+      "problems": [
+        {
+          "tool": "submit_plan",
+          "problem": "The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses."
+        },
+        {
+          "tool": "submit_plan",
+          "problem": "\"suggestions\" must be a list of at most 6."
+        }
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "trail",
+            "time": "09:00"
+          },
+          {
+            "id": "hill-vineyard",
+            "time": "12:30"
+          },
+          {
+            "id": "town-cellar",
+            "time": "14:30"
+          }
+        ],
+        "reason": "The forest trail comes first in the morning, then the Dayton vineyard and the Carlton cellar follow in the afternoon, both winery tasting rooms.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJ70LegQlBlVQR3c8FhizkitU",
+              "name": "Red Hills Market",
+              "address": "155 SW 7th St, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 2112,
+              "website": "http://redhillsmarket.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": "Country-style market offering gourmet sandwiches & wood-fired pizzas, with craft beer & wine.",
+              "lat": 45.2780631,
+              "lng": -123.01178639999999
+            },
+            "gap": "Lunch after Fern Ridge Trail",
+            "afterStopId": "trail",
+            "reason": "Red Hills Market is a country-style market in Dundee serving sandwiches and wood-fired pizzas, close to the trail."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJk7iHnzFJlVQRE-ylGxgqXyc",
+              "name": "Wooden Heart",
+              "address": "1410 OR-99W Ste 101, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 266,
+              "website": "https://www.woodenheartfood.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.2721678,
+              "lng": -123.01638989999998
+            },
+            "gap": "Lunch after Fern Ridge Trail",
+            "afterStopId": "trail",
+            "reason": "Wooden Heart is a restaurant in Dundee, close to the trail."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJffprYLJGlVQR2EpHc4SuicA",
+              "name": "Sokol Blosser Winery",
+              "address": "5000 Sokol Blosser Ln, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 420,
+              "website": "https://sokolblosser.com/experience/tastings?utm_source=google&utm_medium=organic&utm_campaign=gbp&utm_content=website",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.2517024,
+              "lng": -123.04967690000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Sokol Blosser Winery is another Dayton winery, near Red Clay Vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJWfNtLMRGlVQREgMLERWywFQ",
+              "name": "Winter's Hill Estate",
+              "address": "6451 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.9,
+              "reviewCount": 323,
+              "website": "https://wintershillwine.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.258570999999996,
+              "lng": -123.0746667
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "hill-vineyard",
+            "reason": "Winter's Hill Estate is a Dayton winery in the same hillside area as Red Clay Vineyard."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJa5pXs685lVQRaSQ7TcUjSMU",
+              "name": "Blind Pig & Renegade Mobile Kitchen",
+              "address": "325 W Main St, Carlton, OR 97111, USA",
+              "rating": 4.7,
+              "reviewCount": 331,
+              "website": "http://blindpigcarlton.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.2944234,
+              "lng": -123.17906760000001
+            },
+            "gap": "Dinner after Depot Street Cellar",
+            "afterStopId": "town-cellar",
+            "reason": "Blind Pig & Renegade Mobile Kitchen is a Carlton restaurant on Main Street, close to the cellar."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ-5VevXI5lVQRAxza2YcI5X8",
+              "name": "The Ground Market (formerly Park & Main)",
+              "address": "211 W Main St, Carlton, OR 97111, USA",
+              "rating": 4.7,
+              "reviewCount": 286,
+              "website": "https://www.parkandmain.love/",
+              "primaryType": "pizza_restaurant",
+              "placeType": "Pizza Restaurant",
+              "summary": null,
+              "lat": 45.294399,
+              "lng": -123.1778877
+            },
+            "gap": "Dinner after Depot Street Cellar",
+            "afterStopId": "town-cellar",
+            "reason": "The Ground Market is a pizza restaurant on Main Street in Carlton, close to the cellar."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "3 of 3 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "8.8 to 8.8 miles"
+        },
+        "meals": {
+          "outcome": "pass",
+          "detail": "Red Hills Market, Wooden Heart, Blind Pig & Renegade Mobile Kitchen, The Ground Market (formerly Park & Main)"
+        }
+      },
+      "retries": 2
+    }
+  ]
+}

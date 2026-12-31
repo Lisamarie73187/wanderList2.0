@@ -1,0 +1,158 @@
+{
+  "cost": {
+    "claudeDollars": 0.0039492,
+    "googleDollarsIfNotFree": 0.08,
+    "mostDollars": 0.0839492
+  },
+  "usage": {
+    "claudeCalls": 5,
+    "googleCalls": 2,
+    "inputTokens": 21647,
+    "outputTokens": 3569
+  },
+  "runs": [
+    {
+      "caseId": "no-lunch",
+      "seconds": 15.45797375,
+      "error": null,
+      "problems": [
+        {
+          "tool": "submit_plan",
+          "problem": "The reason must be 8 to 200 characters."
+        },
+        {
+          "tool": "submit_plan",
+          "problem": "The reason mentions something that was not given: ratings, hours, prices, awards, reviews, or a number that is not in the stop facts. Describe the order using only names, kinds of place and addresses."
+        }
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "trail",
+            "time": "09:30"
+          },
+          {
+            "id": "hill-vineyard",
+            "time": "11:30"
+          },
+          {
+            "id": "town-cellar",
+            "time": "14:30"
+          }
+        ],
+        "reason": "The forest trail comes first, then the hillside vineyard, then the downtown Carlton cellar, with a midday break between the wineries.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJI4eeVlMDwFQRc2NG5eeVjow",
+              "name": "Domaine Willamette",
+              "address": "19255 OR-99W, Dayton, OR 97114, USA",
+              "rating": 4.9,
+              "reviewCount": 1579,
+              "website": "https://www.domainewillamette.com/?utm_source=gmb&utm_medium=yext",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.250712199999995,
+              "lng": -123.04217819999998
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Domaine Willamette is a well-known winery in Dayton, close to the day's wine stops."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJI3nWyRtBlVQRejdAaE7YTTY",
+              "name": "Furioso Vineyards",
+              "address": "8415 NE Worden Hill Rd, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 365,
+              "website": "https://furiosovineyards.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": null,
+              "lat": 45.278980999999995,
+              "lng": -123.033569
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Furioso Vineyards in Dundee adds another vineyard tasting near the trail."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ1UIxLCtBlVQRsGp3EEosvaE",
+              "name": "Domaine Serene Winery",
+              "address": "6555 NE Hilltop Ln, Dayton, OR 97114, USA",
+              "rating": 4.6,
+              "reviewCount": 450,
+              "website": "https://domaineserene.com/",
+              "primaryType": "winery",
+              "placeType": "Winery",
+              "summary": "Upscale winery & tasting room serving award-winning Pinot Noir & Chardonnay.",
+              "lat": 45.270407299999995,
+              "lng": -123.06856370000001
+            },
+            "gap": "More wineries nearby",
+            "afterStopId": "town-cellar",
+            "reason": "Domaine Serene Winery in Dayton offers a tasting room with Pinot Noir and Chardonnay."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ70LegQlBlVQR3c8FhizkitU",
+              "name": "Red Hills Market",
+              "address": "155 SW 7th St, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 2112,
+              "website": "http://redhillsmarket.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": "Country-style market offering gourmet sandwiches & wood-fired pizzas, with craft beer & wine.",
+              "lat": 45.2780631,
+              "lng": -123.01178639999999
+            },
+            "gap": "Lunch after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "Red Hills Market in Dundee serves sandwiches and wood-fired pizzas, a relaxed midday stop."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJk7iHnzFJlVQRE-ylGxgqXyc",
+              "name": "Wooden Heart",
+              "address": "1410 OR-99W Ste 101, Dundee, OR 97115, USA",
+              "rating": 4.6,
+              "reviewCount": 266,
+              "website": "https://www.woodenheartfood.com/",
+              "primaryType": "restaurant",
+              "placeType": "Restaurant",
+              "summary": null,
+              "lat": 45.2721678,
+              "lng": -123.01638989999998
+            },
+            "gap": "Lunch after Red Clay Vineyard",
+            "afterStopId": "hill-vineyard",
+            "reason": "Wooden Heart in Dundee is a restaurant option for lunch between the wineries."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "3 of 3 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "8.8 to 8.8 miles"
+        },
+        "meals": {
+          "outcome": "pass",
+          "detail": "Red Hills Market, Wooden Heart"
+        }
+      },
+      "retries": 2
+    }
+  ]
+}

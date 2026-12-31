@@ -1,0 +1,111 @@
+{
+  "usage": {
+    "claudeCalls": 5,
+    "googleCalls": 2,
+    "inputTokens": 21033,
+    "outputTokens": 2848
+  },
+  "runs": [
+    {
+      "caseId": "easy",
+      "seconds": 14.286030167000002,
+      "error": null,
+      "plan": {
+        "order": [
+          {
+            "id": "trail",
+            "time": "09:00"
+          },
+          {
+            "id": "lunch-market",
+            "time": "12:00"
+          },
+          {
+            "id": "museum",
+            "time": "13:30"
+          },
+          {
+            "id": "dinner-bistro",
+            "time": "18:30"
+          }
+        ],
+        "reason": "Start with the Dundee trail in the morning, then lunch nearby in Dundee, the McMinnville museum in the early afternoon, and dinner in Carlton, close to McMinnville.",
+        "suggestions": [
+          {
+            "place": {
+              "googlePlaceId": "ChIJz6UbtwFBlVQR9sMDt_E21PU",
+              "name": "Harvey Creek Trail - NE Red Hills Trailhead",
+              "address": "9645 NE Red Hills Rd, Dundee, OR 97115, USA",
+              "rating": 4.5,
+              "reviewCount": 141,
+              "website": "https://www.dundeecity.org/index.asp?SEC=3F90686E-B58B-4A45-B7BC-CF9FF900F8E1&DE=12F3B2BE-7E09-48FF-A166-B91C1698D448",
+              "primaryType": "hiking_area",
+              "placeType": "Hiking Area",
+              "summary": null,
+              "lat": 45.287577999999996,
+              "lng": -123.02518099999999
+            },
+            "gap": "More hiking nearby",
+            "afterStopId": "trail",
+            "reason": "Harvey Creek Trail trailhead in Dundee is another wooded hiking option close to Fern Ridge Trail."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJ7137OItIlVQR_SO2dNZVAdw",
+              "name": "Rotary Nature Preserve at Tice Woods",
+              "address": "ne, 2761 NE Baker St, McMinnville, OR 97128, USA",
+              "rating": 4.4,
+              "reviewCount": 254,
+              "website": "http://www.mcminnvilleoregon.gov/parksrec/page/rotary-nature-preserve-tice-woods",
+              "primaryType": "nature_preserve",
+              "placeType": "Nature Preserve",
+              "summary": null,
+              "lat": 45.229290000000006,
+              "lng": -123.19699399999999
+            },
+            "gap": "More hiking nearby",
+            "afterStopId": "museum",
+            "reason": "Rotary Nature Preserve at Tice Woods is a natural area in McMinnville for a walk after the museum."
+          },
+          {
+            "place": {
+              "googlePlaceId": "ChIJH777UMJIlVQRfEQ75riDXYM",
+              "name": "Flag & Wire Coffee",
+              "address": "755 NE Alpine Ave #200, McMinnville, OR 97128, USA",
+              "rating": 4.8,
+              "reviewCount": 220,
+              "website": "http://www.flagandwire.com/",
+              "primaryType": "coffee_shop",
+              "placeType": "Coffee Shop",
+              "summary": null,
+              "lat": 45.2124957,
+              "lng": -123.18953259999999
+            },
+            "gap": "Coffee after the museum",
+            "afterStopId": "museum",
+            "reason": "Flag & Wire Coffee is a coffee shop in McMinnville, a short stop before heading to dinner."
+          }
+        ]
+      },
+      "scores": {
+        "finished": {
+          "outcome": "pass",
+          "detail": "Plan returned"
+        },
+        "open": {
+          "outcome": "pass",
+          "detail": "4 of 4 stops checked"
+        },
+        "distance": {
+          "outcome": "pass",
+          "detail": "16.1 to 16.1 miles"
+        },
+        "meals": {
+          "outcome": "not-scored",
+          "detail": "This day already has a meal stop"
+        }
+      },
+      "retries": 2
+    }
+  ]
+}
